@@ -1,0 +1,45 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Languages } from "lucide-react";
+
+export function LocaleSwitcher() {
+    const locale = useLocale();
+    const router = useRouter();
+    const pathname = usePathname();
+    const t = useTranslations("Navigation");
+
+    const onSelectChange = (nextLocale: "en" | "ar" | "de") => {
+        router.replace(pathname, { locale: nextLocale });
+    };
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <Languages className="h-[1.2rem] w-[1.2rem]" />
+                    <span className="sr-only">Switch Language</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => onSelectChange("en")}>
+                    English
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => onSelectChange("ar")}>
+                    العربية
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => onSelectChange("de")}>
+                    Deutsch
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}

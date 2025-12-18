@@ -1,0 +1,18 @@
+{
+    "HomePage": {
+        "title": "Full Stack Entwickler",
+        "description": "Erstellung moderner Webanwendungen."
+    },
+    "Navigation": {
+        "about": "Über mich",
+        "skills": "Fähigkeiten",
+        "projects": "Projekte",
+        "contact": "Kontakt"
+    },
+    "Common": {
+        "actions": {
+            "submit": "Senden",
+            "sending": "Senden..."
+        }
+    }
+}

@@ -1,0 +1,145 @@
+import { getPublicData } from "@/actions/home";
+import { ContactForm } from "@/components/ContactForm";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { SpotlightCard } from "@/components/SpotlightCard";
+import { CookieConsent } from "@/components/CookieConsent";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Github, ExternalLink } from "lucide-react";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'HomePage' });
+  return {
+    title: t('title'),
+    description: t('description')
+  };
+}
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { skills, projects } = await getPublicData(locale);
+  const t = await getTranslations({ locale, namespace: 'HomePage' });
+  const tCommon = await getTranslations({ locale, namespace: 'Navigation' });
+
+  return (
+    <main className="flex min-h-screen flex-col items-center">
+      <Navbar />
+
+      {/* Hero Section */}
+      <section id="about" className="w-full relative min-h-[50vh] flex flex-col justify-center">
+        {/* No local bg here, using global */}
+        <div className="relative py-24 md:py-32 flex flex-col items-center text-center px-4 max-w-4xl mx-auto z-10">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-500 dark:to-pink-500 mb-6 drop-shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            {t('title')}
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8 animate-in fade-in slide-in-from-bottom-5 duration-1000 delay-200">
+            {t('description')}
+          </p>
+          <div className="flex gap-4 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300">
+            <Button asChild className="hover:scale-105 transition-transform bg-primary hover:bg-primary/90">
+              <a href="#contact">{tCommon('contact')}</a>
+            </Button>
+            <Button variant="outline" asChild className="hover:scale-105 transition-transform border-neutral-700 hover:bg-neutral-800">
+              <a href="#projects">{tCommon('projects')}</a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="w-full py-12 md:py-24 px-4 bg-neutral-100/50 dark:bg-neutral-950/50">
+        <div className="container mx-auto">
+          <h2 className="text-3xl font-bold mb-12 text-center">{tCommon('skills')}</h2>
+          <div className="flex flex-wrap justify-center gap-6">
+            {skills.length === 0 ? (
+              <p className="text-center w-full text-muted-foreground">No skills added yet.</p>
+            ) : skills.map((skill: any) => (
+              <SpotlightCard key={skill._id} className="p-6 flex flex-col items-center justify-center text-center w-64 md:w-72 bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md border-neutral-200 dark:border-neutral-800 hover:border-indigo-500/50 transition-all duration-300">
+                <div className="relative mx-auto w-24 h-24 flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mb-4 shadow-xl group-hover:scale-110 transition-transform duration-300 ring-2 ring-neutral-200 dark:ring-neutral-700/50">
+                  {skill.image ? (
+                    <img src={skill.image} alt={skill.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="text-2xl font-bold text-neutral-500">{skill.name.substring(0, 2)}</div>
+                  )}
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg">{skill.name}</h3>
+                  {skill.description?.[locale] || skill.description?.en ? (
+                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                      {skill.description?.[locale] || skill.description?.en}
+                    </p>
+                  ) : null}
+                </div>
+                <div className="w-full bg-neutral-800 h-1 rounded-full overflow-hidden mt-2">
+                  <div className="bg-primary h-full" style={{ width: `${skill.proficiency}%` }} />
+                </div>
+                <span className="text-xs text-muted-foreground">{skill.proficiency}%</span>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="w-full py-12 md:py-24 px-4">
+        <div className="container mx-auto">
+          <h2 className="text-3xl font-bold mb-12 text-center">{tCommon('projects')}</h2>
+          <div className="flex flex-wrap justify-center gap-8">
+            {projects.length === 0 ? (
+              <p className="text-center w-full text-muted-foreground">No projects added yet.</p>
+            ) : projects.map((project: any) => (
+              <SpotlightCard key={project._id} className="flex flex-col h-full w-full md:w-[22rem] lg:w-[24rem]">
+                <div className="relative aspect-video w-full overflow-hidden bg-neutral-900 border-b border-neutral-800">
+                  {/* Placeholder Image when no real image */}
+                  <div className="absolute inset-0 flex items-center justify-center text-neutral-700 font-mono">
+                    {project.image ? <img src={project.image} alt={project.title} className="object-cover w-full h-full" /> : project.title}
+                  </div>
+                </div>
+                <div className="p-6 flex flex-col flex-grow">
+                  <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+                  {/* Assuming description is a Map in DB, but we get plain object or need to access locale */}
+                  <p className="text-muted-foreground mb-4 flex-grow text-sm">
+                    {project.description?.[locale] || project.description?.en || "No description"}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tech_stack.map((tech: string) => (
+                      <span key={tech} className="px-2 py-1 bg-neutral-800 rounded text-xs text-neutral-300">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex gap-4 mt-auto">
+                    {project.repo_url && (
+                      <a href={project.repo_url} target="_blank" className="flex items-center gap-2 hover:text-primary">
+                        <Github size={16} /> Code
+                      </a>
+                    )}
+                    {project.live_url && (
+                      <a href={project.live_url} target="_blank" className="flex items-center gap-2 hover:text-primary">
+                        <ExternalLink size={16} /> Live
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="w-full py-12 md:py-24 px-4 bg-neutral-100/50 dark:bg-neutral-950/50">
+        <div className="container mx-auto flex flex-col items-center">
+          <ContactForm />
+        </div>
+      </section>
+
+      <Footer />
+      <CookieConsent />
+    </main>
+  );
+}

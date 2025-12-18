@@ -1,0 +1,18 @@
+{
+    "HomePage": {
+        "title": "مطور فول ستاك",
+        "description": "بناء تطبيقات ويب حديثة."
+    },
+    "Navigation": {
+        "about": "من أنا",
+        "skills": "مهاراتي",
+        "projects": "أعمالي",
+        "contact": "تواصل معي"
+    },
+    "Common": {
+        "actions": {
+            "submit": "إرسال",
+            "sending": "جاري الإرسال..."
+        }
+    }
+}
