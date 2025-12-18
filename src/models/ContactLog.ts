@@ -6,6 +6,7 @@ export interface IContactLog extends Document {
     message: string;
     date: Date;
     ip_address?: string;
+    isRead: boolean;
 }
 
 const ContactLogSchema: Schema = new Schema({
@@ -14,6 +15,8 @@ const ContactLogSchema: Schema = new Schema({
     message: { type: String, required: true },
     date: { type: Date, default: Date.now },
     ip_address: { type: String },
+    isRead: { type: Boolean, default: false },
 });
 
-export const ContactLog: Model<IContactLog> = mongoose.models.ContactLog || mongoose.model<IContactLog>('ContactLog', ContactLogSchema);
+// Force a new model registration if the schema changed but server wasn't restarted
+export const ContactLog: Model<IContactLog> = mongoose.models.ContactLog_v2 || mongoose.model<IContactLog>('ContactLog_v2', ContactLogSchema, 'contactlogs');

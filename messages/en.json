@@ -12,7 +12,8 @@
     "Common": {
         "actions": {
             "submit": "Submit",
-            "sending": "Sending..."
+            "sending": "Sending...",
+            "messageSent": "Message sent successfully!"
         }
     }
 }

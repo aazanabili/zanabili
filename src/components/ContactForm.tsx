@@ -23,6 +23,7 @@ export function ContactForm() {
     const tNav = useTranslations("Navigation");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     const form = useForm<ContactFormValues>({
         resolver: zodResolver(contactFormSchema),
@@ -36,17 +37,19 @@ export function ContactForm() {
     async function onSubmit(data: ContactFormValues) {
         setIsSubmitting(true);
         setSuccess(false);
+        setError(null);
         try {
             const response = await sendContactEmail(data);
             if (response.success) {
                 setSuccess(true);
                 form.reset();
             } else {
+                setError(response.error as string);
                 console.error(response.error);
-                // Toast error here
             }
         } catch (err) {
             console.error(err);
+            setError("An unexpected error occurred.");
         } finally {
             setIsSubmitting(false);
         }
@@ -57,7 +60,12 @@ export function ContactForm() {
             <h2 className="text-2xl font-bold mb-4">{tNav("contact")}</h2>
             {success && (
                 <div className="mb-4 p-3 bg-green-500/10 text-green-500 rounded-md text-sm">
-                    Message sent successfully!
+                    {t("messageSent")}
+                </div>
+            )}
+            {error && (
+                <div className="mb-4 p-3 bg-red-500/10 text-red-500 rounded-md text-sm">
+                    {error}
                 </div>
             )}
             <Form {...form}>
