@@ -1,19 +1,39 @@
 {
-    "HomePage": {
-        "title": "Full Stack Developer",
-        "description": "Building modern web applications."
-    },
-    "Navigation": {
-        "about": "About",
-        "skills": "Skills",
-        "projects": "Projects",
-        "contact": "Contact"
-    },
-    "Common": {
-        "actions": {
-            "submit": "Submit",
-            "sending": "Sending...",
-            "messageSent": "Message sent successfully!"
-        }
+  "HomePage": {
+    "title": "Full Stack Developer",
+    "description": "Building modern web applications.",
+    "services": "Services"
+  },
+  "AboutPage": {
+    "title": "About Me",
+    "intro": "I'm a passionate Full Stack Developer with a knack for building robust and scalable web applications.",
+    "philosophy": "Philosophy",
+    "philosophyContent": "I believe in writing clean, maintainable code and solving real-world problems through technology.",
+    "experience": "Experience",
+    "experienceContent": "With years of experience in the industry, I have worked on diverse projects ranging from small business websites to complex enterprise applications."
+  },
+  "Services": {
+    "webDev": "Web Development",
+    "webDevDesc": "Building fast, responsive, and SEO-friendly websites using modern frameworks.",
+    "apiDesign": "API Design",
+    "apiDesignDesc": "Designing and implementing robust RESTful and GraphQL APIs.",
+    "techConsulting": "Technical Consulting",
+    "techConsultingDesc": "Providing expert advice on technology stack selection and architecture."
+  },
+  "Navigation": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact",
+    "home": "Home"
+  },
+  "Common": {
+    "actions": {
+      "submit": "Submit",
+      "sending": "Sending...",
+      "messageSent": "Message sent successfully!",
+      "readMore": "Read More"
     }
+  }
 }

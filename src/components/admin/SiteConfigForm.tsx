@@ -45,8 +45,13 @@ export function SiteConfigForm() {
         setLoading(true);
         try {
             const result = await updateSiteConfig("hero", content);
-            if (result.success) {
-                alert("Configuration saved successfully!");
+            if (result.success && result.config) {
+                // Update local state with the auto-translated content from server
+                setContent(prev => ({
+                    title: { ...prev.title, ...result.config.content.title },
+                    subtitle: { ...prev.subtitle, ...result.config.content.subtitle }
+                }));
+                alert("Configuration saved successfully! Translations updated.");
             } else {
                 alert("Failed to save configuration.");
             }

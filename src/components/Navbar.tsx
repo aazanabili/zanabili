@@ -10,10 +10,11 @@ export function Navbar() {
     const t = useTranslations("Navigation");
 
     const navItems = [
-        { label: t("about"), href: "#about" },
-        { label: t("skills"), href: "#skills" },
-        { label: t("projects"), href: "#projects" },
-        { label: t("contact"), href: "#contact" },
+        { label: t("about"), href: "/about" },
+        { label: t("skills"), href: "/#skills" },
+        { label: t("projects"), href: "/#projects" },
+        { label: "Blog", href: "/blog" },
+        { label: t("contact"), href: "/#contact" },
     ];
 
     return (

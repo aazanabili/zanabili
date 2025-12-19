@@ -8,9 +8,10 @@ interface ImageUploadProps {
     name: string;
     label?: string;
     defaultValue?: string;
+    onFileSelect?: (file: File | null) => void;
 }
 
-export function ImageUpload({ name, label = "Upload Image", defaultValue }: ImageUploadProps) {
+export function ImageUpload({ name, label = "Upload Image", defaultValue, onFileSelect }: ImageUploadProps) {
     const [preview, setPreview] = useState<string | null>(defaultValue || null);
     const [isDragging, setIsDragging] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -28,12 +29,18 @@ export function ImageUpload({ name, label = "Upload Image", defaultValue }: Imag
             return;
         }
 
+        if (onFileSelect) {
+            onFileSelect(file);
+        }
+
         const reader = new FileReader();
         reader.onloadend = () => {
             setPreview(reader.result as string);
         };
         reader.readAsDataURL(file);
     };
+
+    // ... drag handlers apply same logic as they call handleFile ...
 
     const handleDragOver = (e: React.DragEvent) => {
         e.preventDefault();
@@ -64,6 +71,9 @@ export function ImageUpload({ name, label = "Upload Image", defaultValue }: Imag
         e.preventDefault();
         e.stopPropagation();
         setPreview(null);
+        if (onFileSelect) {
+            onFileSelect(null);
+        }
         if (fileInputRef.current) {
             fileInputRef.current.value = "";
         }

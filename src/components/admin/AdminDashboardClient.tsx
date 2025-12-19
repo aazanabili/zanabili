@@ -12,6 +12,10 @@ import { AddProjectDialog } from "@/components/admin/AddProjectDialog";
 import { EditSkillDialog } from "@/components/admin/EditSkillDialog";
 import { EditProjectDialog } from "@/components/admin/EditProjectDialog";
 import { SiteConfigForm } from "@/components/admin/SiteConfigForm";
+import { BlogManager } from "@/components/admin/BlogManager";
+import { ServicesManager } from "@/components/admin/ServicesManager";
+import { AboutManager } from "@/components/admin/AboutManager";
+import { getPosts } from "@/actions/blog";
 import { logoutAdmin } from "@/actions/auth";
 import { deleteSkill, deleteProject } from "@/actions/admin";
 import { toggleReadStatus, deleteMessage } from "@/actions/messages";
@@ -21,22 +25,36 @@ interface AdminDashboardClientProps {
     initialMessages: any[];
     initialSkills: any[];
     initialProjects: any[];
+    initialPosts: any[];
+    initialServices: any[];
+    initialAboutConfig: any;
 }
 
-export function AdminDashboardClient({ initialMessages, initialSkills, initialProjects }: AdminDashboardClientProps) {
+export function AdminDashboardClient({
+    initialMessages,
+    initialSkills,
+    initialProjects,
+    initialPosts,
+    initialServices,
+    initialAboutConfig
+}: AdminDashboardClientProps) {
     const router = useRouter();
     const [messages, setMessages] = useState(initialMessages);
     const [skills, setSkills] = useState(initialSkills);
     const [projects, setProjects] = useState(initialProjects);
+    const [posts, setPosts] = useState(initialPosts);
+    const [services, setServices] = useState(initialServices);
 
     // Sync state with server props when they change (e.g. after router.refresh)
     useEffect(() => {
         setMessages(initialMessages);
         setSkills(initialSkills);
         setProjects(initialProjects);
-    }, [initialMessages, initialSkills, initialProjects]);
+        setPosts(initialPosts);
+        setServices(initialServices);
+    }, [initialMessages, initialSkills, initialProjects, initialPosts, initialServices]);
 
-    const unreadCount = messages.filter((m) => !m.isRead).length;
+    const unreadCount = messages ? messages.filter((m) => !m.isRead).length : 0;
 
     const handleToggleRead = async (id: string, currentStatus: boolean) => {
         // Optimistic Update
@@ -132,8 +150,8 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
                 </div>
             </div>
 
-            <Tabs defaultValue="messages">
-                <TabsList>
+            <Tabs defaultValue="messages" className="space-y-6">
+                <TabsList className="flex flex-wrap h-auto gap-2">
                     <TabsTrigger
                         value="messages"
                         className={`flex items-center gap-2 ${unreadCount > 0 ? "text-red-500 data-[state=active]:bg-red-500 data-[state=active]:text-white" : ""}`}
@@ -147,6 +165,9 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
                     </TabsTrigger>
                     <TabsTrigger value="skills">Skills</TabsTrigger>
                     <TabsTrigger value="projects">Projects</TabsTrigger>
+                    <TabsTrigger value="services">Services</TabsTrigger>
+                    <TabsTrigger value="blog">Blog</TabsTrigger>
+                    <TabsTrigger value="about">About Page</TabsTrigger>
                     <TabsTrigger value="settings">Settings</TabsTrigger>
                 </TabsList>
 
@@ -172,64 +193,103 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
                             <AddSkillDialog />
                         </CardHeader>
                         <CardContent>
-                            <div className="grid gap-4">
-                                {skills.map((skill: any) => (
-                                    <div key={skill._id} className="flex items-center justify-between border p-4 rounded">
-                                        <div className="flex items-center gap-4">
-                                            <div className="w-10 h-10 bg-neutral-800 rounded flex items-center justify-center">?</div>
-                                            <div>
-                                                <p className="font-bold">{skill.name}</p>
-                                                <p className="text-sm text-neutral-400">{skill.category}</p>
+                            {skills.length === 0 ? (
+                                <p className="text-muted-foreground text-center py-8">No skills added yet.</p>
+                            ) : (
+                                <div className="grid gap-4">
+                                    {skills.map((skill: any) => (
+                                        <div key={skill._id} className="flex items-center justify-between p-4 border rounded-lg">
+                                            <div className="flex items-center gap-4">
+                                                {skill.image ? (
+                                                    <img src={skill.image} alt={typeof skill.name === 'string' ? skill.name : skill.name?.en} className="w-10 h-10 rounded-full object-cover" />
+                                                ) : (
+                                                    <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                                                        <span className="text-lg font-bold">
+                                                            {(typeof skill.name === 'string' ? skill.name : skill.name?.en || "S").substring(0, 1)}
+                                                        </span>
+                                                    </div>
+                                                )}
+                                                <div>
+                                                    <h4 className="font-semibold">{typeof skill.name === 'string' ? skill.name : skill.name?.en || "Untitled"}</h4>
+                                                    <p className="text-sm text-muted-foreground">{skill.category} • {skill.proficiency}%</p>
+                                                </div>
+                                            </div>
+                                            <div className="flex gap-2">
+                                                <EditSkillDialog skill={skill} />
+                                                <Button
+                                                    variant="destructive"
+                                                    size="sm"
+                                                    onClick={() => handleDeleteSkill(skill._id)}
+                                                >
+                                                    Delete
+                                                </Button>
                                             </div>
                                         </div>
-                                        <div className="flex items-center gap-2">
-                                            <EditSkillDialog skill={skill} />
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                className="text-red-500"
-                                                onClick={() => handleDeleteSkill(skill._id)}
-                                            >
-                                                Delete
-                                            </Button>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+                                    ))}
+                                </div>
+                            )}
                         </CardContent>
                     </Card>
                 </TabsContent>
 
-                <TabsContent value="projects">
+                <TabsContent value="projects" className="space-y-4">
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between">
                             <CardTitle>All Projects</CardTitle>
                             <AddProjectDialog />
                         </CardHeader>
                         <CardContent>
-                            <div className="grid gap-4">
-                                {projects.map((project: any) => (
-                                    <div key={project._id} className="flex items-center justify-between border p-4 rounded">
-                                        <div>
-                                            <p className="font-bold">{project.title}</p>
-                                            <p className="text-sm text-neutral-400">{project.tech_stack?.join(", ")}</p>
+                            {projects.length === 0 ? (
+                                <p className="text-muted-foreground text-center py-8">No projects added yet.</p>
+                            ) : (
+                                <div className="grid gap-4">
+                                    {projects.map((project: any) => (
+                                        <div key={project._id} className="flex items-center justify-between p-4 border rounded-lg">
+                                            <div className="flex items-center gap-4">
+                                                {project.image ? (
+                                                    <img src={project.image} alt={typeof project.title === 'string' ? project.title : project.title?.en} className="w-16 h-10 rounded object-cover" />
+                                                ) : (
+                                                    <div className="w-16 h-10 rounded bg-secondary flex items-center justify-center">
+                                                        <span className="font-bold">
+                                                            {(typeof project.title === 'string' ? project.title : project.title?.en || "P").substring(0, 1)}
+                                                        </span>
+                                                    </div>
+                                                )}
+                                                <div>
+                                                    <h4 className="font-semibold">{typeof project.title === 'string' ? project.title : project.title?.en || "Untitled"}</h4>
+                                                    <p className="text-sm text-muted-foreground max-w-md truncate">
+                                                        {typeof project.description === 'string' ? project.description : project.description?.en || "No description"}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div className="flex gap-2">
+                                                <EditProjectDialog project={project} />
+                                                <Button
+                                                    variant="destructive"
+                                                    size="sm"
+                                                    onClick={() => handleDeleteProject(project._id)}
+                                                >
+                                                    Delete
+                                                </Button>
+                                            </div>
                                         </div>
-                                        <div className="flex items-center gap-2">
-                                            <EditProjectDialog project={project} />
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                className="text-red-500"
-                                                onClick={() => handleDeleteProject(project._id)}
-                                            >
-                                                Delete
-                                            </Button>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+                                    ))}
+                                </div>
+                            )}
                         </CardContent>
                     </Card>
+                </TabsContent>
+
+                <TabsContent value="services" className="space-y-4">
+                    <ServicesManager services={services} />
+                </TabsContent>
+
+                <TabsContent value="blog" className="space-y-4">
+                    <BlogManager posts={posts} />
+                </TabsContent>
+
+                <TabsContent value="about">
+                    <AboutManager initialConfig={initialAboutConfig} />
                 </TabsContent>
 
                 <TabsContent value="settings">

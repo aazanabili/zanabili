@@ -1,8 +1,16 @@
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export interface IProject extends Document {
-    title: string;
-    description: Map<string, string>; // Localized description
+    title: {
+        en: string;
+        ar: string;
+        de: string;
+    };
+    description: {
+        en: string;
+        ar: string;
+        de: string;
+    };
     tech_stack: string[];
     live_url?: string;
     repo_url?: string;
@@ -10,12 +18,25 @@ export interface IProject extends Document {
 }
 
 const ProjectSchema: Schema = new Schema({
-    title: { type: String, required: true },
-    description: { type: Map, of: String, required: true },
+    title: {
+        en: { type: String, required: true },
+        ar: { type: String, default: '' },
+        de: { type: String, default: '' }
+    },
+    description: {
+        en: { type: String, default: '' },
+        ar: { type: String, default: '' },
+        de: { type: String, default: '' }
+    },
     tech_stack: { type: [String], required: true },
     live_url: { type: String },
     repo_url: { type: String },
     image: { type: String, required: true },
 });
 
-export const Project: Model<IProject> = mongoose.models.Project || mongoose.model<IProject>('Project', ProjectSchema);
+// Force re-compilation
+if (process.env.NODE_ENV !== 'production') {
+    delete mongoose.models.Project_v2;
+}
+
+export const Project: Model<IProject> = mongoose.models.Project_v2 || mongoose.model<IProject>('Project_v2', ProjectSchema, 'projects');

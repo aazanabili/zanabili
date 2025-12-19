@@ -1,19 +1,39 @@
 {
-    "HomePage": {
-        "title": "Full Stack Entwickler",
-        "description": "Erstellung moderner Webanwendungen."
-    },
-    "Navigation": {
-        "about": "Über mich",
-        "skills": "Fähigkeiten",
-        "projects": "Projekte",
-        "contact": "Kontakt"
-    },
-    "Common": {
-        "actions": {
-            "submit": "Senden",
-            "sending": "Senden...",
-            "messageSent": "Nachricht erfolgreich gesendet!"
-        }
+  "HomePage": {
+    "title": "Full-Stack-Entwickler",
+    "description": "Erstellung moderner Webanwendungen.",
+    "services": "Dienstleistungen"
+  },
+  "AboutPage": {
+    "title": "Über Mich",
+    "intro": "Ich bin ein leidenschaftlicher Full-Stack-Entwickler mit einem Gespür für die Entwicklung robuster und skalierbarer Webanwendungen.",
+    "philosophy": "Philosophie",
+    "philosophyContent": "Ich glaube an das Schreiben von sauberem, wartungsfreundlichem Code und die Lösung realer Probleme durch Technologie.",
+    "experience": "Erfahrung",
+    "experienceContent": "Mit jahrelanger Erfahrung in der Branche habe ich an verschiedenen Projekten gearbeitet, von kleinen Business-Websites bis hin zu komplexen Unternehmensanwendungen."
+  },
+  "Services": {
+    "webDev": "Webentwicklung",
+    "webDevDesc": "Erstellung schneller, reaktionsschneller und SEO-freundlicher Websites mit modernen Frameworks.",
+    "apiDesign": "API-Design",
+    "apiDesignDesc": "Entwurf und Implementierung robuster RESTful- und GraphQL-APIs.",
+    "techConsulting": "Technische Beratung",
+    "techConsultingDesc": "Bereitstellung von Expertenrat bei der Auswahl von Technologie-Stacks und Architekturen."
+  },
+  "Navigation": {
+    "about": "Über",
+    "skills": "Fähigkeiten",
+    "projects": "Projekte",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "home": "Home"
+  },
+  "Common": {
+    "actions": {
+      "submit": "Senden",
+      "sending": "Senden...",
+      "messageSent": "Nachricht erfolgreich gesendet!",
+      "readMore": "Mehr lesen"
     }
+  }
 }

@@ -2,20 +2,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 
 export interface ISiteConfig extends Document {
     section: string;
-    content: {
-        title?: {
-            en: string;
-            ar: string;
-            de: string;
-        };
-        subtitle?: {
-            en: string;
-            ar: string;
-            de: string;
-        };
-        // Extendable for other sections if needed
-        [key: string]: any;
-    };
+    content: any;
 }
 
 const SiteConfigSchema = new Schema<ISiteConfig>({
@@ -26,16 +13,8 @@ const SiteConfigSchema = new Schema<ISiteConfig>({
         default: 'hero'
     },
     content: {
-        title: {
-            en: { type: String, default: "" },
-            ar: { type: String, default: "" },
-            de: { type: String, default: "" }
-        },
-        subtitle: {
-            en: { type: String, default: "" },
-            ar: { type: String, default: "" },
-            de: { type: String, default: "" }
-        }
+        type: Schema.Types.Mixed,
+        default: {}
     }
 }, { timestamps: true });
 

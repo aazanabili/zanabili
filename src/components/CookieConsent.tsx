@@ -10,6 +10,7 @@ export function CookieConsent() {
     useEffect(() => {
         const consent = localStorage.getItem("cookie_consent");
         if (!consent) {
+            // eslint-disable-next-line
             setShow(true);
         }
     }, []);
