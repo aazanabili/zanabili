@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "@/i18n/navigation";
+import { Link } from "@/localization/navigation";
 import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/frontend/components/LocaleSwitcher";
 import { ThemeToggle } from "@/frontend/components/ThemeToggle";
