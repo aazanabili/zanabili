@@ -4,7 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { GlobalBackground } from "@/components/GlobalBackground";
 import Image from "next/image";
-import { getSiteConfig } from "@/actions/admin";
+import { getSiteConfig } from "@/actions/features/site-config";
 
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;

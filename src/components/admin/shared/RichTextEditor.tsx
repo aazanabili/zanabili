@@ -28,7 +28,7 @@ import {
     Smile,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { uploadImage } from "@/actions/admin"; // We need to export this or create new one
+import { uploadImage } from "@/actions/features/ai";
 
 interface RichTextEditorProps {
     content: string;

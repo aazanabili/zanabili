@@ -2,9 +2,9 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { AddServiceDialog } from "@/components/admin/AddServiceDialog";
-import { EditServiceDialog } from "@/components/admin/EditServiceDialog";
-import { deleteService } from "@/actions/admin";
+import { AddServiceDialog } from "./AddServiceDialog";
+import { EditServiceDialog } from "./EditServiceDialog";
+import { deleteService } from "@/actions/features/services";
 import { useRouter } from "next/navigation";
 import { useState } from "react"; // For local optimistic updates if needed, though simpler via router.refresh
 

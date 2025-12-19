@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { SpotlightCard } from "./SpotlightCard";
 import { Code, Server, Terminal, Smartphone, Database, Cloud } from "lucide-react";
-import { getServices } from "@/actions/admin";
+import { getServices } from "@/actions/features/services";
 
 // Map string icon names to components
 const IconMap: { [key: string]: any } = {

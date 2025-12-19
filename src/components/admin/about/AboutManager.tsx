@@ -6,9 +6,10 @@ import { Input } from "@/components/ui/input";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { updateSiteConfig, uploadImage, generateAiProfilePic } from "@/actions/admin";
-import { RichTextEditor } from "@/components/admin/RichTextEditor";
-import { ImageUpload } from "@/components/admin/ImageUpload";
+import { updateSiteConfig } from "@/actions/features/site-config";
+import { uploadImage, generateAiProfilePic } from "@/actions/features/ai";
+import { RichTextEditor } from "@/components/admin/shared/RichTextEditor";
+import { ImageUpload } from "@/components/admin/shared/ImageUpload";
 import { Sparkles } from "lucide-react";
 
 export function AboutManager({ initialConfig }: { initialConfig: any }) {

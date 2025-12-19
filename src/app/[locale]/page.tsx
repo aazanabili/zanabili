@@ -1,5 +1,5 @@
 import { getPublicData } from "@/actions/home";
-import { getSiteConfig } from "@/actions/admin";
+import { getSiteConfig } from "@/actions/features/site-config";
 import { ContactForm } from "@/components/ContactForm";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";

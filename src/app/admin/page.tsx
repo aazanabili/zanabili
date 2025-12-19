@@ -1,4 +1,7 @@
-import { getSkills, getProjects, getServices, getSiteConfig } from "@/actions/admin";
+import { getSkills } from "@/actions/features/skills";
+import { getProjects } from "@/actions/features/projects";
+import { getServices } from "@/actions/features/services";
+import { getSiteConfig } from "@/actions/features/site-config";
 import { getMessages } from "@/actions/messages";
 import { getPosts } from "@/actions/blog";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
