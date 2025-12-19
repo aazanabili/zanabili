@@ -14,6 +14,7 @@ import { EditProjectDialog } from "@/components/admin/EditProjectDialog";
 import { logoutAdmin } from "@/actions/auth";
 import { deleteSkill, deleteProject } from "@/actions/admin";
 import { toggleReadStatus, deleteMessage } from "@/actions/messages";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface AdminDashboardClientProps {
     initialMessages: any[];
@@ -124,6 +125,7 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-3xl font-bold">Admin Dashboard</h1>
                 <div className="flex gap-4">
+                    <ThemeToggle />
                     <Link href="/"><Button variant="outline">Go Home</Button></Link>
                     <form action={logoutAdmin}><Button variant="destructive">Logout</Button></form>
                 </div>
