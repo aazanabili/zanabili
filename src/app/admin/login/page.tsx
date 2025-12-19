@@ -1,9 +1,9 @@
 "use client";
 
-import { loginAdmin } from "@/actions/auth";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { loginAdmin } from "@/backend/actions/auth";
+import { Button } from "@/frontend/components/ui/button";
+import { Input } from "@/frontend/components/ui/input";
+import { Card, CardHeader, CardTitle, CardContent } from "@/frontend/components/ui/card";
 import { useState } from "react";
 
 export default function AdminLogin() {

@@ -1,0 +1,53 @@
+"use server";
+
+import dbConnect from "@/backend/lib/db";
+import { Service } from "@/backend/models/Service";
+import { revalidatePath } from "next/cache";
+import { translateLocalizedField } from "@/backend/lib/gemini";
+
+// --- Services ---
+export async function getServices() {
+    await dbConnect();
+    const services = await Service.find({}).sort({ createdAt: -1 }).lean();
+    return JSON.parse(JSON.stringify(services));
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function addService(data: any) {
+    await dbConnect();
+    if (data.title) await translateLocalizedField(data.title);
+    if (data.description) await translateLocalizedField(data.description);
+    await Service.create(data);
+    revalidatePath("/");
+    revalidatePath("/admin");
+    return { success: true };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function updateService(id: string, data: any) {
+    try {
+        await dbConnect();
+        if (data.title) await translateLocalizedField(data.title);
+        if (data.description) await translateLocalizedField(data.description);
+        await Service.findByIdAndUpdate(id, data);
+        revalidatePath("/");
+        revalidatePath("/admin");
+        return { success: true };
+    } catch (error) {
+        console.error("Failed to update service:", error);
+        return { success: false, error: "Failed to update service" };
+    }
+}
+
+export async function deleteService(id: string) {
+    try {
+        await dbConnect();
+        await Service.findByIdAndDelete(id);
+        revalidatePath("/");
+        revalidatePath("/admin");
+        return { success: true };
+    } catch (error) {
+        console.error("Failed to delete service:", error);
+        return { success: false, error: "Failed to delete service" };
+    }
+}

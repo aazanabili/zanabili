@@ -1,18 +1,18 @@
-import { getPublicData } from "@/actions/home";
-import { getSiteConfig } from "@/actions/features/site-config";
-import { ContactForm } from "@/components/ContactForm";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { SpotlightCard } from "@/components/SpotlightCard";
-import { CookieConsent } from "@/components/CookieConsent";
+import { getPublicData } from "@/backend/actions/home";
+import { getSiteConfig } from "@/backend/actions/features/site-config";
+import { ContactForm } from "@/frontend/components/ContactForm";
+import { Navbar } from "@/frontend/components/Navbar";
+import { Footer } from "@/frontend/components/Footer";
+import { SpotlightCard } from "@/frontend/components/SpotlightCard";
+import { CookieConsent } from "@/frontend/components/CookieConsent";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/frontend/components/ui/button";
 import { ArrowRight, Github, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
-import { ServicesSection } from "@/components/ServicesSection";
+import { ServicesSection } from "@/frontend/components/ServicesSection";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

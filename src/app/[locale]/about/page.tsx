@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { GlobalBackground } from "@/components/GlobalBackground";
+import { Navbar } from "@/frontend/components/Navbar";
+import { Footer } from "@/frontend/components/Footer";
+import { GlobalBackground } from "@/frontend/components/GlobalBackground";
 import Image from "next/image";
-import { getSiteConfig } from "@/actions/features/site-config";
+import { getSiteConfig } from "@/backend/actions/features/site-config";
 
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;

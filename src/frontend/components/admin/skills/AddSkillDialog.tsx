@@ -1,0 +1,39 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/frontend/components/ui/button";
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/frontend/components/ui/dialog";
+import { addSkill } from "@/backend/actions/features/skills";
+import { SkillForm } from "@/frontend/components/admin/skills/SkillForm";
+
+export function AddSkillDialog() {
+    const [open, setOpen] = useState(false);
+
+    async function handleSubmit(data: any) {
+        await addSkill(data);
+        setOpen(false);
+    }
+
+    return (
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+                <Button>Add Skill</Button>
+            </DialogTrigger>
+            <DialogContent className="max-h-[85vh] overflow-y-auto max-w-2xl">
+                <DialogHeader>
+                    <DialogTitle>Add New Skill</DialogTitle>
+                </DialogHeader>
+                <SkillForm
+                    onSubmit={handleSubmit}
+                    submitLabel="Add Skill"
+                />
+            </DialogContent>
+        </Dialog>
+    );
+}

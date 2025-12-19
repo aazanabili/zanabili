@@ -1,9 +1,9 @@
-import { getPosts } from "@/actions/blog";
-import { BlogCard } from "@/components/blog/BlogCard";
-import { Button } from "@/components/ui/button";
+import { getPosts } from "@/backend/actions/blog";
+import { BlogCard } from "@/frontend/components/blog/BlogCard";
+import { Button } from "@/frontend/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
+import { Navbar } from "@/frontend/components/Navbar";
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;

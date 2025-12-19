@@ -1,10 +1,10 @@
-import { getPostBySlug } from "@/actions/blog";
-import { Button } from "@/components/ui/button";
+import { getPostBySlug } from "@/backend/actions/blog";
+import { Button } from "@/frontend/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { Navbar } from "@/components/Navbar";
+import { Navbar } from "@/frontend/components/Navbar";
 
 interface Props {
     params: Promise<{ locale: string; slug: string }>;

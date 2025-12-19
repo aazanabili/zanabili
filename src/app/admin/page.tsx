@@ -1,10 +1,10 @@
-import { getSkills } from "@/actions/features/skills";
-import { getProjects } from "@/actions/features/projects";
-import { getServices } from "@/actions/features/services";
-import { getSiteConfig } from "@/actions/features/site-config";
-import { getMessages } from "@/actions/messages";
-import { getPosts } from "@/actions/blog";
-import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
+import { getSkills } from "@/backend/actions/features/skills";
+import { getProjects } from "@/backend/actions/features/projects";
+import { getServices } from "@/backend/actions/features/services";
+import { getSiteConfig } from "@/backend/actions/features/site-config";
+import { getMessages } from "@/backend/actions/messages";
+import { getPosts } from "@/backend/actions/blog";
+import { AdminDashboardClient } from "@/frontend/components/admin/AdminDashboardClient";
 
 export const dynamic = 'force-dynamic';
 

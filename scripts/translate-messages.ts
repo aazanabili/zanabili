@@ -1,7 +1,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { translateObject } from '../src/lib/gemini';
+import { translateObject } from '../src/backend/lib/gemini';
 import dotenv from 'dotenv';
 
 // Load env vars

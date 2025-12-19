@@ -1,5 +1,5 @@
 import "@/app/globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/frontend/components/theme-provider";
 import { Geist, Geist_Mono } from "next/font/google";
 
 const geistSans = Geist({
