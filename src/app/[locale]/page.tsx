@@ -40,7 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section id="about" className="w-full relative min-h-[50vh] flex flex-col justify-center">
         {/* No local bg here, using global */}
         <div className="relative py-24 md:py-32 flex flex-col items-center text-center px-4 max-w-4xl mx-auto z-10">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-500 dark:to-pink-500 mb-6 drop-shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-1000">
+          <h1 className={`text-4xl md:text-6xl font-bold ${locale === 'ar' ? 'tracking-normal leading-relaxed pb-2' : 'tracking-tighter'} bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-500 dark:to-pink-500 mb-6 drop-shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-1000`}>
             {heroTitle}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8 animate-in fade-in slide-in-from-bottom-5 duration-1000 delay-200">
