@@ -3,6 +3,7 @@
 import dbConnect from "@/lib/db";
 import { Skill, ISkill } from "@/models/Skill";
 import { Project, IProject } from "@/models/Project";
+import { SiteConfig } from "@/models/SiteConfig";
 import { revalidatePath } from "next/cache";
 
 // --- Skills ---
@@ -119,5 +120,31 @@ export async function deleteProject(id: string) {
     } catch (error) {
         console.error("Failed to delete project:", error);
         return { success: false, error: "Failed to delete project" };
+    }
+}
+
+// --- Site Config ---
+
+export async function getSiteConfig(section: string) {
+    await dbConnect();
+    const config = await SiteConfig.findOne({ section }).lean();
+    return JSON.parse(JSON.stringify(config)) || null;
+}
+
+export async function updateSiteConfig(section: string, content: any) {
+    try {
+        await dbConnect();
+        // Upsert: update if exists, insert if not
+        await SiteConfig.findOneAndUpdate(
+            { section },
+            { $set: { section, content } },
+            { upsert: true, new: true }
+        );
+        revalidatePath("/");
+        revalidatePath("/admin");
+        return { success: true };
+    } catch (error) {
+        console.error("Failed to update site config:", error);
+        return { success: false, error: "Failed to update configuration" };
     }
 }

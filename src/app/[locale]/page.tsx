@@ -1,4 +1,5 @@
 import { getPublicData } from "@/actions/home";
+import { getSiteConfig } from "@/actions/admin";
 import { ContactForm } from "@/components/ContactForm";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -22,8 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const { skills, projects } = await getPublicData(locale);
+  const heroConfig = await getSiteConfig('hero');
+
   const t = await getTranslations({ locale, namespace: 'HomePage' });
   const tCommon = await getTranslations({ locale, namespace: 'Navigation' });
+
+  // Fallback precedence: DB (localized) -> DB (en) -> i18n file
+  const heroTitle = heroConfig?.content?.title?.[locale] || heroConfig?.content?.title?.['en'] || t('title');
+  const heroSubtitle = heroConfig?.content?.subtitle?.[locale] || heroConfig?.content?.subtitle?.['en'] || t('description');
 
   return (
     <main className="flex min-h-screen flex-col items-center">
@@ -34,10 +41,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {/* No local bg here, using global */}
         <div className="relative py-24 md:py-32 flex flex-col items-center text-center px-4 max-w-4xl mx-auto z-10">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-500 dark:to-pink-500 mb-6 drop-shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-1000">
-            {t('title')}
+            {heroTitle}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8 animate-in fade-in slide-in-from-bottom-5 duration-1000 delay-200">
-            {t('description')}
+            {heroSubtitle}
           </p>
           <div className="flex gap-4 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300">
             <Button asChild className="hover:scale-105 transition-transform bg-primary hover:bg-primary/90">

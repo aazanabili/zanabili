@@ -11,6 +11,7 @@ import { AddSkillDialog } from "@/components/admin/AddSkillDialog";
 import { AddProjectDialog } from "@/components/admin/AddProjectDialog";
 import { EditSkillDialog } from "@/components/admin/EditSkillDialog";
 import { EditProjectDialog } from "@/components/admin/EditProjectDialog";
+import { SiteConfigForm } from "@/components/admin/SiteConfigForm";
 import { logoutAdmin } from "@/actions/auth";
 import { deleteSkill, deleteProject } from "@/actions/admin";
 import { toggleReadStatus, deleteMessage } from "@/actions/messages";
@@ -146,6 +147,7 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
                     </TabsTrigger>
                     <TabsTrigger value="skills">Skills</TabsTrigger>
                     <TabsTrigger value="projects">Projects</TabsTrigger>
+                    <TabsTrigger value="settings">Settings</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="messages">
@@ -228,6 +230,12 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
                             </div>
                         </CardContent>
                     </Card>
+                </TabsContent>
+
+                <TabsContent value="settings">
+                    <div className="grid gap-4 max-w-2xl">
+                        <SiteConfigForm />
+                    </div>
                 </TabsContent>
             </Tabs>
         </div>
