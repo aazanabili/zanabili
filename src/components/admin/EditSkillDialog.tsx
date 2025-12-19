@@ -52,7 +52,7 @@ export function EditSkillDialog({ skill }: { skill: any }) {
                     </div>
                     <div>
                         <Label htmlFor="edit-proficiency">Proficiency (0-100)</Label>
-                        <Input type="number" name="proficiency" id="edit-proficiency" defaultValue={skill.proficiency} required />
+                        <Input type="number" name="proficiency" id="edit-proficiency" defaultValue={skill.proficiency} min="0" max="100" required />
                     </div>
                     <div>
                         <Label htmlFor="edit-icon">Icon (Lucide Name)</Label>

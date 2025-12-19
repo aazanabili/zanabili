@@ -35,10 +35,16 @@ export async function addSkill(data: any) {
 }
 
 export async function deleteSkill(id: string) {
-    await dbConnect();
-    await Skill.findByIdAndDelete(id);
-    revalidatePath("/");
-    revalidatePath("/admin");
+    try {
+        await dbConnect();
+        await Skill.findByIdAndDelete(id);
+        revalidatePath("/");
+        revalidatePath("/admin");
+        return { success: true };
+    } catch (error) {
+        console.error("Failed to delete skill:", error);
+        return { success: false, error: "Failed to delete skill" };
+    }
 }
 
 export async function updateSkill(id: string, data: any) {
@@ -104,8 +110,14 @@ export async function updateProject(id: string, data: any) {
 }
 
 export async function deleteProject(id: string) {
-    await dbConnect();
-    await Project.findByIdAndDelete(id);
-    revalidatePath("/");
-    revalidatePath("/admin");
+    try {
+        await dbConnect();
+        await Project.findByIdAndDelete(id);
+        revalidatePath("/");
+        revalidatePath("/admin");
+        return { success: true };
+    } catch (error) {
+        console.error("Failed to delete project:", error);
+        return { success: false, error: "Failed to delete project" };
+    }
 }

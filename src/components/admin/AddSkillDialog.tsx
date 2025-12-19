@@ -51,7 +51,7 @@ export function AddSkillDialog() {
                     </div>
                     <div>
                         <Label htmlFor="proficiency">Proficiency (0-100)</Label>
-                        <Input type="number" name="proficiency" id="proficiency" required />
+                        <Input type="number" name="proficiency" id="proficiency" min="0" max="100" required />
                     </div>
                     <div>
                         <Label htmlFor="icon">Icon (Lucide Name)</Label>

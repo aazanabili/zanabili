@@ -24,13 +24,15 @@ interface AdminDashboardClientProps {
 export function AdminDashboardClient({ initialMessages, initialSkills, initialProjects }: AdminDashboardClientProps) {
     const router = useRouter();
     const [messages, setMessages] = useState(initialMessages);
-    const [skills] = useState(initialSkills);
-    const [projects] = useState(initialProjects);
+    const [skills, setSkills] = useState(initialSkills);
+    const [projects, setProjects] = useState(initialProjects);
 
     // Sync state with server props when they change (e.g. after router.refresh)
     useEffect(() => {
         setMessages(initialMessages);
-    }, [initialMessages]);
+        setSkills(initialSkills);
+        setProjects(initialProjects);
+    }, [initialMessages, initialSkills, initialProjects]);
 
     const unreadCount = messages.filter((m) => !m.isRead).length;
 
@@ -76,6 +78,44 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
             console.error("Failed to delete message", error);
             setMessages(previousMessages); // Revert
             alert("Failed to delete message");
+        }
+    };
+
+    const handleDeleteSkill = async (id: string) => {
+        if (!confirm("Are you sure you want to delete this skill?")) return;
+
+        const previousSkills = [...skills];
+        setSkills((prev) => prev.filter((s) => s._id !== id));
+
+        try {
+            const result = await deleteSkill(id);
+            if (!result.success) {
+                throw new Error("Server failed");
+            }
+            router.refresh();
+        } catch (error) {
+            console.error("Failed to delete skill", error);
+            setSkills(previousSkills);
+            alert("Failed to delete skill");
+        }
+    };
+
+    const handleDeleteProject = async (id: string) => {
+        if (!confirm("Are you sure you want to delete this project?")) return;
+
+        const previousProjects = [...projects];
+        setProjects((prev) => prev.filter((p) => p._id !== id));
+
+        try {
+            const result = await deleteProject(id);
+            if (!result.success) {
+                throw new Error("Server failed");
+            }
+            router.refresh();
+        } catch (error) {
+            console.error("Failed to delete project", error);
+            setProjects(previousProjects);
+            alert("Failed to delete project");
         }
     };
 
@@ -140,11 +180,14 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
                                         </div>
                                         <div className="flex items-center gap-2">
                                             <EditSkillDialog skill={skill} />
-                                            <form action={async () => {
-                                                await deleteSkill(skill._id);
-                                            }}>
-                                                <Button variant="ghost" size="sm" className="text-red-500">Delete</Button>
-                                            </form>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                className="text-red-500"
+                                                onClick={() => handleDeleteSkill(skill._id)}
+                                            >
+                                                Delete
+                                            </Button>
                                         </div>
                                     </div>
                                 ))}
@@ -169,11 +212,14 @@ export function AdminDashboardClient({ initialMessages, initialSkills, initialPr
                                         </div>
                                         <div className="flex items-center gap-2">
                                             <EditProjectDialog project={project} />
-                                            <form action={async () => {
-                                                await deleteProject(project._id);
-                                            }}>
-                                                <Button variant="ghost" size="sm" className="text-red-500">Delete</Button>
-                                            </form>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                className="text-red-500"
+                                                onClick={() => handleDeleteProject(project._id)}
+                                            >
+                                                Delete
+                                            </Button>
                                         </div>
                                     </div>
                                 ))}

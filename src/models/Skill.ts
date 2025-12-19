@@ -16,7 +16,7 @@ const SkillSchema: Schema = new Schema({
     category: {
         type: String,
         required: true,
-        enum: ['frontend', 'backend', 'tools', 'other']
+        // enum: ['frontend', 'backend', 'tools', 'other'] // Removed to allow freeform categories
     },
     // Use Object instead of Map for better JSON serialization support in Next.js
     description: {
@@ -31,4 +31,4 @@ if (process.env.NODE_ENV !== 'production') {
     delete mongoose.models.Skill;
 }
 
-export const Skill: Model<ISkill> = mongoose.models.Skill || mongoose.model<ISkill>('Skill', SkillSchema);
+export const Skill: Model<ISkill> = mongoose.models.Skill_v2 || mongoose.model<ISkill>('Skill_v2', SkillSchema, 'skills');
