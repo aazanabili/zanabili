@@ -1,5 +1,5 @@
 import { getPublicData } from "@/backend/actions/home";
-import { getSiteConfig } from "@/backend/actions/features/site-config";
+import { getSiteConfig } from "@/backend/actions/site-config";
 import { ContactForm } from "@/frontend/components/ContactForm";
 import { Navbar } from "@/frontend/components/Navbar";
 import { Footer } from "@/frontend/components/Footer";

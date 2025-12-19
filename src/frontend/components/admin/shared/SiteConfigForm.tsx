@@ -6,7 +6,7 @@ import { Input } from "@/frontend/components/ui/input";
 import { Label } from "@/frontend/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/frontend/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
-import { updateSiteConfig, getSiteConfig } from "@/backend/actions/features/site-config";
+import { updateSiteConfig, getSiteConfig } from "@/backend/actions/site-config";
 
 export function SiteConfigForm() {
     const [loading, setLoading] = useState(false);

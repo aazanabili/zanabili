@@ -9,7 +9,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/frontend/components/ui/dialog";
-import { addSkill } from "@/backend/actions/features/skills";
+import { addSkill } from "@/backend/actions/skills";
 import { SkillForm } from "@/frontend/components/admin/skills/SkillForm";
 
 export function AddSkillDialog() {

@@ -17,8 +17,8 @@ import { ServicesManager } from "@/frontend/components/admin/services/ServicesMa
 import { AboutManager } from "@/frontend/components/admin/about/AboutManager";
 import { getPosts } from "@/backend/actions/blog";
 import { logoutAdmin } from "@/backend/actions/auth";
-import { deleteSkill } from "@/backend/actions/features/skills";
-import { deleteProject } from "@/backend/actions/features/projects";
+import { deleteSkill } from "@/backend/actions/skills";
+import { deleteProject } from "@/backend/actions/projects";
 import { toggleReadStatus, deleteMessage } from "@/backend/actions/messages";
 import { ThemeToggle } from "@/frontend/components/ThemeToggle";
 

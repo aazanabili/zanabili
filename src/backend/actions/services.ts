@@ -3,7 +3,7 @@
 import dbConnect from "@/backend/lib/db";
 import { Service } from "@/backend/models/Service";
 import { revalidatePath } from "next/cache";
-import { translateLocalizedField } from "@/backend/lib/gemini";
+import { translateLocalizedField } from "@/backend/lib/translation-service";
 
 // --- Services ---
 export async function getServices() {

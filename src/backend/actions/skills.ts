@@ -4,7 +4,7 @@ import dbConnect from "@/backend/lib/db";
 import { Skill } from "@/backend/models/Skill";
 import { revalidatePath } from "next/cache";
 import { saveUploadedFile } from "@/backend/lib/upload";
-import { translateLocalizedField } from "@/backend/lib/gemini";
+import { translateLocalizedField } from "@/backend/lib/translation-service";
 
 // --- Skills ---
 export async function getSkills() {

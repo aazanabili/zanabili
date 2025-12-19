@@ -3,7 +3,7 @@
 import connectToDatabase from "@/backend/lib/db";
 import BlogPost, { IBlogPost } from "@/backend/models/BlogPost";
 import { revalidatePath } from "next/cache";
-import { translateLocalizedField } from "@/backend/lib/gemini";
+import { translateLocalizedField } from "@/backend/lib/translation-service";
 
 // Helper to generate slug from title
 function generateSlug(title: string): string {

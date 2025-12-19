@@ -4,7 +4,7 @@ import dbConnect from "@/backend/lib/db";
 import { Project } from "@/backend/models/Project";
 import { revalidatePath } from "next/cache";
 import { saveUploadedFile } from "@/backend/lib/upload";
-import { translateLocalizedField } from "@/backend/lib/gemini";
+import { translateLocalizedField } from "@/backend/lib/translation-service";
 
 // --- Projects ---
 export async function getProjects() {

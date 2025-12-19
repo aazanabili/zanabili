@@ -3,7 +3,7 @@
 import dbConnect from "@/backend/lib/db";
 import { SiteConfig } from "@/backend/models/SiteConfig";
 import { revalidatePath } from "next/cache";
-import { translateLocalizedField } from "@/backend/lib/gemini";
+import { translateLocalizedField } from "@/backend/lib/translation-service";
 
 // --- Site Config ---
 

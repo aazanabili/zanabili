@@ -6,8 +6,8 @@ import { Input } from "@/frontend/components/ui/input";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/frontend/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
-import { updateSiteConfig } from "@/backend/actions/features/site-config";
-import { uploadImage } from "@/backend/actions/features/ai";
+import { updateSiteConfig } from "@/backend/actions/site-config";
+import { uploadImage } from "@/backend/actions/ai";
 import { RichTextEditor } from "@/frontend/components/admin/shared/RichTextEditor";
 import { ImageUpload } from "@/frontend/components/admin/shared/ImageUpload";
 

@@ -9,7 +9,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/frontend/components/ui/dialog";
-import { addService } from "@/backend/actions/features/services";
+import { addService } from "@/backend/actions/services";
 import { ServiceForm } from "@/frontend/components/admin/services/ServiceForm";
 
 export function AddServiceDialog() {

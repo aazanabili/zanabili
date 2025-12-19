@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/frontend/components/
 import { Button } from "@/frontend/components/ui/button";
 import { AddServiceDialog } from "./AddServiceDialog";
 import { EditServiceDialog } from "./EditServiceDialog";
-import { deleteService } from "@/backend/actions/features/services";
+import { deleteService } from "@/backend/actions/services";
 import { useRouter } from "next/navigation";
 import { useState } from "react"; // For local optimistic updates if needed, though simpler via router.refresh
 

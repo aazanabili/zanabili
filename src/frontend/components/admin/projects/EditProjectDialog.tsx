@@ -9,7 +9,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/frontend/components/ui/dialog";
-import { updateProject } from "@/backend/actions/features/projects";
+import { updateProject } from "@/backend/actions/projects";
 import { ProjectForm } from "@/frontend/components/admin/projects/ProjectForm";
 
 export function EditProjectDialog({ project }: { project: any }) {

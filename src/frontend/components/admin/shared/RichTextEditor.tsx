@@ -28,7 +28,7 @@ import {
     Smile,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { uploadImage } from "@/backend/actions/features/ai";
+import { uploadImage } from "@/backend/actions/ai";
 
 interface RichTextEditorProps {
     content: string;

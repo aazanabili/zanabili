@@ -1,7 +1,7 @@
-import { getSkills } from "@/backend/actions/features/skills";
-import { getProjects } from "@/backend/actions/features/projects";
-import { getServices } from "@/backend/actions/features/services";
-import { getSiteConfig } from "@/backend/actions/features/site-config";
+import { getSkills } from "@/backend/actions/skills";
+import { getProjects } from "@/backend/actions/projects";
+import { getServices } from "@/backend/actions/services";
+import { getSiteConfig } from "@/backend/actions/site-config";
 import { getMessages } from "@/backend/actions/messages";
 import { getPosts } from "@/backend/actions/blog";
 import { AdminDashboardClient } from "@/frontend/components/admin/AdminDashboardClient";
