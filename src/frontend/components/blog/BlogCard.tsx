@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Badge } from "@/frontend/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/frontend/components/ui/card";
 import { CalendarIcon } from "lucide-react";
@@ -30,10 +31,12 @@ export function BlogCard({ post, locale }: BlogCardProps) {
         <Card className="h-full flex flex-col overflow-hidden transition-all hover:shadow-lg">
             <Link href={`/${locale}/blog/${post.slug}`} className="block h-48 overflow-hidden bg-muted relative group">
                 {post.coverImage ? (
-                    <img
+                    <Image
                         src={post.coverImage}
                         alt={title}
-                        className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                        fill
+                        className="object-cover transition-transform group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center bg-secondary text-muted-foreground">

@@ -5,6 +5,7 @@ import { Project } from "@/backend/models/Project";
 import { revalidatePath } from "next/cache";
 import { saveUploadedFile } from "@/backend/lib/upload";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
+import { requireAuth } from "@/backend/lib/auth";
 
 // --- Projects ---
 export async function getProjects() {
@@ -15,6 +16,7 @@ export async function getProjects() {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function addProject(data: any) {
+    await requireAuth();
     await dbConnect();
 
     // Check if image is a File and save it
@@ -37,6 +39,7 @@ export async function addProject(data: any) {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function updateProject(id: string, data: any) {
+    await requireAuth();
     await dbConnect();
 
     // Check if image is a File and save it
@@ -58,6 +61,7 @@ export async function updateProject(id: string, data: any) {
 }
 
 export async function deleteProject(id: string) {
+    await requireAuth();
     try {
         await dbConnect();
         await Project.findByIdAndDelete(id);

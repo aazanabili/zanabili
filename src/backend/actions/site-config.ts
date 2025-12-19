@@ -4,6 +4,7 @@ import dbConnect from "@/backend/lib/db";
 import { SiteConfig } from "@/backend/models/SiteConfig";
 import { revalidatePath } from "next/cache";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
+import { requireAuth } from "@/backend/lib/auth";
 
 // --- Site Config ---
 
@@ -15,6 +16,7 @@ export async function getSiteConfig(section: string) {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function updateSiteConfig(section: string, content: any) {
+    await requireAuth();
     try {
         await dbConnect();
 

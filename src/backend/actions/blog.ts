@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAuth } from "@/backend/lib/auth";
+
 import connectToDatabase from "@/backend/lib/db";
 import BlogPost, { IBlogPost } from "@/backend/models/BlogPost";
 import { revalidatePath } from "next/cache";
@@ -44,6 +46,7 @@ export async function getPostBySlug(slug: string) {
 import { saveUploadedFile } from "@/backend/lib/upload";
 
 export async function createPost(formData: FormData) {
+    await requireAuth();
     try {
         await connectToDatabase();
 
@@ -100,6 +103,7 @@ export async function createPost(formData: FormData) {
 }
 
 export async function updatePost(id: string, formData: FormData) {
+    await requireAuth();
     try {
         await connectToDatabase();
 
@@ -157,6 +161,7 @@ export async function updatePost(id: string, formData: FormData) {
 }
 
 export async function deletePost(id: string) {
+    await requireAuth();
     try {
         await connectToDatabase();
         await BlogPost.findByIdAndDelete(id);
@@ -169,3 +174,4 @@ export async function deletePost(id: string) {
         return { success: false, error: "Failed to delete post" };
     }
 }
+

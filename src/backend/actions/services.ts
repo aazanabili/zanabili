@@ -4,6 +4,7 @@ import dbConnect from "@/backend/lib/db";
 import { Service } from "@/backend/models/Service";
 import { revalidatePath } from "next/cache";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
+import { requireAuth } from "@/backend/lib/auth";
 
 // --- Services ---
 export async function getServices() {
@@ -14,6 +15,7 @@ export async function getServices() {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function addService(data: any) {
+    await requireAuth();
     await dbConnect();
     if (data.title) await translateLocalizedField(data.title);
     if (data.description) await translateLocalizedField(data.description);
@@ -25,6 +27,7 @@ export async function addService(data: any) {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function updateService(id: string, data: any) {
+    await requireAuth();
     try {
         await dbConnect();
         if (data.title) await translateLocalizedField(data.title);
@@ -40,6 +43,7 @@ export async function updateService(id: string, data: any) {
 }
 
 export async function deleteService(id: string) {
+    await requireAuth();
     try {
         await dbConnect();
         await Service.findByIdAndDelete(id);

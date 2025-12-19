@@ -5,6 +5,7 @@ import { Skill } from "@/backend/models/Skill";
 import { revalidatePath } from "next/cache";
 import { saveUploadedFile } from "@/backend/lib/upload";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
+import { requireAuth } from "@/backend/lib/auth";
 
 // --- Skills ---
 export async function getSkills() {
@@ -15,6 +16,7 @@ export async function getSkills() {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function addSkill(data: any) {
+    await requireAuth();
     await dbConnect();
 
     // Check if image is a File and save it
@@ -36,6 +38,7 @@ export async function addSkill(data: any) {
 }
 
 export async function deleteSkill(id: string) {
+    await requireAuth();
     try {
         await dbConnect();
         await Skill.findByIdAndDelete(id);
@@ -50,6 +53,7 @@ export async function deleteSkill(id: string) {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function updateSkill(id: string, data: any) {
+    await requireAuth();
     await dbConnect();
 
     // Check if image is a File and save it

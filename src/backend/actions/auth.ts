@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { encrypt } from "@/backend/lib/auth";
 
 export async function loginAdmin(formData: FormData) {
     const password = formData.get("password");
@@ -15,8 +16,12 @@ export async function loginAdmin(formData: FormData) {
     // Use environment variable or default
     const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
 
-    if (password === adminPassword) {
-        (await cookies()).set("admin_session", process.env.ADMIN_SECRET!, {
+    if (password === adminPassword) { // Note: In production this should verifyPassword(password, storedHash)
+
+        // Create session
+        const token = await encrypt({ role: 'admin', expires: Date.now() + 24 * 60 * 60 * 1000 });
+
+        (await cookies()).set("admin_session", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             path: "/",
