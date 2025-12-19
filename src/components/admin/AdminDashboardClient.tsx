@@ -140,6 +140,16 @@ export function AdminDashboardClient({
         }
     };
 
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    if (!mounted) {
+        return null; // or a loading skeleton
+    }
+
     return (
         <div className="container mx-auto p-8">
             <div className="flex justify-between items-center mb-8">

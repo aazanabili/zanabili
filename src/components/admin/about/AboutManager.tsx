@@ -7,10 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { updateSiteConfig } from "@/actions/features/site-config";
-import { uploadImage, generateAiProfilePic } from "@/actions/features/ai";
+import { uploadImage } from "@/actions/features/ai";
 import { RichTextEditor } from "@/components/admin/shared/RichTextEditor";
 import { ImageUpload } from "@/components/admin/shared/ImageUpload";
-import { Sparkles } from "lucide-react";
 
 export function AboutManager({ initialConfig }: { initialConfig: any }) {
     const [loading, setLoading] = useState(false);
@@ -34,33 +33,6 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
             ...prev,
             [field]: { ...prev[field], [lang]: value }
         }));
-    };
-
-
-
-    // AI Enhancement Handler
-    const handleAiEnhance = async () => {
-        if (!data.profileImage) {
-            alert("Please upload an image first.");
-            return;
-        }
-
-        setLoading(true);
-        try {
-            const result = await generateAiProfilePic(data.profileImage);
-            if (result.success && result.newImageUrl) {
-                setData((prev: any) => ({ ...prev, profileImage: result.newImageUrl }));
-                alert(result.message || "Image enhanced successfully!");
-            } else {
-                console.error("AI Error:", result.error);
-                alert("Failed to enhance image: " + (result.error || "Unknown error"));
-            }
-        } catch (error) {
-            console.error(error);
-            alert("An error occurred during AI enhancement.");
-        } finally {
-            setLoading(false);
-        }
     };
 
     const handleImageUpload = async (file: File | null) => {
@@ -176,19 +148,6 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                     <div className="p-4 border rounded-lg bg-card/50 space-y-4">
                         <div className="flex items-center justify-between">
                             <h3 className="font-semibold text-primary">Profile Picture</h3>
-                            {data.profileImage && (
-                                <Button
-                                    size="sm"
-                                    variant="secondary"
-                                    className="gap-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white hover:from-yellow-500 hover:to-orange-600 border-none animate-in fade-in"
-                                    onClick={handleAiEnhance}
-                                    type="button"
-                                    title="Enhance with Nano Banana AI"
-                                >
-                                    <Sparkles className="w-4 h-4" />
-                                    Edit with Nano Banana
-                                </Button>
-                            )}
                         </div>
                         <div className="grid md:grid-cols-2 gap-6">
                             <ImageUpload
@@ -199,7 +158,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                             />
                             <div className="flex items-center justify-center p-4 bg-muted/20 rounded-lg text-sm text-muted-foreground text-center">
                                 {data.profileImage ? (
-                                    "Image ready. Click 'Edit with Nano Banana' to enhance using AI."
+                                    "Image uploaded successfully."
                                 ) : (
                                     "Upload an image to replace the default emoji."
                                 )}
