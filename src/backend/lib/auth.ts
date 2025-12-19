@@ -1,33 +1,8 @@
-import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { compare, hash } from 'bcryptjs';
+import { decrypt, encrypt, SessionPayload } from './session';
 
-const SECRET_KEY = process.env.ADMIN_SECRET || 'your-fallback-secret-key-change-this';
-const key = new TextEncoder().encode(SECRET_KEY);
-
-interface SessionPayload {
-    role: 'admin';
-    expires: number;
-}
-
-export async function encrypt(payload: SessionPayload) {
-    return await new SignJWT(payload as any)
-        .setProtectedHeader({ alg: 'HS256' })
-        .setIssuedAt()
-        .setExpirationTime('1 day')
-        .sign(key);
-}
-
-export async function decrypt(input: string): Promise<SessionPayload | null> {
-    try {
-        const { payload } = await jwtVerify(input, key, {
-            algorithms: ['HS256'],
-        });
-        return payload as any;
-    } catch {
-        return null;
-    }
-}
+export { encrypt, decrypt, type SessionPayload };
 
 export async function verifySession() {
     const cookie = (await cookies()).get('admin_session')?.value;
