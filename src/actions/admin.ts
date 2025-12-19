@@ -12,8 +12,23 @@ export async function getSkills() {
     return JSON.parse(JSON.stringify(skills));
 }
 
+import { saveUploadedFile } from "@/lib/upload";
+
+// ...
+
 export async function addSkill(data: any) {
     await dbConnect();
+
+    // Check if image is a File and save it
+    if (data.image instanceof File) {
+        const imageUrl = await saveUploadedFile(data.image);
+        if (imageUrl) {
+            data.image = imageUrl;
+        } else {
+            delete data.image; // failed or empty
+        }
+    }
+
     await Skill.create(data);
     revalidatePath("/");
     revalidatePath("/admin");
@@ -28,6 +43,18 @@ export async function deleteSkill(id: string) {
 
 export async function updateSkill(id: string, data: any) {
     await dbConnect();
+
+    // Check if image is a File and save it
+    if (data.image instanceof File && data.image.size > 0) {
+        const imageUrl = await saveUploadedFile(data.image);
+        if (imageUrl) {
+            data.image = imageUrl;
+        }
+    } else {
+        // If not a new file, don't overwrite with "undefined" or empty object
+        delete data.image;
+    }
+
     await Skill.findByIdAndUpdate(id, data);
     revalidatePath("/");
     revalidatePath("/admin");
@@ -42,6 +69,17 @@ export async function getProjects() {
 
 export async function addProject(data: any) {
     await dbConnect();
+
+    // Check if image is a File and save it
+    if (data.image instanceof File) {
+        const imageUrl = await saveUploadedFile(data.image);
+        if (imageUrl) {
+            data.image = imageUrl;
+        } else {
+            delete data.image; // failed or empty
+        }
+    }
+
     await Project.create(data);
     revalidatePath("/");
     revalidatePath("/admin");
@@ -49,6 +87,17 @@ export async function addProject(data: any) {
 
 export async function updateProject(id: string, data: any) {
     await dbConnect();
+
+    // Check if image is a File and save it
+    if (data.image instanceof File && data.image.size > 0) {
+        const imageUrl = await saveUploadedFile(data.image);
+        if (imageUrl) {
+            data.image = imageUrl;
+        }
+    } else {
+        delete data.image;
+    }
+
     await Project.findByIdAndUpdate(id, data);
     revalidatePath("/");
     revalidatePath("/admin");

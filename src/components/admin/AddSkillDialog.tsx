@@ -12,6 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { addSkill } from "@/actions/admin";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 export function AddSkillDialog() {
     const [open, setOpen] = useState(false);
@@ -56,9 +57,12 @@ export function AddSkillDialog() {
                         <Label htmlFor="icon">Icon (Lucide Name)</Label>
                         <Input name="icon" id="icon" placeholder="e.g. Code, Database" />
                     </div>
+
+
+                    // ... inside component ...
+
                     <div>
-                        <Label htmlFor="image">Image URL</Label>
-                        <Input name="image" id="image" placeholder="https://..." />
+                        <ImageUpload name="image" label="Skill Image" />
                     </div>
                     <div>
                         <Label htmlFor="description">Description (EN)</Label>

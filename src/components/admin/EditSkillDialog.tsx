@@ -12,6 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { updateSkill } from "@/actions/admin";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 export function EditSkillDialog({ skill }: { skill: any }) {
     const [open, setOpen] = useState(false);
@@ -58,8 +59,7 @@ export function EditSkillDialog({ skill }: { skill: any }) {
                         <Input name="icon" id="edit-icon" defaultValue={skill.icon} />
                     </div>
                     <div>
-                        <Label htmlFor="edit-image">Image URL</Label>
-                        <Input name="image" id="edit-image" defaultValue={skill.image} />
+                        <ImageUpload name="image" label="Skill Image" defaultValue={skill.image} />
                     </div>
                     <div>
                         <Label htmlFor="edit-description">Description (EN)</Label>

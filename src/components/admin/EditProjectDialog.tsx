@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { updateProject } from "@/actions/admin";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 export function EditProjectDialog({ project }: { project: any }) {
     const [open, setOpen] = useState(false);
@@ -59,8 +60,7 @@ export function EditProjectDialog({ project }: { project: any }) {
                         <Input name="tech_stack" id="edit-tech_stack" defaultValue={project.tech_stack?.join(", ")} required />
                     </div>
                     <div>
-                        <Label htmlFor="edit-image">Image URL</Label>
-                        <Input name="image" id="edit-image" defaultValue={project.image} required />
+                        <ImageUpload name="image" label="Project Image" defaultValue={project.image} />
                     </div>
                     <div className="flex gap-2">
                         <div className="flex-1">

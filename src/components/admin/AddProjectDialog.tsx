@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { addProject } from "@/actions/admin";
+import { ImageUpload } from "@/components/admin/ImageUpload";
 
 export function AddProjectDialog() {
     const [open, setOpen] = useState(false);
@@ -52,9 +53,12 @@ export function AddProjectDialog() {
                         <Label htmlFor="tech_stack">Tech Stack (comma separated)</Label>
                         <Input name="tech_stack" id="tech_stack" required />
                     </div>
+
+
+                    // ...
+
                     <div>
-                        <Label htmlFor="image">Image URL</Label>
-                        <Input name="image" id="image" required />
+                        <ImageUpload name="image" label="Project Image" />
                     </div>
                     <div className="flex gap-2">
                         <div className="flex-1">
