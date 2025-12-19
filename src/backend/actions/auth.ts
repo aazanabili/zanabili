@@ -2,22 +2,29 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { encrypt } from "@/backend/lib/auth";
+import { encrypt, verifyPassword, hashPassword, requireAuth } from "@/backend/lib/auth";
+import dbConnect from "@/backend/lib/db";
+import { SiteConfig } from "@/backend/models/SiteConfig";
 
 export async function loginAdmin(formData: FormData) {
-    const password = formData.get("password");
-    const secret = process.env.ADMIN_SECRET;
+    const password = formData.get("password") as string;
 
-    // Simple password check (In real app, use hashed password/env comparison)
-    // Here we compare against the secret used for session cookie content for simplicity
-    // Ideally: compare password input against a stored password, then set session cookie.
-    // For this demo: Password is the SECRET itself.
+    await dbConnect();
 
-    // Use environment variable or default
-    const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+    // Check if security config exists in database
+    const securityConfig = await SiteConfig.findOne({ section: 'security' }).lean();
+    let isPasswordCorrect = false;
 
-    if (password === adminPassword) { // Note: In production this should verifyPassword(password, storedHash)
+    if (securityConfig && securityConfig.content?.adminPasswordHash) {
+        // Verify against hashed password in database
+        isPasswordCorrect = await verifyPassword(password, securityConfig.content.adminPasswordHash);
+    } else {
+        // Fallback to environment variable if no password in database
+        const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+        isPasswordCorrect = password === adminPassword;
+    }
 
+    if (isPasswordCorrect) {
         // Create session
         const token = await encrypt({ role: 'admin', expires: Date.now() + 24 * 60 * 60 * 1000 });
 
@@ -36,4 +43,50 @@ export async function loginAdmin(formData: FormData) {
 export async function logoutAdmin() {
     (await cookies()).delete("admin_session");
     redirect("/admin/login");
+}
+
+export async function changeAdminPassword(formData: FormData) {
+    const session = await requireAuth();
+    if (!session) return { error: "Unauthorized" };
+
+    const oldPassword = formData.get("oldPassword") as string;
+    const newPassword = formData.get("newPassword") as string;
+    const confirmPassword = formData.get("confirmPassword") as string;
+
+    if (newPassword !== confirmPassword) {
+        return { error: "New passwords do not match" };
+    }
+
+    await dbConnect();
+
+    // Verify old password
+    const securityConfig = await SiteConfig.findOne({ section: 'security' }).lean();
+    let isOldPasswordCorrect = false;
+
+    if (securityConfig && securityConfig.content?.adminPasswordHash) {
+        isOldPasswordCorrect = await verifyPassword(oldPassword, securityConfig.content.adminPasswordHash);
+    } else {
+        const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+        isOldPasswordCorrect = oldPassword === adminPassword;
+    }
+
+    if (!isOldPasswordCorrect) {
+        return { error: "Incorrect old password" };
+    }
+
+    // Hash new password and save to database
+    const hashedPassword = await hashPassword(newPassword);
+
+    await SiteConfig.findOneAndUpdate(
+        { section: 'security' },
+        {
+            $set: {
+                section: 'security',
+                content: { adminPasswordHash: hashedPassword }
+            }
+        },
+        { upsert: true, new: true }
+    );
+
+    return { success: "Password changed successfully" };
 }

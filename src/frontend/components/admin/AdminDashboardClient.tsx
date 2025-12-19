@@ -21,6 +21,7 @@ import { deleteSkill } from "@/backend/actions/skills";
 import { deleteProject } from "@/backend/actions/projects";
 import { toggleReadStatus, deleteMessage } from "@/backend/actions/messages";
 import { ThemeToggle } from "@/frontend/components/ThemeToggle";
+import { ChangePasswordForm } from "@/frontend/components/admin/security/ChangePasswordForm";
 
 interface AdminDashboardClientProps {
     initialMessages: any[];
@@ -304,8 +305,9 @@ export function AdminDashboardClient({
                 </TabsContent>
 
                 <TabsContent value="settings">
-                    <div className="grid gap-4 max-w-2xl">
+                    <div className="grid gap-6 max-w-4xl grid-cols-1 md:grid-cols-2">
                         <SiteConfigForm />
+                        <ChangePasswordForm />
                     </div>
                 </TabsContent>
             </Tabs>
