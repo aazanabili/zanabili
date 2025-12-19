@@ -8,29 +8,61 @@ import { deletePost } from "@/actions/blog";
 import { Badge } from "@/components/ui/badge";
 import { Edit, Trash } from "lucide-react";
 
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
+
 interface BlogManagerProps {
     posts: any[];
 }
 
 export function BlogManager({ posts }: BlogManagerProps) {
+    const [searchQuery, setSearchQuery] = useState("");
+
     const handleDelete = async (id: string) => {
         if (confirm("Are you sure you want to delete this post?")) {
             await deletePost(id);
         }
     };
 
+    const filteredPosts = posts.filter(post => {
+        const query = searchQuery.toLowerCase();
+        const titleEn = post.title?.en?.toLowerCase() || "";
+        const titleAr = post.title?.ar?.toLowerCase() || "";
+        // const titleDe = post.title?.de?.toLowerCase() || ""; // Assuming 'de' exists if used elsewhere
+        const contentEn = post.content?.en?.toLowerCase() || "";
+        const contentAr = post.content?.ar?.toLowerCase() || "";
+        const slug = post.slug?.toLowerCase() || "";
+
+        return titleEn.includes(query) ||
+            titleAr.includes(query) ||
+            contentEn.includes(query) ||
+            contentAr.includes(query) ||
+            slug.includes(query);
+    });
+
     return (
         <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
+            <CardHeader className="flex flex-row items-center justify-between gap-4">
                 <CardTitle>Blog Posts</CardTitle>
+                <div className="flex items-center gap-2 flex-1 max-w-sm ml-auto mr-4">
+                    <Search className="w-4 h-4 text-muted-foreground" />
+                    <Input
+                        placeholder="Search posts..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="h-8"
+                    />
+                </div>
                 <PostEditorDialog />
             </CardHeader>
             <CardContent>
-                {posts.length === 0 ? (
-                    <p className="text-muted-foreground text-center py-8">No posts found.</p>
+                {filteredPosts.length === 0 ? (
+                    <p className="text-muted-foreground text-center py-8">
+                        {searchQuery ? "No posts match your search." : "No posts found."}
+                    </p>
                 ) : (
                     <div className="grid gap-4">
-                        {posts.map((post) => (
+                        {filteredPosts.map((post) => (
                             <div key={post._id} className="flex items-center justify-between p-4 border rounded-lg">
                                 <div className="flex items-center gap-4">
                                     {post.coverImage ? (
