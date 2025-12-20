@@ -1,13 +1,10 @@
 "use client";
 
 import { useEditor, EditorContent } from "@tiptap/react";
-import { Extension } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 import { TextStyle } from "@tiptap/extension-text-style";
-import FontFamily from "@tiptap/extension-font-family";
-import Color from "@tiptap/extension-color";
 import Youtube from "@tiptap/extension-youtube";
 import { Button } from "@/frontend/components/ui/button";
 import EmojiPicker, { EmojiClickData } from "emoji-picker-react";
@@ -27,7 +24,7 @@ import {
     Heading2,
     Smile,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { uploadImage } from "@/backend/actions/ai";
 
 interface RichTextEditorProps {
@@ -36,55 +33,41 @@ interface RichTextEditorProps {
     lang: 'en' | 'ar' | 'de';
 }
 
-export const FontSize = Extension.create({
-    name: 'fontSize',
-    addOptions() {
+const UnifiedTextStyle = TextStyle.extend({
+    addAttributes() {
         return {
-            types: ['textStyle'],
-        };
-    },
-    addGlobalAttributes() {
-        return [
-            {
-                types: this.options.types,
-                attributes: {
-                    fontSize: {
-                        default: null,
-                        parseHTML: (element: HTMLElement) => element.style.fontSize.replace(/['"]+/g, ''),
-                        renderHTML: (attributes: Record<string, unknown>) => {
-                            if (!attributes.fontSize) {
-                                return {};
-                            }
-                            return {
-                                style: `font-size: ${attributes.fontSize}`,
-                            };
-                        },
-                    },
+            ...this.parent?.(),
+            color: {
+                default: null,
+                parseHTML: element => element.style.color || null,
+                renderHTML: attributes => {
+                    if (!attributes.color) return {};
+                    return { style: `color: ${attributes.color}` };
                 },
             },
-        ];
-    },
-    addCommands() {
-        return {
-            setFontSize: (fontSize: string) => ({ chain }: { chain: unknown }) => {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                return (chain as any)()
-                    .setMark('textStyle', { fontSize })
-                    .run();
+            fontSize: {
+                default: null,
+                parseHTML: element => element.style.fontSize || null,
+                renderHTML: attributes => {
+                    if (!attributes.fontSize) return {};
+                    return { style: `font-size: ${attributes.fontSize}` };
+                },
             },
-            unsetFontSize: () => ({ chain }: { chain: unknown }) => {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                return (chain as any)()
-                    .setMark('textStyle', { fontSize: null })
-                    .removeEmptyTextStyle()
-                    .run();
+            fontFamily: {
+                default: null,
+                parseHTML: element => element.style.fontFamily || null,
+                renderHTML: attributes => {
+                    if (!attributes.fontFamily) return {};
+                    return { style: `font-family: ${attributes.fontFamily}` };
+                },
             },
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        } as any;
+        };
     },
 });
 
 export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps) {
+    const lastContentRef = useRef(content);
+
     const editor = useEditor({
         extensions: [
             StarterKit,
@@ -92,17 +75,18 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
             Link.configure({
                 openOnClick: false,
             }),
-            TextStyle,
-            FontFamily,
-            FontSize,
-            Color,
+            UnifiedTextStyle,
             Youtube.configure({
                 controls: false,
             }),
         ],
         content,
         onUpdate: ({ editor }) => {
-            onChange(editor.getHTML());
+            const html = editor.getHTML();
+            if (html !== lastContentRef.current) {
+                lastContentRef.current = html;
+                onChange(html);
+            }
         },
         immediatelyRender: false,
         editorProps: {
@@ -114,12 +98,9 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                     const file = event.dataTransfer.files[0];
                     if (file.type.startsWith('image/')) {
                         event.preventDefault();
-                        // Logic to upload
                         const formData = new FormData();
                         formData.append('file', file);
 
-                        // We need a way to upload. I'll call a server action.
-                        // Since server actions can be called directly:
                         uploadImage(formData).then((res) => {
                             if (res?.success && res.url) {
                                 const { schema } = view.state;
@@ -131,7 +112,7 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                                 }
                             }
                         });
-                        return true; // Handled
+                        return true;
                     }
                 }
                 return false;
@@ -140,8 +121,9 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
     });
 
     useEffect(() => {
-        if (editor && content !== editor.getHTML()) {
-            editor.commands.setContent(content);
+        if (editor && content !== editor.getHTML() && content !== lastContentRef.current) {
+            lastContentRef.current = content;
+            editor.commands.setContent(content, { emitUpdate: false });
         }
     }, [content, editor]);
 
@@ -180,8 +162,11 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
     };
 
     const handleFontSizeChange = (size: string) => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (editor.chain().focus() as any).setFontSize(size).run();
+        if (!size) {
+            editor.chain().focus().setMark('textStyle', { fontSize: null }).run();
+        } else {
+            editor.chain().focus().setMark('textStyle', { fontSize: size }).run();
+        }
     };
 
     return (
@@ -189,7 +174,7 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
             <div className="border-b bg-background p-2 flex flex-wrap gap-1 items-center sticky top-0 z-10 px-6 shadow-sm">
                 <select
                     className="h-8 w-32 border rounded-md text-sm bg-background px-2"
-                    onChange={(e) => editor.chain().focus().setFontFamily(e.target.value).run()}
+                    onChange={(e) => editor.chain().focus().setMark('textStyle', { fontFamily: e.target.value }).run()}
                     value={editor.getAttributes('textStyle').fontFamily || ""}
                     title="Font Family"
                 >
@@ -220,7 +205,7 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                 <input
                     type="color"
                     className="h-8 w-8 cursor-pointer border rounded-md"
-                    onInput={(e) => editor.chain().focus().setColor((e.target as HTMLInputElement).value).run()}
+                    onInput={(e) => editor.chain().focus().setMark('textStyle', { color: (e.target as HTMLInputElement).value }).run()}
                     value={editor.getAttributes('textStyle').color || "#000000"}
                     title="Text Color"
                 />
@@ -228,7 +213,7 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                     type="button"
                     variant="ghost"
                     size="sm"
-                    onClick={() => editor.chain().focus().unsetColor().run()}
+                    onClick={() => editor.chain().focus().setMark('textStyle', { color: null }).run()}
                     title="Reset Color"
                 >
                     <div className="w-4 h-4 rounded-full border border-current flex items-center justify-center text-xs">A</div>
