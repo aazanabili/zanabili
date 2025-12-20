@@ -8,6 +8,7 @@ const nextConfig = {
         serverActions: {
             bodySizeLimit: '10mb' as any,
         },
+        allowedDevOrigins: ['72.61.80.152', 'localhost:3000', 'zanabili.dev'],
     },
 };
 
