@@ -78,27 +78,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               const skillDesc = skill.description?.[locale] || skill.description?.['en'] || (typeof skill.description === 'string' ? skill.description : null);
 
               return (
-                <SpotlightCard key={skill._id} className="p-6 flex flex-col items-center justify-center text-center w-64 md:w-72 bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md border-neutral-200 dark:border-neutral-800 hover:border-indigo-500/50 transition-all duration-300">
-                  <div className="relative mx-auto w-24 h-24 flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mb-4 shadow-xl group-hover:scale-110 transition-transform duration-300 ring-2 ring-neutral-200 dark:ring-neutral-700/50">
+                <SpotlightCard key={skill._id} className="p-3 flex flex-col items-center justify-center text-center w-32 md:w-36 bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md border-neutral-200 dark:border-neutral-800 hover:border-indigo-500/50 transition-all duration-300">
+                  <div className="relative mx-auto w-12 h-12 flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mb-3 shadow-md group-hover:scale-110 transition-transform duration-300 ring-2 ring-neutral-200 dark:ring-neutral-700/50">
                     {skill.image ? (
                       <img src={skill.image} alt={skillName} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="text-2xl font-bold text-neutral-500">{skillName.substring(0, 2)}</div>
+                      <div className="text-xl font-bold text-neutral-500">{skillName.substring(0, 2)}</div>
                     )}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-lg">{skillName}</h3>
+                    <h3 className="font-semibold text-sm leading-tight">{skillName}</h3>
                     {skillDesc ? (
                       <div
-                        className="text-xs text-muted-foreground mt-1 line-clamp-2 prose-sm dark:prose-invert"
+                        className="text-[10px] text-muted-foreground mt-0.5 line-clamp-1 prose-sm dark:prose-invert"
                         dangerouslySetInnerHTML={{ __html: skillDesc }}
                       />
                     ) : null}
                   </div>
-                  <div className="w-full bg-neutral-800 h-1 rounded-full overflow-hidden mt-2">
+                  <div className="w-full bg-neutral-800 h-0.5 rounded-full overflow-hidden mt-2">
                     <div className="bg-primary h-full" style={{ width: `${skill.proficiency}%` }} />
                   </div>
-                  <span className="text-xs text-muted-foreground">{skill.proficiency}%</span>
+                  <span className="text-[10px] text-muted-foreground">{skill.proficiency}%</span>
                 </SpotlightCard>
               )
             })}
