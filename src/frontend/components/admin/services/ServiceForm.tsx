@@ -6,6 +6,7 @@ import { Input } from "@/frontend/components/ui/input";
 import { Label } from "@/frontend/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
 import { RichTextEditor } from "@/frontend/components/admin/shared/RichTextEditor";
+import { IconPicker } from "./IconPicker";
 
 interface ServiceFormData {
     title: { en: string; ar: string; de: string };
@@ -87,13 +88,10 @@ export function ServiceForm({ initialData, onSubmit, submitLabel }: ServiceFormP
 
             <div className="pt-4 border-t">
                 <div>
-                    <Label htmlFor="icon">Icon (Lucide Name)</Label>
-                    <Input
-                        id="icon"
+                    <Label className="mb-2 block">Service Icon</Label>
+                    <IconPicker
                         value={formData.icon}
-                        onChange={(e) => setFormData(prev => ({ ...prev, icon: e.target.value }))}
-                        placeholder="e.g. Code, Database"
-                        required
+                        onChange={(val) => setFormData(prev => ({ ...prev, icon: val }))}
                     />
                 </div>
             </div>

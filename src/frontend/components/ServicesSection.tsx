@@ -1,12 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { SpotlightCard } from "./SpotlightCard";
-import { Code, Server, Terminal, Smartphone, Database, Cloud } from "lucide-react";
+import { IconMap } from "@/frontend/constants/icons";
 import { getServices } from "@/backend/actions/services";
-
-// Map string icon names to components
-const IconMap: { [key: string]: any } = {
-    Code, Server, Terminal, Smartphone, Database, Cloud
-};
+import { Code } from "lucide-react";
 
 export async function ServicesSection({ locale }: { locale: string }) {
     const t = await getTranslations({ locale, namespace: "Services" });
