@@ -1,6 +1,6 @@
 "use client";
 
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent, mergeAttributes } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
@@ -33,6 +33,8 @@ interface RichTextEditorProps {
     lang: 'en' | 'ar' | 'de';
 }
 
+
+
 const UnifiedTextStyle = TextStyle.extend({
     addAttributes() {
         return {
@@ -40,28 +42,24 @@ const UnifiedTextStyle = TextStyle.extend({
             color: {
                 default: null,
                 parseHTML: element => element.style.color || null,
-                renderHTML: attributes => {
-                    if (!attributes.color) return {};
-                    return { style: `color: ${attributes.color}` };
-                },
             },
             fontSize: {
                 default: null,
                 parseHTML: element => element.style.fontSize || null,
-                renderHTML: attributes => {
-                    if (!attributes.fontSize) return {};
-                    return { style: `font-size: ${attributes.fontSize}` };
-                },
             },
             fontFamily: {
                 default: null,
                 parseHTML: element => element.style.fontFamily || null,
-                renderHTML: attributes => {
-                    if (!attributes.fontFamily) return {};
-                    return { style: `font-family: ${attributes.fontFamily}` };
-                },
             },
         };
+    },
+    renderHTML({ HTMLAttributes }) {
+        const styles: string[] = [];
+        if (HTMLAttributes.color) styles.push(`color: ${HTMLAttributes.color} !important`);
+        if (HTMLAttributes.fontSize) styles.push(`font-size: ${HTMLAttributes.fontSize} !important`);
+        if (HTMLAttributes.fontFamily) styles.push(`font-family: ${HTMLAttributes.fontFamily} !important`);
+
+        return ['span', mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, { style: styles.join('; ') }), 0];
     },
 });
 
@@ -158,7 +156,9 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
     };
 
     const onEmojiClick = (emojiData: EmojiClickData) => {
-        editor.chain().focus().insertContent(emojiData.emoji).run();
+        if (editor) {
+            editor.chain().focus().insertContent(emojiData.emoji).run();
+        }
     };
 
     const handleFontSizeChange = (size: string) => {
