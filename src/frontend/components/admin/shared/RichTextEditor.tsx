@@ -39,17 +39,9 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
     return (
         <div className={`rounded-md border overflow-hidden ${lang === 'ar' ? 'rtl' : 'ltr'}`}>
             <Editor
-                // apiKey="no-api-key" // Using open source/self-hosted logic if possible, or warning mode
-                tinymceScriptSrc="/tinymce/tinymce.min.js" // We might need to copy files or just let it load from cloud if easy. 
-                // Actually, npm install tinymce doesn't auto-expose to public. 
-                // Easiest "zero-config" for Next.js usually involves `tinymceScriptSrc` pointing to a public file OR using the cloud key.
-                // Since I cannot setup public static file copying easily without editing next.config or build scripts, 
-                // I will try to use the CDN version by NOT setting `tinymceScriptSrc` but letting the wrapper default to Cloud (which might show a warning).
-                // Or better: use the `license_key: 'gpl'` with the script loaded from node_modules if we can map it.
-                // Let's try standard Cloud loading first as it's most robust, but it might show "API Key Required" banner.
-                // Alternative: Use a public CDN URL for the script src.
                 tinymceScriptSrc="https://cdnjs.cloudflare.com/ajax/libs/tinymce/7.6.0/tinymce.min.js"
 
+                licenseKey='gpl'
                 onInit={(_evt, editor) => editorRef.current = editor}
                 value={content}
                 onEditorChange={(newValue) => onChange(newValue)}
@@ -57,7 +49,6 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                     height: 600,
                     menubar: true,
                     directionality: lang === 'ar' ? 'rtl' : 'ltr',
-                    license_key: 'gpl',
                     skin: isDark ? "oxide-dark" : "oxide",
                     content_css: isDark ? "dark" : "default",
                     plugins: [
