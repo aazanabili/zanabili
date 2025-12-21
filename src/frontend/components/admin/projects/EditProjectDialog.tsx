@@ -34,7 +34,8 @@ export function EditProjectDialog({ project }: { project: any }) {
         tech_stack: Array.isArray(project.tech_stack) ? project.tech_stack.join(", ") : project.tech_stack,
         live_url: project.live_url,
         repo_url: project.repo_url,
-        image: project.image
+        image: project.image,
+        slug: project.slug
     };
 
     async function handleSubmit(data: any) {

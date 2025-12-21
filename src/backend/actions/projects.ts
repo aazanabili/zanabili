@@ -7,11 +7,33 @@ import { saveUploadedFile, deleteFile } from "@/backend/lib/upload";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
 import { requireAuth } from "@/backend/lib/auth";
 
+// Helper to generate slug from title
+function generateSlug(title: string): string {
+    return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)+/g, "");
+}
+
 // --- Projects ---
 export async function getProjects() {
     await dbConnect();
     const projects = await Project.find({}).lean();
     return JSON.parse(JSON.stringify(projects));
+}
+
+export async function getProjectBySlug(slug: string) {
+    await dbConnect();
+    // Try find by slug first
+    let project = await Project.findOne({ slug }).lean();
+
+    // If not found, try by ID (fallback for old projects)
+    if (!project && slug.match(/^[0-9a-fA-F]{24}$/)) {
+        project = await Project.findById(slug).lean();
+    }
+
+    if (!project) return null;
+    return JSON.parse(JSON.stringify(project));
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -31,6 +53,18 @@ export async function addProject(data: any) {
 
     if (data.title) await translateLocalizedField(data.title);
     if (data.description) await translateLocalizedField(data.description);
+
+    // Auto-generate slug from English title if not provided
+    const slug = data.slug || generateSlug(data.title.en);
+
+    // Check for unique slug
+    let uniqueSlug = slug;
+    let counter = 1;
+    while (await Project.findOne({ slug: uniqueSlug })) {
+        uniqueSlug = `${slug}-${counter}`;
+        counter++;
+    }
+    data.slug = uniqueSlug;
 
     await Project.create(data);
     revalidatePath("/");
@@ -57,6 +91,18 @@ export async function updateProject(id: string, data: any) {
 
     if (data.title) await translateLocalizedField(data.title);
     if (data.description) await translateLocalizedField(data.description);
+
+    // Slug logic for update
+    if (data.title?.en && (!oldProject?.slug || data.slug !== oldProject?.slug)) {
+        let slug = data.slug || generateSlug(data.title.en);
+        let uniqueSlug = slug;
+        let counter = 1;
+        while (await Project.findOne({ slug: uniqueSlug, _id: { $ne: id } })) {
+            uniqueSlug = `${slug}-${counter}`;
+            counter++;
+        }
+        data.slug = uniqueSlug;
+    }
 
     await Project.findByIdAndUpdate(id, data);
     revalidatePath("/");

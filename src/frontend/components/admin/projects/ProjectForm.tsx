@@ -15,10 +15,11 @@ interface ProjectFormData {
     live_url: string;
     repo_url: string;
     image: string | File | null;
+    slug: string;
 }
 
 interface ProjectFormProps {
-    initialData?: Partial<ProjectFormData>;
+    initialData?: Partial<ProjectFormData> & { slug?: string };
     onSubmit: (data: any) => Promise<void>;
     submitLabel: string;
 }
@@ -40,14 +41,26 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
         tech_stack: initialData?.tech_stack || "",
         live_url: initialData?.live_url || "",
         repo_url: initialData?.repo_url || "",
-        image: initialData?.image || null
+        image: initialData?.image || null,
+        slug: initialData?.slug || ""
     });
 
     const handleInputChange = (field: 'title' | 'description', lang: 'en' | 'ar' | 'de', value: string) => {
-        setFormData(prev => ({
-            ...prev,
-            [field]: { ...prev[field], [lang]: value }
-        }));
+        setFormData(prev => {
+            const newData = {
+                ...prev,
+                [field]: { ...prev[field], [lang]: value }
+            };
+
+            // Auto-generate slug from English title if slug is empty
+            if (field === 'title' && lang === 'en' && !prev.slug) {
+                newData.slug = value
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, "-")
+                    .replace(/(^-|-$)+/g, "");
+            }
+            return newData;
+        });
     };
 
     const handleCommonChange = (field: string, value: string) => {
@@ -111,6 +124,19 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
                         required
                         placeholder="React, Next.js, Node.js"
                     />
+                </div>
+                <div>
+                    <Label htmlFor="slug">Project Slug (URL Path)</Label>
+                    <Input
+                        id="slug"
+                        value={formData.slug}
+                        onChange={(e) => handleCommonChange('slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
+                        required
+                        placeholder="e.g. my-awesome-project"
+                    />
+                    <p className="text-[10px] text-muted-foreground mt-1">
+                        Determines the project URL: /projects/<b>{formData.slug || "slug"}</b>
+                    </p>
                 </div>
                 <div>
                     <ImageUpload

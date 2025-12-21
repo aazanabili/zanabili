@@ -15,6 +15,7 @@ export interface IProject extends Document {
     live_url?: string;
     repo_url?: string;
     image: string;
+    slug: string;
 }
 
 const ProjectSchema: Schema = new Schema({
@@ -23,6 +24,7 @@ const ProjectSchema: Schema = new Schema({
         ar: { type: String, default: '' },
         de: { type: String, default: '' }
     },
+    slug: { type: String, unique: true, sparse: true },
     description: {
         en: { type: String, default: '' },
         ar: { type: String, default: '' },

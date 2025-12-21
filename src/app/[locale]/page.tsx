@@ -75,17 +75,30 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               const projectTitle = project.title?.[locale] || project.title?.['en'] || (typeof project.title === 'string' ? project.title : "Project");
               // Localized Description
               const projectDesc = project.description?.[locale] || project.description?.['en'] || (typeof project.description === 'string' ? project.description : "No description");
+              const projectSlug = project.slug || project._id;
 
               return (
-                <SpotlightCard key={project._id} className="flex flex-col h-full w-full md:w-[22rem] lg:w-[24rem]">
-                  <div className="relative aspect-video w-full overflow-hidden bg-neutral-900 border-b border-neutral-800">
-                    {/* Placeholder Image when no real image */}
-                    <div className="absolute inset-0 flex items-center justify-center text-neutral-700 font-mono">
-                      {project.image ? <img src={project.image} alt={projectTitle} className="object-cover w-full h-full" /> : projectTitle}
+                <SpotlightCard key={project._id} className="flex flex-col h-full w-full md:w-[22rem] lg:w-[24rem] group border border-neutral-200 dark:border-neutral-800">
+                  <Link href={`/${locale}/projects/${projectSlug}`} className="block">
+                    <div className="relative aspect-video w-full overflow-hidden bg-neutral-900">
+                      {/* Project Image */}
+                      {project.image ? (
+                        <img
+                          src={project.image}
+                          alt={projectTitle}
+                          className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center text-neutral-700 font-mono">
+                          {projectTitle}
+                        </div>
+                      )}
                     </div>
-                  </div>
+                  </Link>
                   <div className="p-6 flex flex-col flex-grow">
-                    <h3 className="text-xl font-bold mb-2">{projectTitle}</h3>
+                    <Link href={`/${locale}/projects/${projectSlug}`}>
+                      <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{projectTitle}</h3>
+                    </Link>
                     <div
                       className="text-muted-foreground mb-4 flex-grow text-sm prose dark:prose-invert max-w-none line-clamp-4"
                       dangerouslySetInnerHTML={{ __html: projectDesc }}
