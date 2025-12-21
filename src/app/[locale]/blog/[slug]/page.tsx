@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
     return (
         <div className="flex min-h-screen flex-col">
             <Navbar />
-            <article className="container mx-auto py-12 px-6 md:px-12 max-w-4xl">
+            <article className="container mx-auto py-12 px-6 md:px-12 max-w-5xl">
                 <div className="mb-8">
                     <Link href={`/${locale}/blog`}>
                         <Button variant="ghost" className="gap-2 pl-0">
@@ -71,17 +71,17 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
 
                 {post.coverImage && (
-                    <div className="mb-12 rounded-xl overflow-hidden shadow-md max-w-3xl mx-auto">
+                    <div className="mb-12 rounded-xl overflow-hidden shadow-md w-full">
                         <img
                             src={post.coverImage}
                             alt={title}
-                            className="w-full max-h-[500px] object-cover"
+                            className="w-full max-h-[600px] object-cover"
                         />
                     </div>
                 )}
 
                 <div
-                    className={`prose dark:prose-invert max-w-3xl mx-auto lg:prose-xl ${isRtl ? 'rtl text-right' : ''}`}
+                    className={`prose dark:prose-invert max-w-none lg:prose-xl mx-auto ${isRtl ? 'rtl text-right' : ''}`}
                     dangerouslySetInnerHTML={{ __html: content }}
                 />
             </article>

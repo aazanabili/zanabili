@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/frontend/components/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader } from "@/frontend/components/ui/card";
+import { SpotlightCard } from "@/frontend/components/SpotlightCard";
 import { CalendarIcon } from "lucide-react";
 
 interface BlogPost {
@@ -27,13 +27,13 @@ export function BlogCard({ post, locale }: BlogCardProps) {
     const excerpt = contentHtml.replace(/<[^>]*>?/gm, '').substring(0, 150) + "...";
 
     return (
-        <Card className="h-full flex flex-col overflow-hidden transition-all hover:shadow-lg">
-            <Link href={`/${locale}/blog/${post.slug}`} className="block h-48 overflow-hidden bg-muted relative group">
+        <SpotlightCard className="h-full flex flex-col overflow-hidden border-neutral-200 dark:border-neutral-800 group">
+            <Link href={`/${locale}/blog/${post.slug}`} className="block h-48 overflow-hidden bg-muted relative">
                 {post.coverImage ? (
                     <img
                         src={post.coverImage}
                         alt={title}
-                        className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center bg-secondary text-muted-foreground">
@@ -41,23 +41,24 @@ export function BlogCard({ post, locale }: BlogCardProps) {
                     </div>
                 )}
             </Link>
-            <CardHeader className="p-4 pb-2">
-                <div className="flex gap-2 mb-2 flex-wrap">
+            <div className="p-5 flex flex-col flex-grow">
+                <div className="flex gap-2 mb-3 flex-wrap">
                     {post.tags.slice(0, 3).map(tag => (
-                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                        <Badge key={tag} variant="secondary" className="text-[10px] px-2 py-0.5 pointer-events-none hover:bg-secondary">{tag}</Badge>
                     ))}
                 </div>
-                <Link href={`/${locale}/blog/${post.slug}`} className="hover:underline">
-                    <h3 className="font-bold text-xl leading-tight line-clamp-2">{title}</h3>
+                <Link href={`/${locale}/blog/${post.slug}`} className="block mb-2">
+                    <h3 className="font-bold text-xl leading-tight line-clamp-2 group-hover:text-primary transition-colors">{title}</h3>
                 </Link>
-            </CardHeader>
-            <CardContent className="p-4 pt-0 flex-1">
-                <p className="text-sm text-muted-foreground line-clamp-3">{excerpt}</p>
-            </CardContent>
-            <CardFooter className="p-4 pt-0 text-xs text-muted-foreground flex items-center gap-2">
-                <CalendarIcon className="w-3 h-3" />
-                {new Date(post.createdAt).toLocaleDateString(locale)}
-            </CardFooter>
-        </Card>
+                <div className="flex-1 mb-4">
+                    <p className="text-sm text-muted-foreground line-clamp-3">{excerpt}</p>
+                </div>
+
+                <div className="flex items-center gap-2 text-xs text-muted-foreground mt-auto pt-4 border-t border-neutral-100 dark:border-neutral-800">
+                    <CalendarIcon className="w-3 h-3" />
+                    {new Date(post.createdAt).toLocaleDateString(locale)}
+                </div>
+            </div>
+        </SpotlightCard>
     );
 }
