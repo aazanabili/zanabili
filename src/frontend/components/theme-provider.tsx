@@ -6,5 +6,18 @@ export function ThemeProvider({
     children,
     ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
-    return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
+    let safeProps = { ...props };
+
+    // Check if localStorage is available to prevent SecurityError
+    // This check must happen safely
+    if (typeof window !== 'undefined') {
+        try {
+            const _ = window.localStorage;
+        } catch (e) {
+            // Access denied (e.g. strict blocking), force theme to disable storage usage
+            safeProps.forcedTheme = props.defaultTheme || 'light';
+        }
+    }
+
+    return <NextThemesProvider {...safeProps}>{children}</NextThemesProvider>;
 }
