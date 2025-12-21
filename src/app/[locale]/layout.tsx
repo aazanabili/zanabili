@@ -18,6 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://zanabili.work"),
   title: "Personal Portfolio",
   description: "Senior Full Stack Engineer Portfolio",
 };
