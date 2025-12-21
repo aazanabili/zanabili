@@ -5,6 +5,7 @@ import { getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
 import "@/app/globals.css";
 import { GlobalBackground } from "@/frontend/components/GlobalBackground";
+import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,6 +67,7 @@ export default async function RootLayout({
             />
             <div className="relative z-10">
               {children}
+              <ScrollToTop />
             </div>
           </ThemeProvider>
         </NextIntlClientProvider>
