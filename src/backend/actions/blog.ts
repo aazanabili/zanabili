@@ -43,7 +43,7 @@ export async function getPostBySlug(slug: string) {
     return JSON.parse(JSON.stringify(post));
 }
 
-import { saveUploadedFile } from "@/backend/lib/upload";
+import { saveUploadedFile, deleteFile } from "@/backend/lib/upload";
 
 export async function createPost(formData: FormData) {
     await requireAuth();
@@ -128,10 +128,15 @@ export async function updatePost(id: string, formData: FormData) {
         await translateLocalizedField(data.title);
         await translateLocalizedField(data.content, true);
 
+        const oldPost = await BlogPost.findById(id);
+
         const coverImageFile = formData.get("coverImage");
         if (coverImageFile instanceof File && coverImageFile.size > 0) {
             const imageUrl = await saveUploadedFile(coverImageFile);
             if (imageUrl) {
+                if (oldPost && oldPost.coverImage) {
+                    await deleteFile(oldPost.coverImage);
+                }
                 data.coverImage = imageUrl;
             }
         } else if (typeof coverImageFile === 'string') {
@@ -164,6 +169,10 @@ export async function deletePost(id: string) {
     await requireAuth();
     try {
         await connectToDatabase();
+        const post = await BlogPost.findById(id);
+        if (post && post.coverImage) {
+            await deleteFile(post.coverImage);
+        }
         await BlogPost.findByIdAndDelete(id);
 
         revalidatePath("/admin");

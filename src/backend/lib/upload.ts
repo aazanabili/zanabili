@@ -1,4 +1,4 @@
-import { writeFile, mkdir } from "fs/promises";
+import { writeFile, mkdir, unlink } from "fs/promises";
 import { join } from "path";
 
 export async function saveUploadedFile(file: File | null): Promise<string | undefined> {
@@ -23,4 +23,20 @@ export async function saveUploadedFile(file: File | null): Promise<string | unde
     await writeFile(filepath, buffer);
 
     return `/uploads/${filename}`;
+}
+
+export async function deleteFile(url: string | undefined): Promise<void> {
+    if (!url || typeof url !== "string" || !url.startsWith("/uploads/")) return;
+
+    // Extract filename from URL (e.g., /uploads/123-img.jpg -> 123-img.jpg)
+    const filename = url.replace("/uploads/", "");
+    const uploadDir = process.env.UPLOAD_DIR || join(process.cwd(), "public", "uploads");
+    const filepath = join(uploadDir, filename);
+
+    try {
+        await unlink(filepath);
+    } catch (e) {
+        // Silent fail if file doesn't exist or error occurs
+        console.warn(`Could not delete file at ${filepath}:`, (e as Error).message);
+    }
 }

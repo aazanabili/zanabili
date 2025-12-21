@@ -5,6 +5,7 @@ import { SiteConfig } from "@/backend/models/SiteConfig";
 import { revalidatePath } from "next/cache";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
 import { requireAuth } from "@/backend/lib/auth";
+import { deleteFile } from "@/backend/lib/upload";
 
 // --- Site Config ---
 
@@ -19,6 +20,14 @@ export async function updateSiteConfig(section: string, content: any) {
     await requireAuth();
     try {
         await dbConnect();
+
+        // If updating 'about' section, check if profileImage has changed and delete old file
+        if (section === "about") {
+            const oldConfig = await SiteConfig.findOne({ section }).lean();
+            if (oldConfig?.content?.profileImage && oldConfig.content.profileImage !== content.profileImage) {
+                await deleteFile(oldConfig.content.profileImage);
+            }
+        }
 
         // Auto-translate fields in content
         for (const key in content) {

@@ -3,7 +3,7 @@
 import dbConnect from "@/backend/lib/db";
 import { Skill } from "@/backend/models/Skill";
 import { revalidatePath } from "next/cache";
-import { saveUploadedFile } from "@/backend/lib/upload";
+import { saveUploadedFile, deleteFile } from "@/backend/lib/upload";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
 import { requireAuth } from "@/backend/lib/auth";
 
@@ -41,6 +41,10 @@ export async function deleteSkill(id: string) {
     await requireAuth();
     try {
         await dbConnect();
+        const skill = await Skill.findById(id);
+        if (skill && skill.image) {
+            await deleteFile(skill.image);
+        }
         await Skill.findByIdAndDelete(id);
         revalidatePath("/");
         revalidatePath("/admin");
@@ -56,10 +60,15 @@ export async function updateSkill(id: string, data: any) {
     await requireAuth();
     await dbConnect();
 
+    const oldSkill = await Skill.findById(id);
+
     // Check if image is a File and save it
     if (data.image instanceof File && data.image.size > 0) {
         const imageUrl = await saveUploadedFile(data.image);
         if (imageUrl) {
+            if (oldSkill && oldSkill.image) {
+                await deleteFile(oldSkill.image);
+            }
             data.image = imageUrl;
         }
     } else {
