@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { Navbar } from "@/frontend/components/Navbar";
 import { Footer } from "@/frontend/components/Footer";
 import { GlobalBackground } from "@/frontend/components/GlobalBackground";
-import Image from "next/image";
 import { getSiteConfig } from "@/backend/actions/site-config";
 
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {
@@ -35,12 +34,10 @@ export default async function About({ params }: { params: Promise<{ locale: stri
                         <div className="relative aspect-square w-full md:w-80 rounded-2xl overflow-hidden shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
                             <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-purple-500 opacity-20 mix-blend-overlay z-10"></div>
                             {content.profileImage ? (
-                                <Image
+                                <img
                                     src={content.profileImage}
                                     alt="Profile Picture"
-                                    fill
-                                    className="object-cover"
-                                    priority
+                                    className="w-full h-full object-cover"
                                 />
                             ) : (
                                 <div className="w-full h-full bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center text-neutral-400">
