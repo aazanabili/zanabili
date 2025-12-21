@@ -154,11 +154,16 @@ export function PostEditorDialog({ post, trigger }: PostEditorDialogProps) {
     }
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={setOpen} modal={false}>
             <DialogTrigger asChild>
                 {trigger || <Button>Add Post</Button>}
             </DialogTrigger>
-            <DialogContent className="!w-screen !h-screen !max-w-none flex flex-col p-0 !rounded-none !border-0 bg-background">
+            <DialogContent
+                className="!w-screen !h-screen !max-w-none flex flex-col p-0 !rounded-none !border-0 bg-background"
+                onInteractOutside={(e) => e.preventDefault()}
+                onPointerDownOutside={(e) => e.preventDefault()}
+                onFocusOutside={(e) => e.preventDefault()}
+            >
                 <DialogHeader className="px-6 py-4 border-b flex flex-row items-center justify-between">
                     <DialogTitle>{post ? "Edit Post" : "Add New Post"}</DialogTitle>
                     <div>

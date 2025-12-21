@@ -22,11 +22,16 @@ export function AddProjectDialog() {
     }
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={setOpen} modal={false}>
             <DialogTrigger asChild>
                 <Button>Add Project</Button>
             </DialogTrigger>
-            <DialogContent className="!w-screen !h-screen !max-w-none flex flex-col p-0 !rounded-none !border-0 bg-background">
+            <DialogContent
+                className="!w-screen !h-screen !max-w-none flex flex-col p-0 !rounded-none !border-0 bg-background"
+                onInteractOutside={(e) => e.preventDefault()}
+                onPointerDownOutside={(e) => e.preventDefault()}
+                onFocusOutside={(e) => e.preventDefault()}
+            >
                 <DialogHeader className="px-6 py-4 border-b">
                     <DialogTitle>Add New Project</DialogTitle>
                 </DialogHeader>
