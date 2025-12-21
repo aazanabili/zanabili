@@ -63,49 +63,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* Services Section */}
       <ServicesSection locale={locale} />
 
-      {/* Skills Section */}
-      <section id="skills" className="w-full py-12 md:py-24 px-4 bg-neutral-100/50 dark:bg-neutral-950/50">
-        <div className="container mx-auto">
-          <h2 className="text-3xl font-bold mb-12 text-center">{tCommon('skills')}</h2>
-          <div className="flex flex-wrap justify-center gap-6">
-            {skills.length === 0 ? (
-              <p className="text-center w-full text-muted-foreground">No skills added yet.</p>
-            ) : skills.map((skill: any) => {
-              // Localized Name: Try localized object -> legacy string
-              const skillName = skill.name?.[locale] || skill.name?.['en'] || (typeof skill.name === 'string' ? skill.name : "Skill");
-
-              // Localized Description
-              const skillDesc = skill.description?.[locale] || skill.description?.['en'] || (typeof skill.description === 'string' ? skill.description : null);
-
-              return (
-                <SpotlightCard key={skill._id} className="p-3 flex flex-col items-center justify-center text-center w-32 md:w-36 bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md border-neutral-200 dark:border-neutral-800 hover:border-indigo-500/50 transition-all duration-300">
-                  <div className="relative mx-auto w-12 h-12 flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mb-3 shadow-md group-hover:scale-110 transition-transform duration-300 ring-2 ring-neutral-200 dark:ring-neutral-700/50">
-                    {skill.image ? (
-                      <img src={skill.image} alt={skillName} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="text-xl font-bold text-neutral-500">{skillName.substring(0, 2)}</div>
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-sm leading-tight">{skillName}</h3>
-                    {skillDesc ? (
-                      <div
-                        className="text-[10px] text-muted-foreground mt-0.5 line-clamp-1 prose-sm dark:prose-invert"
-                        dangerouslySetInnerHTML={{ __html: skillDesc }}
-                      />
-                    ) : null}
-                  </div>
-                  <div className="w-full bg-neutral-800 h-0.5 rounded-full overflow-hidden mt-2">
-                    <div className="bg-primary h-full" style={{ width: `${skill.proficiency}%` }} />
-                  </div>
-                  <span className="text-[10px] text-muted-foreground">{skill.proficiency}%</span>
-                </SpotlightCard>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* Projects Section */}
       <section id="projects" className="w-full py-12 md:py-24 px-4">
         <div className="container mx-auto">
@@ -160,8 +117,51 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      {/* Skills Section */}
+      <section id="skills" className="w-full py-12 md:py-24 px-4 bg-neutral-100/50 dark:bg-neutral-950/50">
+        <div className="container mx-auto">
+          <h2 className="text-3xl font-bold mb-12 text-center">{tCommon('skills')}</h2>
+          <div className="flex flex-wrap justify-center gap-6">
+            {skills.length === 0 ? (
+              <p className="text-center w-full text-muted-foreground">No skills added yet.</p>
+            ) : skills.map((skill: any) => {
+              // Localized Name: Try localized object -> legacy string
+              const skillName = skill.name?.[locale] || skill.name?.['en'] || (typeof skill.name === 'string' ? skill.name : "Skill");
+
+              // Localized Description
+              const skillDesc = skill.description?.[locale] || skill.description?.['en'] || (typeof skill.description === 'string' ? skill.description : null);
+
+              return (
+                <SpotlightCard key={skill._id} className="p-3 flex flex-col items-center justify-center text-center w-32 md:w-36 bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md border-neutral-200 dark:border-neutral-800 hover:border-indigo-500/50 transition-all duration-300">
+                  <div className="relative mx-auto w-12 h-12 flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mb-3 shadow-md group-hover:scale-110 transition-transform duration-300 ring-2 ring-neutral-200 dark:ring-neutral-700/50">
+                    {skill.image ? (
+                      <img src={skill.image} alt={skillName} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="text-xl font-bold text-neutral-500">{skillName.substring(0, 2)}</div>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-sm leading-tight">{skillName}</h3>
+                    {skillDesc ? (
+                      <div
+                        className="text-[10px] text-muted-foreground mt-0.5 line-clamp-1 prose-sm dark:prose-invert"
+                        dangerouslySetInnerHTML={{ __html: skillDesc }}
+                      />
+                    ) : null}
+                  </div>
+                  <div className="w-full bg-neutral-800 h-0.5 rounded-full overflow-hidden mt-2">
+                    <div className="bg-primary h-full" style={{ width: `${skill.proficiency}%` }} />
+                  </div>
+                  <span className="text-[10px] text-muted-foreground">{skill.proficiency}%</span>
+                </SpotlightCard>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Contact Section */}
-      <section id="contact" className="w-full py-12 md:py-24 px-4 bg-neutral-100/50 dark:bg-neutral-950/50">
+      <section id="contact" className="w-full py-12 md:py-24 px-4">
         <div className="container mx-auto flex flex-col items-center">
           <ContactForm />
         </div>
