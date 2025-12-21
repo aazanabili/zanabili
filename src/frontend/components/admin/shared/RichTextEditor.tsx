@@ -1,31 +1,9 @@
 "use client";
 
-import { useEditor, EditorContent, mergeAttributes } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
-import Image from "@tiptap/extension-image";
-import Link from "@tiptap/extension-link";
-import { TextStyle } from "@tiptap/extension-text-style";
-import Youtube from "@tiptap/extension-youtube";
-import { Button } from "@/frontend/components/ui/button";
-import EmojiPicker, { EmojiClickData } from "emoji-picker-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/frontend/components/ui/popover";
-import {
-    Bold,
-    Italic,
-    Strikethrough,
-    Code,
-    List,
-    ListOrdered,
-    Quote,
-    Link as LinkIcon,
-    Image as ImageIcon,
-    Youtube as YoutubeIcon,
-    Heading1,
-    Heading2,
-    Smile,
-} from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { Editor } from "@tinymce/tinymce-react";
 import { uploadImage } from "@/backend/actions/ai";
+import { useTheme } from "next-themes";
 
 interface RichTextEditorProps {
     content: string;
@@ -33,220 +11,77 @@ interface RichTextEditorProps {
     lang: 'en' | 'ar' | 'de';
 }
 
-
-
-const UnifiedTextStyle = TextStyle.extend({
-    addAttributes() {
-        return {
-            ...this.parent?.(),
-            color: {
-                default: null,
-                parseHTML: element => element.style.color || null,
-            },
-            fontSize: {
-                default: null,
-                parseHTML: element => element.style.fontSize || null,
-            },
-            fontFamily: {
-                default: null,
-                parseHTML: element => element.style.fontFamily || null,
-            },
-        };
-    },
-    renderHTML({ HTMLAttributes }) {
-        const styles: string[] = [];
-        if (HTMLAttributes.color) styles.push(`color: ${HTMLAttributes.color} !important`);
-        if (HTMLAttributes.fontSize) styles.push(`font-size: ${HTMLAttributes.fontSize} !important`);
-        if (HTMLAttributes.fontFamily) styles.push(`font-family: ${HTMLAttributes.fontFamily} !important`);
-
-        return ['span', mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, { style: styles.join('; ') }), 0];
-    },
-});
-
 export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps) {
-    const lastContentRef = useRef(content);
+    const editorRef = useRef<any>(null);
+    const { theme } = useTheme();
 
-    const editor = useEditor({
-        extensions: [
-            StarterKit,
-            Image,
-            Link.configure({
-                openOnClick: false,
-            }),
-            UnifiedTextStyle,
-            Youtube.configure({
-                controls: false,
-            }),
-        ],
-        content,
-        onUpdate: ({ editor }) => {
-            const html = editor.getHTML();
-            if (html !== lastContentRef.current) {
-                lastContentRef.current = html;
-                onChange(html);
-            }
-        },
-        immediatelyRender: false,
-        editorProps: {
-            attributes: {
-                class: `prose dark:prose-invert max-w-none focus:outline-none min-h-[500px] ${lang === 'ar' ? 'text-right' : 'text-left'}`,
-            },
-            handleDrop: (view, event, slice, moved) => {
-                if (!moved && event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length > 0) {
-                    const file = event.dataTransfer.files[0];
-                    if (file.type.startsWith('image/')) {
-                        event.preventDefault();
-                        const formData = new FormData();
-                        formData.append('file', file);
+    const isDark = theme === 'dark' || (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
-                        uploadImage(formData).then((res) => {
-                            if (res?.success && res.url) {
-                                const { schema } = view.state;
-                                const coordinates = view.posAtCoords({ left: event.clientX, top: event.clientY });
-                                if (coordinates) {
-                                    const node = schema.nodes.image.create({ src: res.url });
-                                    const transaction = view.state.tr.insert(coordinates.pos, node);
-                                    view.dispatch(transaction);
-                                }
-                            }
-                        });
-                        return true;
+    const handleImageUpload = (blobInfo: any, progress: (percent: number) => void): Promise<string> => {
+        return new Promise((resolve, reject) => {
+            const formData = new FormData();
+            formData.append('file', blobInfo.blob(), blobInfo.filename());
+
+            uploadImage(formData)
+                .then((res) => {
+                    if (res?.success && res.url) {
+                        resolve(res.url);
+                    } else {
+                        reject('Image upload failed');
                     }
-                }
-                return false;
-            }
-        }
-    });
-
-    useEffect(() => {
-        if (editor && content !== editor.getHTML() && content !== lastContentRef.current) {
-            lastContentRef.current = content;
-            editor.commands.setContent(content, { emitUpdate: false });
-        }
-    }, [content, editor]);
-
-    if (!editor) {
-        return null;
-    }
-
-    const addImage = () => {
-        const url = window.prompt("URL");
-        if (url) {
-            editor.chain().focus().setImage({ src: url }).run();
-        }
-    };
-
-    const addYoutube = () => {
-        const url = window.prompt("YouTube URL");
-        if (url) {
-            editor.chain().focus().setYoutubeVideo({ src: url }).run();
-        }
-    };
-
-    const setLink = () => {
-        const previousUrl = editor.getAttributes("link").href;
-        const url = window.prompt("URL", previousUrl);
-
-        if (url === null) return;
-        if (url === "") {
-            editor.chain().focus().extendMarkRange("link").unsetLink().run();
-            return;
-        }
-        editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
-    };
-
-    const onEmojiClick = (emojiData: EmojiClickData) => {
-        if (editor) {
-            editor.chain().focus().insertContent(emojiData.emoji).run();
-        }
-    };
-
-    const handleFontSizeChange = (size: string) => {
-        if (!size) {
-            editor.chain().focus().setMark('textStyle', { fontSize: null }).run();
-        } else {
-            editor.chain().focus().setMark('textStyle', { fontSize: size }).run();
-        }
+                })
+                .catch((err) => {
+                    reject('Image upload failed: ' + err);
+                });
+        });
     };
 
     return (
-        <div className="border rounded-none border-0 flex flex-col h-full bg-muted/10">
-            <div className="border-b bg-background p-2 flex flex-wrap gap-1 items-center sticky top-0 z-10 px-6 shadow-sm">
-                <select
-                    className="h-8 w-32 border rounded-md text-sm bg-background px-2"
-                    onChange={(e) => editor.chain().focus().setMark('textStyle', { fontFamily: e.target.value }).run()}
-                    value={editor.getAttributes('textStyle').fontFamily || ""}
-                    title="Font Family"
-                >
-                    <option value="">Default Font</option>
-                    <option value="Inter">Inter</option>
-                    <option value="Comic Sans MS">Comic Sans</option>
-                    <option value="serif">Serif</option>
-                    <option value="monospace">Monospace</option>
-                    <option value="cursive">Cursive</option>
-                </select>
-                <div className="w-px h-6 bg-border mx-1" />
-                <select
-                    className="h-8 w-20 border rounded-md text-sm bg-background px-2"
-                    onChange={(e) => handleFontSizeChange(e.target.value)}
-                    value={editor.getAttributes('textStyle').fontSize || ""}
-                    title="Font Size"
-                >
-                    <option value="">Size</option>
-                    <option value="12px">12px</option>
-                    <option value="14px">14px</option>
-                    <option value="16px">16px</option>
-                    <option value="18px">18px</option>
-                    <option value="20px">20px</option>
-                    <option value="24px">24px</option>
-                    <option value="30px">30px</option>
-                </select>
-                <div className="w-px h-6 bg-border mx-1" />
-                <input
-                    type="color"
-                    className="h-8 w-8 cursor-pointer border rounded-md"
-                    onInput={(e) => editor.chain().focus().setMark('textStyle', { color: (e.target as HTMLInputElement).value }).run()}
-                    value={editor.getAttributes('textStyle').color || "#000000"}
-                    title="Text Color"
-                />
-                <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => editor.chain().focus().setMark('textStyle', { color: null }).run()}
-                    title="Reset Color"
-                >
-                    <div className="w-4 h-4 rounded-full border border-current flex items-center justify-center text-xs">A</div>
-                </Button>
-                <div className="w-px h-6 bg-border mx-1" />
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleBold().run(); }} className={editor.isActive("bold") ? "bg-muted" : ""}><Bold className="w-4 h-4" /></Button>
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleItalic().run(); }} className={editor.isActive("italic") ? "bg-muted" : ""}><Italic className="w-4 h-4" /></Button>
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleStrike().run(); }} className={editor.isActive("strike") ? "bg-muted" : ""}><Strikethrough className="w-4 h-4" /></Button>
-                <div className="w-px h-6 bg-border mx-1" />
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleHeading({ level: 1 }).run(); }} className={editor.isActive('heading', { level: 1 }) ? 'bg-muted' : ''}><Heading1 className="w-4 h-4" /></Button>
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleHeading({ level: 2 }).run(); }} className={editor.isActive('heading', { level: 2 }) ? 'bg-muted' : ''}><Heading2 className="w-4 h-4" /></Button>
-                <div className="w-px h-6 bg-border mx-1" />
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleBulletList().run(); }} className={editor.isActive("bulletList") ? "bg-muted" : ""}><List className="w-4 h-4" /></Button>
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleOrderedList().run(); }} className={editor.isActive("orderedList") ? "bg-muted" : ""}><ListOrdered className="w-4 h-4" /></Button>
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); editor.chain().focus().toggleBlockquote().run(); }} className={editor.isActive("blockquote") ? "bg-muted" : ""}><Quote className="w-4 h-4" /></Button>
-                <div className="w-px h-6 bg-border mx-1" />
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); setLink(); }} className={editor.isActive('link') ? 'bg-muted' : ''}><LinkIcon className="w-4 h-4" /></Button>
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); addImage(); }}><ImageIcon className="w-4 h-4" /></Button>
-                <Button type="button" variant="ghost" size="sm" onClick={(e) => { e.preventDefault(); addYoutube(); }}><YoutubeIcon className="w-4 h-4" /></Button>
-                <div className="w-px h-6 bg-border mx-1" />
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <Button type="button" variant="ghost" size="sm" onClick={(e) => e.preventDefault()}><Smile className="w-4 h-4" /></Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0">
-                        <EmojiPicker onEmojiClick={onEmojiClick} />
-                    </PopoverContent>
-                </Popover>
-            </div>
+        <div className={`rounded-md border overflow-hidden ${lang === 'ar' ? 'rtl' : 'ltr'}`}>
+            <Editor
+                // apiKey="no-api-key" // Using open source/self-hosted logic if possible, or warning mode
+                tinymceScriptSrc="/tinymce/tinymce.min.js" // We might need to copy files or just let it load from cloud if easy. 
+                // Actually, npm install tinymce doesn't auto-expose to public. 
+                // Easiest "zero-config" for Next.js usually involves `tinymceScriptSrc` pointing to a public file OR using the cloud key.
+                // Since I cannot setup public static file copying easily without editing next.config or build scripts, 
+                // I will try to use the CDN version by NOT setting `tinymceScriptSrc` but letting the wrapper default to Cloud (which might show a warning).
+                // Or better: use the `license_key: 'gpl'` with the script loaded from node_modules if we can map it.
+                // Let's try standard Cloud loading first as it's most robust, but it might show "API Key Required" banner.
+                // Alternative: Use a public CDN URL for the script src.
+                tinymceScriptSrc="https://cdnjs.cloudflare.com/ajax/libs/tinymce/7.6.0/tinymce.min.js"
 
-            <div className="flex-1 overflow-y-auto p-8 flex justify-center" onClick={() => editor.chain().focus().run()}>
-                <EditorContent editor={editor} className="w-full min-h-[800px] bg-background shadow-lg p-12 rounded-lg prose-lg max-w-none border cursor-text" />
-            </div>
+                onInit={(_evt, editor) => editorRef.current = editor}
+                value={content}
+                onEditorChange={(newValue) => onChange(newValue)}
+                init={{
+                    height: 600,
+                    menubar: true,
+                    directionality: lang === 'ar' ? 'rtl' : 'ltr',
+                    license_key: 'gpl',
+                    skin: isDark ? "oxide-dark" : "oxide",
+                    content_css: isDark ? "dark" : "default",
+                    plugins: [
+                        'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+                        'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                        'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount',
+                        'emoticons', 'autoresize'
+                    ],
+                    toolbar: 'undo redo | blocks | ' +
+                        'bold italic forecolor backcolor | alignleft aligncenter ' +
+                        'alignright alignjustify | bullist numlist outdent indent | ' +
+                        'removeformat | emoticons image media | help',
+                    content_style: 'body { font-family:Inter,Helvetica,Arial,sans-serif; font-size:16px }',
+                    images_upload_handler: handleImageUpload,
+                    automatic_uploads: true,
+                    file_picker_types: 'image media',
+                    resize: true, // Allow resizing editor
+                    image_dimensions: true, // Allow image resizing
+                    image_class_list: [
+                        { title: 'None', value: '' },
+                        { title: 'Responsive', value: 'img-fluid' }
+                    ]
+                }}
+            />
         </div>
     );
 }

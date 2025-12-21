@@ -11,6 +11,7 @@ import {
 } from "@/frontend/components/ui/dialog";
 import { updateProject } from "@/backend/actions/projects";
 import { ProjectForm } from "@/frontend/components/admin/projects/ProjectForm";
+import { ScrollArea } from "@/frontend/components/ui/scroll-area";
 
 export function EditProjectDialog({ project }: { project: any }) {
     const [open, setOpen] = useState(false);
@@ -48,15 +49,17 @@ export function EditProjectDialog({ project }: { project: any }) {
             <DialogTrigger asChild>
                 <Button variant="outline" size="sm">Edit</Button>
             </DialogTrigger>
-            <DialogContent className="max-h-[85vh] overflow-y-auto max-w-2xl">
-                <DialogHeader>
+            <DialogContent className="!w-screen !h-screen !max-w-none flex flex-col p-0 !rounded-none !border-0 bg-background">
+                <DialogHeader className="px-6 py-4 border-b">
                     <DialogTitle>Edit Project</DialogTitle>
                 </DialogHeader>
-                <ProjectForm
-                    initialData={initialData}
-                    onSubmit={handleSubmit}
-                    submitLabel="Update Project"
-                />
+                <ScrollArea className="flex-1 p-6">
+                    <ProjectForm
+                        initialData={initialData}
+                        onSubmit={handleSubmit}
+                        submitLabel="Update Project"
+                    />
+                </ScrollArea>
             </DialogContent>
         </Dialog>
     );
