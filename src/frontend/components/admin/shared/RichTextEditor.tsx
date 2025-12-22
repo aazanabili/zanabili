@@ -26,7 +26,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/frontend/components/u
 import { Input } from "@/frontend/components/ui/input";
 import { Label } from "@/frontend/components/ui/label";
 import { uploadImage } from "@/backend/actions/ai";
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { useTheme } from "next-themes";
 
 // Custom Extensions
@@ -359,6 +359,21 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
         },
         immediatelyRender: false,
     });
+
+    // Update editor content when the prop changes externally
+    useEffect(() => {
+        if (!editor) return;
+
+        const currentHTML = editor.getHTML();
+        // Normalize: Tiptap often returns <p></p> for empty state
+        const isActuallyDifferent = content !== currentHTML &&
+            !((content === "" || content === "<p></p>") &&
+                (currentHTML === "" || currentHTML === "<p></p>"));
+
+        if (isActuallyDifferent) {
+            editor.commands.setContent(content, { emitUpdate: false });
+        }
+    }, [content, editor]);
 
     const handleImageUpload = useCallback(() => {
         const input = document.createElement('input');

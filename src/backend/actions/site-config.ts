@@ -37,7 +37,10 @@ export async function updateSiteConfig(section: string, content: any) {
                     // Check if it's HTML content (like philosophyContent) or plain text
                     // A simple heuristic: if key includes "Content", treat as HTML.
                     const keyLower = key.toLowerCase();
-                    const isHtml = keyLower.includes("content") || keyLower.includes("html") || keyLower === "intro" || keyLower === "introduction";
+                    const isHtml = keyLower.includes("content") ||
+                        keyLower.includes("html") ||
+                        keyLower === "intro" ||
+                        keyLower === "introduction";
                     await translateLocalizedField(content[key], isHtml);
                 }
             }

@@ -22,14 +22,23 @@ function getModel() {
  * Translates a given text to the target language.
  */
 export async function translateText(text: string, targetLanguage: string): Promise<string> {
-    if (!text) return "";
+    if (!text || !text.trim()) return "";
 
     try {
         const model = getModel();
-        const prompt = `Translate the following text to ${targetLanguage}. Return ONLY the translated text, no markdown, no explanations.\n\nText: "${text}"`;
+        const prompt = `You are a professional translator. Translate the following text into ${targetLanguage}. 
+        Return ONLY the translated text. Do NOT add quotes, backticks, or explanations.
+
+        Text: ${text}`;
+
         const result = await model.generateContent(prompt);
         const response = await result.response;
-        return response.text().trim();
+        let resultText = response.text().trim();
+
+        // Clean up any accidental markdown
+        resultText = resultText.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
+
+        return resultText || text;
     } catch (error) {
         console.error("Error translating text with Gemini:", error);
         return text; // Fallback to original
@@ -81,29 +90,31 @@ export async function translateHtml(html: string, targetLanguage: string): Promi
     if (!html) return "";
 
     try {
-        const prompt = `
-    You are a professional translator.
-    Translate the following HTML content to ${targetLanguage}.
-    Do NOT translate HTML tags, class names, IDs, or data attributes. Only translate the visible text content.
-    Return ONLY the translated HTML string. Do not wrap it in markdown code blocks.
+        const prompt = `You are a professional translator.
+        Translate the following HTML content into ${targetLanguage}.
+        Maintain all HTML tags, structure, and attributes exactly.
+        Only translate the human-readable text content.
+        Do NOT add any explanations or markdown formatting.
+        Return ONLY the resulting HTML string.
 
-    HTML:
-    ${html}
-    `;
+        HTML content:
+        ${html}`;
 
         const model = getModel();
         const result = await model.generateContent(prompt);
         const response = await result.response;
         let text = response.text().trim();
 
-        // Clean up potential markdown code blocks
-        if (text.startsWith("```html")) {
-            text = text.replace(/^```html\n/, "").replace(/\n```$/, "");
-        } else if (text.startsWith("```")) {
-            text = text.replace(/^```\n/, "").replace(/\n```$/, "");
+        // More robust cleanup for markdown backticks and language identifiers
+        text = text.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
+
+        // If it still contains <html> tags that were added by AI, strip them if the original didn't have them
+        if (!html.toLowerCase().includes("<html") && text.toLowerCase().includes("<html")) {
+            const bodyMatch = text.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+            if (bodyMatch) text = bodyMatch[1].trim();
         }
 
-        return text;
+        return text || html;
     } catch (error) {
         console.error("Error translating HTML with Gemini:", error);
         return html;
@@ -122,7 +133,15 @@ export async function translateLocalizedField(
     const langs: (keyof typeof field)[] = ['en', 'ar', 'de'];
 
     // Find source language (first one that has content)
-    const sourceLang = langs.find(lang => field[lang] && field[lang].trim().length > 0);
+    const sourceLang = langs.find(lang => {
+        const val = field[lang];
+        if (!val || val.trim().length === 0) return false;
+        if (isHtml) {
+            const textOnly = val.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+            return textOnly.length > 0;
+        }
+        return true;
+    });
 
     if (!sourceLang) {
         // console.log("Translation skipped: No source content found.");
@@ -130,7 +149,15 @@ export async function translateLocalizedField(
     }
 
     // Find missing languages
-    const targetLangs = langs.filter(lang => !field[lang] || field[lang].trim().length === 0);
+    const targetLangs = langs.filter(lang => {
+        const val = field[lang];
+        if (!val || val.trim().length === 0) return true;
+        if (isHtml) {
+            const textOnly = val.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+            return textOnly.length === 0;
+        }
+        return false;
+    });
 
     if (targetLangs.length === 0) return field; // All present
 

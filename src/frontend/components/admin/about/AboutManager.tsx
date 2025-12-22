@@ -7,13 +7,15 @@ import { Label } from "@/frontend/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/frontend/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
 import { updateSiteConfig } from "@/backend/actions/site-config";
-import { uploadImage } from "@/backend/actions/ai";
+import { uploadImage, translateFieldAction } from "@/backend/actions/ai";
 import { RichTextEditor } from "@/frontend/components/admin/shared/RichTextEditor";
 import { ImageUpload } from "@/frontend/components/admin/shared/ImageUpload";
-import { Loader2, Save } from "lucide-react";
+import { Loader2, Save, Sparkles, Languages, Info, History } from "lucide-react";
 
 export function AboutManager({ initialConfig }: { initialConfig: any }) {
     const [loading, setLoading] = useState(false);
+    const [translatingFields, setTranslatingFields] = useState<Record<string, boolean>>({});
+
     const [data, setData] = useState<any>({
         profileImage: "",
         intro: { en: "", ar: "", de: "" },
@@ -23,15 +25,43 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
         experienceContent: { en: "", ar: "", de: "" },
     });
 
+    const isFieldEmpty = (value: string | undefined | null) => {
+        if (!value) return true;
+        const trimmed = value.trim();
+        if (!trimmed) return true;
+        // Check for common empty HTML patterns
+        // We strip tags and check if any non-whitespace text remains
+        const textOnly = trimmed.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+        return textOnly.length === 0;
+    };
+
+    const normalizeLocalizedField = (field: any) => {
+        if (field && typeof field === 'object' && ('en' in field || 'ar' in field || 'de' in field)) {
+            return {
+                en: field.en || "",
+                ar: field.ar || "",
+                de: field.de || ""
+            };
+        }
+        // If it's a string, treat it as English and provide empty for others
+        if (typeof field === 'string') {
+            return { en: field, ar: "", de: "" };
+        }
+        // Default empty state
+        return { en: "", ar: "", de: "" };
+    };
+
     useEffect(() => {
         if (initialConfig && initialConfig.content) {
+            const content = initialConfig.content;
             setData((prev: any) => ({
                 ...prev,
-                ...initialConfig.content,
-                // Handle potential key mismatches (legacy data support)
-                intro: initialConfig.content.intro || initialConfig.content.introduction || prev.intro,
-                philosophyContent: initialConfig.content.philosophyContent || initialConfig.content.philosophy_content || prev.philosophyContent,
-                experienceContent: initialConfig.content.experienceContent || initialConfig.content.experience_content || prev.experienceContent,
+                profileImage: content.profileImage || prev.profileImage,
+                intro: normalizeLocalizedField(content.intro || content.introduction),
+                philosophy: normalizeLocalizedField(content.philosophy),
+                philosophyContent: normalizeLocalizedField(content.philosophyContent),
+                experience: normalizeLocalizedField(content.experience),
+                experienceContent: normalizeLocalizedField(content.experienceContent),
             }));
         }
     }, [initialConfig]);
@@ -51,6 +81,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                 const res = await uploadImage(formData);
                 if (res.success && res.url) {
                     setData((prev: any) => ({ ...prev, profileImage: res.url }));
+                    alert("Profile image updated");
                 }
             } catch (e) {
                 console.error("Upload failed", e);
@@ -61,13 +92,70 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
         }
     };
 
+    const handleTranslate = async (fieldKey: string, isHtml: boolean = true) => {
+        // Find which language has content. 
+        // We favor the one currently being edited if possible, but for simplicity:
+        const currentField = data[fieldKey];
+
+        // Explicitly check for the first available content to use as source
+        let sourceLang: string | null = null;
+        if (!isFieldEmpty(currentField.en)) sourceLang = 'en';
+        else if (!isFieldEmpty(currentField.ar)) sourceLang = 'ar';
+        else if (!isFieldEmpty(currentField.de)) sourceLang = 'de';
+
+        if (!sourceLang || isFieldEmpty(currentField[sourceLang])) {
+            alert("Please enter content in at least one language first.");
+            return;
+        }
+
+        setTranslatingFields(prev => ({ ...prev, [fieldKey]: true }));
+        try {
+            const result = await translateFieldAction(currentField[sourceLang], sourceLang, isHtml);
+            if (result.success && result.translations) {
+                setData((prev: any) => {
+                    const fieldCopy = { ...prev[fieldKey] };
+                    const translations = result.translations;
+
+                    Object.entries(translations).forEach(([lang, translatedText]) => {
+                        const currentVal = fieldCopy[lang];
+                        if (isFieldEmpty(currentVal) || currentVal?.trim() === currentField[sourceLang]?.trim()) {
+                            fieldCopy[lang] = translatedText;
+                        }
+                    });
+
+                    return {
+                        ...prev,
+                        [fieldKey]: fieldCopy
+                    };
+                });
+                alert("Translations updated successfully!");
+            } else {
+                alert("AI Translation failed: " + (result.error || "Unknown error"));
+            }
+        } catch (error) {
+            console.error("Translation event error:", error);
+            alert("An error occurred during translation processing.");
+        } finally {
+            setTranslatingFields(prev => ({ ...prev, [fieldKey]: false }));
+        }
+    };
+
     const handleSave = async () => {
         setLoading(true);
         try {
             const result: any = await updateSiteConfig("about", data);
             if (result.success && result.config) {
-                setData((prev: any) => ({ ...prev, ...result.config.content }));
-                alert("About page updated successfully! Auto-translations applied to empty fields.");
+                const content = result.config.content;
+                setData((prev: any) => ({
+                    ...prev,
+                    profileImage: content.profileImage || prev.profileImage,
+                    intro: normalizeLocalizedField(content.intro || content.introduction),
+                    philosophy: normalizeLocalizedField(content.philosophy),
+                    philosophyContent: normalizeLocalizedField(content.philosophyContent),
+                    experience: normalizeLocalizedField(content.experience),
+                    experienceContent: normalizeLocalizedField(content.experienceContent),
+                }));
+                alert("About page updated successfully! Auto-translations applied on save.");
             }
         } catch (error) {
             console.error(error);
@@ -77,88 +165,133 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
         }
     };
 
-    const renderFormForLanguage = (lang: 'en' | 'ar' | 'de') => {
-        const isRtl = lang === 'ar';
+    const renderFieldTabs = (fieldKey: string, label: string, isHtml: boolean = true) => {
+        const isTranslating = translatingFields[fieldKey];
+
         return (
-            <div className={`space-y-6 ${isRtl ? 'rtl' : 'ltr'}`} dir={isRtl ? 'rtl' : 'ltr'}>
-                {/* Introduction */}
-                <div className="space-y-2">
-                    <Label className="text-base font-semibold">Introduction</Label>
-                    <p className="text-sm text-muted-foreground mb-2">The main introductory text at the top of the page.</p>
-                    <RichTextEditor
-                        content={data.intro?.[lang] || ""}
-                        onChange={val => handleChange('intro', lang, val)}
-                        lang={lang}
-                    />
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-6">
-                    {/* Philosophy Title */}
-                    <div className="space-y-2">
-                        <Label className="text-base font-semibold">Philosophy Section Title</Label>
-                        <Input
-                            value={data.philosophy?.[lang] || ""}
-                            onChange={e => handleChange('philosophy', lang, e.target.value)}
-                            placeholder={lang === 'en' ? "e.g. My Philosophy" : ""}
-                        />
+            <Card className="overflow-hidden border-border/50 shadow-sm">
+                <CardHeader className="flex flex-row items-center justify-between pb-4 bg-muted/20">
+                    <div className="space-y-1">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                            {label}
+                        </CardTitle>
+                        <CardDescription>Edit content for each language.</CardDescription>
                     </div>
-                    {/* Experience Title */}
-                    <div className="space-y-2">
-                        <Label className="text-base font-semibold">Experience Section Title</Label>
-                        <Input
-                            value={data.experience?.[lang] || ""}
-                            onChange={e => handleChange('experience', lang, e.target.value)}
-                            placeholder={lang === 'en' ? "e.g. My Experience" : ""}
-                        />
-                    </div>
-                </div>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        className="gap-2 text-primary border-primary/20 hover:bg-primary/5 active:scale-95 transition-all"
+                        onClick={() => handleTranslate(fieldKey, isHtml)}
+                        disabled={isTranslating}
+                    >
+                        {isTranslating ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                            <Sparkles className="w-4 h-4" />
+                        )}
+                        {isTranslating ? "Translating..." : "Auto-Translate"}
+                    </Button>
+                </CardHeader>
+                <CardContent className="pt-6">
+                    <Tabs defaultValue="en" className="w-full">
+                        <TabsList className="grid w-full grid-cols-3 mb-6 bg-muted/50 p-1">
+                            <TabsTrigger value="en" className="gap-2">English</TabsTrigger>
+                            <TabsTrigger value="ar" className="gap-2">Arabic</TabsTrigger>
+                            <TabsTrigger value="de" className="gap-2">German</TabsTrigger>
+                        </TabsList>
 
-                {/* Philosophy Content */}
-                <div className="space-y-2">
-                    <Label className="text-base font-semibold">Philosophy Content</Label>
-                    <p className="text-sm text-muted-foreground mb-2">Detailed text about your work philosophy or approach.</p>
-                    <RichTextEditor
-                        content={data.philosophyContent?.[lang] || ""}
-                        onChange={val => handleChange('philosophyContent', lang, val)}
-                        lang={lang}
-                    />
-                </div>
+                        <TabsContent value="en" className="space-y-4 focus-visible:ring-0">
+                            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-2">
+                                <Languages className="w-3 h-3" /> English Version
+                            </div>
+                            {isHtml ? (
+                                <RichTextEditor
+                                    content={data[fieldKey]?.en || ""}
+                                    onChange={val => handleChange(fieldKey, 'en', val)}
+                                    lang="en"
+                                />
+                            ) : (
+                                <Input
+                                    value={data[fieldKey]?.en || ""}
+                                    onChange={e => handleChange(fieldKey, 'en', e.target.value)}
+                                    placeholder={`Enter ${label} in English...`}
+                                    className="h-12 text-base"
+                                />
+                            )}
+                        </TabsContent>
 
-                {/* Experience Content */}
-                <div className="space-y-2">
-                    <Label className="text-base font-semibold">Experience Content</Label>
-                    <p className="text-sm text-muted-foreground mb-2">Details about your professional background.</p>
-                    <RichTextEditor
-                        content={data.experienceContent?.[lang] || ""}
-                        onChange={val => handleChange('experienceContent', lang, val)}
-                        lang={lang}
-                    />
-                </div>
-            </div>
+                        <TabsContent value="ar" dir="rtl" className="space-y-4 focus-visible:ring-0">
+                            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-2">
+                                <Languages className="w-3 h-3" /> Arabic (العربية)
+                            </div>
+                            {isHtml ? (
+                                <RichTextEditor
+                                    content={data[fieldKey]?.ar || ""}
+                                    onChange={val => handleChange(fieldKey, 'ar', val)}
+                                    lang="ar"
+                                />
+                            ) : (
+                                <Input
+                                    value={data[fieldKey]?.ar || ""}
+                                    onChange={e => handleChange(fieldKey, 'ar', e.target.value)}
+                                    placeholder={`أدخل ${label} باللغة العربية...`}
+                                    className="h-12 text-base text-right"
+                                />
+                            )}
+                        </TabsContent>
+
+                        <TabsContent value="de" className="space-y-4 focus-visible:ring-0">
+                            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-2">
+                                <Languages className="w-3 h-3" /> German (Deutsch)
+                            </div>
+                            {isHtml ? (
+                                <RichTextEditor
+                                    content={data[fieldKey]?.de || ""}
+                                    onChange={val => handleChange(fieldKey, 'de', val)}
+                                    lang="de"
+                                />
+                            ) : (
+                                <Input
+                                    value={data[fieldKey]?.de || ""}
+                                    onChange={e => handleChange(fieldKey, 'de', e.target.value)}
+                                    placeholder={`${label} auf Deutsch eingeben...`}
+                                    className="h-12 text-base"
+                                />
+                            )}
+                        </TabsContent>
+                    </Tabs>
+                </CardContent>
+            </Card>
         );
     };
 
     return (
-        <div className="max-w-5xl mx-auto p-6 space-y-8">
-            <div className="flex items-center justify-between">
+        <div className="max-w-6xl mx-auto space-y-8 pb-12">
+            <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-0 z-20 bg-background/80 backdrop-blur-md py-4 border-b">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight">Manage About Page</h1>
-                    <p className="text-muted-foreground mt-2">Update your profile information and localized content.</p>
+                    <p className="text-muted-foreground">Premium localized content management with AI assistance.</p>
                 </div>
-                <Button onClick={handleSave} disabled={loading} size="lg" className="gap-2">
-                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                    {loading ? "Saving..." : "Save Changes"}
-                </Button>
-            </div>
+                <div className="flex items-center gap-3">
+                    <Button variant="outline" size="lg" className="gap-2" onClick={() => window.location.reload()}>
+                        <History className="w-4 h-4" />
+                        Reset
+                    </Button>
+                    <Button onClick={handleSave} disabled={loading} size="lg" className="gap-2 shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90">
+                        {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                        {loading ? "Saving Changes..." : "Save Everything"}
+                    </Button>
+                </div>
+            </header>
 
-            <div className="grid gap-6">
-                {/* Global Settings (Image) */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Global Identity</CardTitle>
-                        <CardDescription>This image will be used across all languages.</CardDescription>
+            <div className="grid gap-8">
+                {/* Profile Image Section */}
+                <Card className="border-border/50 shadow-sm overflow-hidden">
+                    <CardHeader className="bg-muted/10">
+                        <CardTitle className="flex items-center gap-2">Global Identity</CardTitle>
+                        <CardDescription>Primary profile photo used across all language versions.</CardDescription>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="pt-6">
                         <div className="grid md:grid-cols-2 gap-8 items-start">
                             <div className="space-y-4">
                                 <Label>Profile Picture</Label>
@@ -169,62 +302,42 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                                     onFileSelect={handleImageUpload}
                                 />
                             </div>
-                            <div className="bg-muted/30 p-6 rounded-xl flex items-center gap-4 text-sm text-muted-foreground border border-dashed">
-                                <div className="text-2xl">💡</div>
-                                <p>
-                                    Tip: Use a high-quality professional photo.
-                                    The design works best with square or portrait aspect ratios.
-                                </p>
+                            <div className="bg-primary/5 p-6 rounded-2xl flex items-start gap-4 text-sm text-primary/80 border border-primary/10">
+                                <Info className="w-5 h-5 mt-0.5 shrink-0" />
+                                <div className="space-y-2">
+                                    <p className="font-semibold">Professional Persona</p>
+                                    <p>Select a clear photo. This visual identity remains constant across all translations to maintain brand consistency.</p>
+                                </div>
                             </div>
                         </div>
                     </CardContent>
                 </Card>
 
-                {/* Content Tabs */}
-                <Card className="overflow-hidden">
-                    <CardHeader className="bg-muted/20 border-b pb-0 pt-6 px-0">
-                        <div className="px-6 mb-4">
-                            <CardTitle>Localized Content</CardTitle>
-                            <CardDescription>
-                                Edit content for each language. Leaving a language blank will auto-translate it from the filled language upon saving.
-                            </CardDescription>
-                        </div>
-                        <Tabs defaultValue="en" className="w-full">
-                            <TabsList className="w-full justify-start rounded-none bg-transparent border-b h-auto p-0 px-6 gap-6">
-                                <TabsTrigger
-                                    value="en"
-                                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-4 pt-2 px-1"
-                                >
-                                    English
-                                </TabsTrigger>
-                                <TabsTrigger
-                                    value="ar"
-                                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-4 pt-2 px-1"
-                                >
-                                    Arabic (العربية)
-                                </TabsTrigger>
-                                <TabsTrigger
-                                    value="de"
-                                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-4 pt-2 px-1"
-                                >
-                                    German (Deutsch)
-                                </TabsTrigger>
-                            </TabsList>
-                            <div className="p-6">
-                                <TabsContent value="en" className="m-0 focus-visible:ring-0">
-                                    {renderFormForLanguage('en')}
-                                </TabsContent>
-                                <TabsContent value="ar" className="m-0 focus-visible:ring-0">
-                                    {renderFormForLanguage('ar')}
-                                </TabsContent>
-                                <TabsContent value="de" className="m-0 focus-visible:ring-0">
-                                    {renderFormForLanguage('de')}
-                                </TabsContent>
-                            </div>
-                        </Tabs>
-                    </CardHeader>
-                </Card>
+                {/* Localized Content Sections */}
+                {renderFieldTabs("intro", "Introduction Text", true)}
+
+                <div className="grid lg:grid-cols-2 gap-8">
+                    {renderFieldTabs("philosophy", "Philosophy Section Title", false)}
+                    {renderFieldTabs("experience", "Experience Section Title", false)}
+                </div>
+
+                {renderFieldTabs("philosophyContent", "Philosophy Content", true)}
+                {renderFieldTabs("experienceContent", "Experience Content", true)}
+
+                <div className="p-8 bg-muted/30 rounded-3xl border border-dashed text-center space-y-4">
+                    <div className="mx-auto w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                        <Sparkles className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                        <h3 className="font-semibold">Need more help?</h3>
+                        <p className="text-sm text-muted-foreground mt-1">
+                            Use the ✨ Auto-Translate buttons on each section to fill missing translations instantly.
+                            Empty sections will also be automatically translated when you hit "Save Everything".
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     );
 }
+
