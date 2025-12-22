@@ -49,14 +49,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8 animate-in fade-in slide-in-from-bottom-5 duration-1000 delay-200">
             {heroSubtitle}
           </p>
-          <div className="flex gap-4 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-300">
-            <Button asChild className="hover:scale-105 transition-transform bg-primary hover:bg-primary/90">
-              <Link href="#contact">{tCommon('contact')}</Link>
-            </Button>
-            <Button variant="outline" asChild className="hover:scale-105 transition-transform border-neutral-700 hover:bg-neutral-800">
-              <Link href="/about">{tCommon('about')}</Link>
-            </Button>
-          </div>
+
         </div>
       </section>
 
