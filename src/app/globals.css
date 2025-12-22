@@ -126,6 +126,13 @@
   }
 }
 
+/* Fix for Tailwind Typography forcing bold text to be white/black */
+.prose strong,
+.prose b {
+  color: inherit !important;
+  font-weight: 700;
+}
+
 /* YouTube Embed Responsive Styles */
 [data-youtube-video] {
   position: relative;

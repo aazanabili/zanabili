@@ -1,6 +1,8 @@
 import { NodeViewWrapper, NodeViewProps } from '@tiptap/react';
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ResizableBox, ResizeCallbackData } from 'react-resizable';
+import { Trash2 } from 'lucide-react';
+import { deleteImage } from '@/backend/actions/media';
 import 'react-resizable/css/styles.css';
 
 // Ensure styles are loaded or present
@@ -22,14 +24,10 @@ const ResizeHandle = React.forwardRef<HTMLDivElement, any>((props, ref) => {
 });
 ResizeHandle.displayName = 'ResizeHandle';
 
-export function ResizableImageComponent({ node, updateAttributes, selected, extension }: NodeViewProps) {
+export function ResizableImageComponent({ node, updateAttributes, deleteNode, selected, extension }: NodeViewProps) {
     const [width, setWidth] = useState<number | string>(node.attrs.width || '100%');
     const [height, setHeight] = useState<number | string>(node.attrs.height || 'auto');
-
-    // Convert 100% to actual pixels if needed for initial state, or just use string
-    // react-resizable needs numbers for 'width' property, but we can manage wrapper separately.
-    // Simplifying: We will only resize 'width' mostly, keeping aspect ratio? 
-    // Standard react-resizable usage:
+    const [isDeleting, setIsDeleting] = useState(false);
 
     const onResize = (event: React.SyntheticEvent, { size }: ResizeCallbackData) => {
         setWidth(size.width);
@@ -40,8 +38,19 @@ export function ResizableImageComponent({ node, updateAttributes, selected, exte
         updateAttributes({ width: size.width, height: size.height });
     };
 
+    const handleDelete = async () => {
+        if (!confirm("Are you sure you want to delete this image? This cannot be undone.")) return;
+
+        setIsDeleting(true);
+        const src = node.attrs.src;
+        if (src) {
+            await deleteImage(src);
+        }
+        deleteNode();
+    };
+
     return (
-        <NodeViewWrapper className="inline-block relative leading-none my-4">
+        <NodeViewWrapper className="inline-block relative leading-none my-4 group">
             <ResizableBox
                 width={typeof width === 'string' ? 300 : width} // fallback for %
                 height={typeof height === 'string' ? 200 : height}
@@ -50,11 +59,9 @@ export function ResizableImageComponent({ node, updateAttributes, selected, exte
                 lockAspectRatio={true}
                 resizeHandles={['se']}
                 handle={<ResizeHandle />}
-                className={`relative group ${selected ? 'ring-2 ring-primary' : ''}`}
+                className={`relative ${selected ? 'ring-2 ring-primary' : ''}`}
                 style={{
                     display: 'inline-block',
-                    // If it's 100%, we might have issues with ResizableBox getting exact numbers.
-                    // For simplicity, we default to a number if it's set, else auto?
                 }}
             >
                 <img
@@ -65,9 +72,19 @@ export function ResizableImageComponent({ node, updateAttributes, selected, exte
                         height: '100%',
                         display: 'block',
                         objectFit: 'cover',
-                        borderRadius: '0.5rem'
+                        borderRadius: '0.5rem',
+                        opacity: isDeleting ? 0.5 : 1
                     }}
                 />
+                {/* Delete Button - Visible on Group Hover or Selected */}
+                <button
+                    onClick={handleDelete}
+                    className={`absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity ${selected ? 'opacity-100' : ''}`}
+                    title="Delete Image"
+                    type="button"
+                >
+                    <Trash2 className="w-4 h-4" />
+                </button>
             </ResizableBox>
         </NodeViewWrapper>
     );
