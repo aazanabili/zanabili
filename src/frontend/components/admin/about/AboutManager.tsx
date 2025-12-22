@@ -3,18 +3,19 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/frontend/components/ui/button";
 import { Input } from "@/frontend/components/ui/input";
-
-import { Card, CardContent, CardHeader, CardTitle } from "@/frontend/components/ui/card";
+import { Label } from "@/frontend/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/frontend/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
 import { updateSiteConfig } from "@/backend/actions/site-config";
 import { uploadImage } from "@/backend/actions/ai";
 import { RichTextEditor } from "@/frontend/components/admin/shared/RichTextEditor";
 import { ImageUpload } from "@/frontend/components/admin/shared/ImageUpload";
+import { Loader2, Save } from "lucide-react";
 
 export function AboutManager({ initialConfig }: { initialConfig: any }) {
     const [loading, setLoading] = useState(false);
     const [data, setData] = useState<any>({
-        profileImage: "", // New field
+        profileImage: "",
         intro: { en: "", ar: "", de: "" },
         philosophy: { en: "", ar: "", de: "" },
         philosophyContent: { en: "", ar: "", de: "" },
@@ -24,7 +25,14 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
 
     useEffect(() => {
         if (initialConfig && initialConfig.content) {
-            setData((prev: any) => ({ ...prev, ...initialConfig.content }));
+            setData((prev: any) => ({
+                ...prev,
+                ...initialConfig.content,
+                // Handle potential key mismatches (legacy data support)
+                intro: initialConfig.content.intro || initialConfig.content.introduction || prev.intro,
+                philosophyContent: initialConfig.content.philosophyContent || initialConfig.content.philosophy_content || prev.philosophyContent,
+                experienceContent: initialConfig.content.experienceContent || initialConfig.content.experience_content || prev.experienceContent,
+            }));
         }
     }, [initialConfig]);
 
@@ -39,8 +47,6 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
         if (file) {
             const formData = new FormData();
             formData.append("file", file);
-            // We need to use the uploadImage action we essentially have or create a helper
-            // `uploadImage` is exported from admin.ts, let's use it.
             try {
                 const res = await uploadImage(formData);
                 if (res.success && res.url) {
@@ -61,7 +67,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
             const result: any = await updateSiteConfig("about", data);
             if (result.success && result.config) {
                 setData((prev: any) => ({ ...prev, ...result.config.content }));
-                alert("About page updated successfully! Translations updated.");
+                alert("About page updated successfully! Auto-translations applied to empty fields.");
             }
         } catch (error) {
             console.error(error);
@@ -71,112 +77,154 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
         }
     };
 
-    const renderLanguageInputs = (fieldKey: string, label: string, useRichText = true) => (
-        <div className="space-y-4 p-4 border rounded-lg bg-card/50">
-            <h3 className="font-semibold text-primary">{label}</h3>
+    const renderFormForLanguage = (lang: 'en' | 'ar' | 'de') => {
+        const isRtl = lang === 'ar';
+        return (
+            <div className={`space-y-6 ${isRtl ? 'rtl' : 'ltr'}`} dir={isRtl ? 'rtl' : 'ltr'}>
+                {/* Introduction */}
+                <div className="space-y-2">
+                    <Label className="text-base font-semibold">Introduction</Label>
+                    <p className="text-sm text-muted-foreground mb-2">The main introductory text at the top of the page.</p>
+                    <RichTextEditor
+                        content={data.intro?.[lang] || ""}
+                        onChange={val => handleChange('intro', lang, val)}
+                        lang={lang}
+                    />
+                </div>
 
-            <Tabs defaultValue="en" className="w-full">
-                <TabsList className="grid w-full grid-cols-3 mb-4">
-                    <TabsTrigger value="en">English</TabsTrigger>
-                    <TabsTrigger value="ar">Arabic</TabsTrigger>
-                    <TabsTrigger value="de">German</TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="en" className="space-y-2">
-                    <label className="text-xs text-muted-foreground">English Content</label>
-                    {useRichText ? (
-                        <RichTextEditor
-                            content={data[fieldKey]?.en || ""}
-                            onChange={val => handleChange(fieldKey, 'en', val)}
-                            lang="en"
-                        />
-                    ) : (
+                <div className="grid md:grid-cols-2 gap-6">
+                    {/* Philosophy Title */}
+                    <div className="space-y-2">
+                        <Label className="text-base font-semibold">Philosophy Section Title</Label>
                         <Input
-                            value={data[fieldKey]?.en || ""}
-                            onChange={e => handleChange(fieldKey, 'en', e.target.value)}
+                            value={data.philosophy?.[lang] || ""}
+                            onChange={e => handleChange('philosophy', lang, e.target.value)}
+                            placeholder={lang === 'en' ? "e.g. My Philosophy" : ""}
                         />
-                    )}
-                </TabsContent>
-
-                <TabsContent value="ar" className="space-y-2" dir="rtl">
-                    <label className="text-xs text-muted-foreground">Arabic Content</label>
-                    {useRichText ? (
-                        <RichTextEditor
-                            content={data[fieldKey]?.ar || ""}
-                            onChange={val => handleChange(fieldKey, 'ar', val)}
-                            lang="ar"
-                        />
-                    ) : (
+                    </div>
+                    {/* Experience Title */}
+                    <div className="space-y-2">
+                        <Label className="text-base font-semibold">Experience Section Title</Label>
                         <Input
-                            value={data[fieldKey]?.ar || ""}
-                            onChange={e => handleChange(fieldKey, 'ar', e.target.value)}
-                            className="text-right"
+                            value={data.experience?.[lang] || ""}
+                            onChange={e => handleChange('experience', lang, e.target.value)}
+                            placeholder={lang === 'en' ? "e.g. My Experience" : ""}
                         />
-                    )}
-                </TabsContent>
+                    </div>
+                </div>
 
-                <TabsContent value="de" className="space-y-2">
-                    <label className="text-xs text-muted-foreground">German Content</label>
-                    {useRichText ? (
-                        <RichTextEditor
-                            content={data[fieldKey]?.de || ""}
-                            onChange={val => handleChange(fieldKey, 'de', val)}
-                            lang="de"
-                        />
-                    ) : (
-                        <Input
-                            value={data[fieldKey]?.de || ""}
-                            onChange={e => handleChange(fieldKey, 'de', e.target.value)}
-                        />
-                    )}
-                </TabsContent>
-            </Tabs>
-        </div>
-    );
+                {/* Philosophy Content */}
+                <div className="space-y-2">
+                    <Label className="text-base font-semibold">Philosophy Content</Label>
+                    <p className="text-sm text-muted-foreground mb-2">Detailed text about your work philosophy or approach.</p>
+                    <RichTextEditor
+                        content={data.philosophyContent?.[lang] || ""}
+                        onChange={val => handleChange('philosophyContent', lang, val)}
+                        lang={lang}
+                    />
+                </div>
+
+                {/* Experience Content */}
+                <div className="space-y-2">
+                    <Label className="text-base font-semibold">Experience Content</Label>
+                    <p className="text-sm text-muted-foreground mb-2">Details about your professional background.</p>
+                    <RichTextEditor
+                        content={data.experienceContent?.[lang] || ""}
+                        onChange={val => handleChange('experienceContent', lang, val)}
+                        lang={lang}
+                    />
+                </div>
+            </div>
+        );
+    };
 
     return (
-        <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle>Manage About Page Content</CardTitle>
-                <Button onClick={handleSave} disabled={loading}>
+        <div className="max-w-5xl mx-auto p-6 space-y-8">
+            <div className="flex items-center justify-between">
+                <div>
+                    <h1 className="text-3xl font-bold tracking-tight">Manage About Page</h1>
+                    <p className="text-muted-foreground mt-2">Update your profile information and localized content.</p>
+                </div>
+                <Button onClick={handleSave} disabled={loading} size="lg" className="gap-2">
+                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                     {loading ? "Saving..." : "Save Changes"}
                 </Button>
-            </CardHeader>
-            <CardContent>
-                <div className="space-y-6">
-                    {/* Profile Picture Section */}
-                    <div className="p-4 border rounded-lg bg-card/50 space-y-4">
-                        <div className="flex items-center justify-between">
-                            <h3 className="font-semibold text-primary">Profile Picture</h3>
-                        </div>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            <ImageUpload
-                                name="profileImage"
-                                label="Upload Profile Photo"
-                                defaultValue={data.profileImage}
-                                onFileSelect={handleImageUpload}
-                            />
-                            <div className="flex items-center justify-center p-4 bg-muted/20 rounded-lg text-sm text-muted-foreground text-center">
-                                {data.profileImage ? (
-                                    "Image uploaded successfully."
-                                ) : (
-                                    "Upload an image to replace the default emoji."
-                                )}
+            </div>
+
+            <div className="grid gap-6">
+                {/* Global Settings (Image) */}
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Global Identity</CardTitle>
+                        <CardDescription>This image will be used across all languages.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="grid md:grid-cols-2 gap-8 items-start">
+                            <div className="space-y-4">
+                                <Label>Profile Picture</Label>
+                                <ImageUpload
+                                    name="profileImage"
+                                    label="Upload Photo"
+                                    defaultValue={data.profileImage}
+                                    onFileSelect={handleImageUpload}
+                                />
+                            </div>
+                            <div className="bg-muted/30 p-6 rounded-xl flex items-center gap-4 text-sm text-muted-foreground border border-dashed">
+                                <div className="text-2xl">💡</div>
+                                <p>
+                                    Tip: Use a high-quality professional photo.
+                                    The design works best with square or portrait aspect ratios.
+                                </p>
                             </div>
                         </div>
-                    </div>
+                    </CardContent>
+                </Card>
 
-                    {renderLanguageInputs("intro", "Introduction Text")}
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                        {renderLanguageInputs("philosophy", "Philosophy Title", false)}
-                        {renderLanguageInputs("experience", "Experience Title", false)}
-                    </div>
-
-                    {renderLanguageInputs("philosophyContent", "Philosophy Content")}
-                    {renderLanguageInputs("experienceContent", "Experience Content")}
-                </div>
-            </CardContent>
-        </Card>
+                {/* Content Tabs */}
+                <Card className="overflow-hidden">
+                    <CardHeader className="bg-muted/20 border-b pb-0 pt-6 px-0">
+                        <div className="px-6 mb-4">
+                            <CardTitle>Localized Content</CardTitle>
+                            <CardDescription>
+                                Edit content for each language. Leaving a language blank will auto-translate it from the filled language upon saving.
+                            </CardDescription>
+                        </div>
+                        <Tabs defaultValue="en" className="w-full">
+                            <TabsList className="w-full justify-start rounded-none bg-transparent border-b h-auto p-0 px-6 gap-6">
+                                <TabsTrigger
+                                    value="en"
+                                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-4 pt-2 px-1"
+                                >
+                                    English
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="ar"
+                                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-4 pt-2 px-1"
+                                >
+                                    Arabic (العربية)
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="de"
+                                    className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none pb-4 pt-2 px-1"
+                                >
+                                    German (Deutsch)
+                                </TabsTrigger>
+                            </TabsList>
+                            <div className="p-6">
+                                <TabsContent value="en" className="m-0 focus-visible:ring-0">
+                                    {renderFormForLanguage('en')}
+                                </TabsContent>
+                                <TabsContent value="ar" className="m-0 focus-visible:ring-0">
+                                    {renderFormForLanguage('ar')}
+                                </TabsContent>
+                                <TabsContent value="de" className="m-0 focus-visible:ring-0">
+                                    {renderFormForLanguage('de')}
+                                </TabsContent>
+                            </div>
+                        </Tabs>
+                    </CardHeader>
+                </Card>
+            </div>
+        </div>
     );
 }

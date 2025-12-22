@@ -18,7 +18,7 @@ export async function addService(data: any) {
     await requireAuth();
     await dbConnect();
     if (data.title) await translateLocalizedField(data.title);
-    if (data.description) await translateLocalizedField(data.description);
+    if (data.description) await translateLocalizedField(data.description, true);
     await Service.create(data);
     revalidatePath("/");
     revalidatePath("/admin");
@@ -31,7 +31,7 @@ export async function updateService(id: string, data: any) {
     try {
         await dbConnect();
         if (data.title) await translateLocalizedField(data.title);
-        if (data.description) await translateLocalizedField(data.description);
+        if (data.description) await translateLocalizedField(data.description, true);
         await Service.findByIdAndUpdate(id, data);
         revalidatePath("/");
         revalidatePath("/admin");

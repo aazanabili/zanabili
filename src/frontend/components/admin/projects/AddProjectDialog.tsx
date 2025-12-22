@@ -17,8 +17,12 @@ export function AddProjectDialog() {
     const [open, setOpen] = useState(false);
 
     async function handleSubmit(data: any) {
-        await addProject(data);
-        setOpen(false);
+        const result = await addProject(data);
+        if (result?.success) {
+            setOpen(false);
+        } else {
+            alert(result?.error || "Failed to add project");
+        }
     }
 
     return (

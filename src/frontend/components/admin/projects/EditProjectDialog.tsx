@@ -36,7 +36,7 @@ export function EditProjectDialog({ project }: { project: any }) {
         live_url: project.live_url,
         repo_url: project.repo_url,
         image: project.image,
-        slug: project.slug
+        slug: project.slug || project._id // Fallback to ID if slug missing, though slug is preferred
     };
 
     async function handleSubmit(data: any) {

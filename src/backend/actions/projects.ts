@@ -47,12 +47,16 @@ export async function addProject(data: any) {
         if (imageUrl) {
             data.image = imageUrl;
         } else {
-            delete data.image; // failed or empty
+            console.error("Image upload failed");
+            return { success: false, error: "Image upload failed" };
         }
+    } else if (!data.image) {
+        // If no image provided at all (and it's required by schema)
+        return { success: false, error: "Project image is required" };
     }
 
     if (data.title) await translateLocalizedField(data.title);
-    if (data.description) await translateLocalizedField(data.description);
+    if (data.description) await translateLocalizedField(data.description, true);
 
     // Auto-generate slug from English title if not provided
     const slug = data.slug || generateSlug(data.title.en);
@@ -66,9 +70,15 @@ export async function addProject(data: any) {
     }
     data.slug = uniqueSlug;
 
-    await Project.create(data);
-    revalidatePath("/");
-    revalidatePath("/admin");
+    try {
+        await Project.create(data);
+        revalidatePath("/");
+        revalidatePath("/admin");
+        return { success: true };
+    } catch (error: any) {
+        console.error("Failed to create project:", error);
+        return { success: false, error: error.message || "Failed to create project" };
+    }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -90,7 +100,7 @@ export async function updateProject(id: string, data: any) {
     }
 
     if (data.title) await translateLocalizedField(data.title);
-    if (data.description) await translateLocalizedField(data.description);
+    if (data.description) await translateLocalizedField(data.description, true);
 
     // Slug logic for update
     if (data.title?.en && (!oldProject?.slug || data.slug !== oldProject?.slug)) {

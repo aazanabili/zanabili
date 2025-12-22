@@ -124,7 +124,10 @@ export async function translateLocalizedField(
     // Find source language (first one that has content)
     const sourceLang = langs.find(lang => field[lang] && field[lang].trim().length > 0);
 
-    if (!sourceLang) return field; // No content at all
+    if (!sourceLang) {
+        // console.log("Translation skipped: No source content found.");
+        return field;
+    }
 
     // Find missing languages
     const targetLangs = langs.filter(lang => !field[lang] || field[lang].trim().length === 0);
@@ -134,15 +137,14 @@ export async function translateLocalizedField(
     const sourceText = field[sourceLang]!;
     const sourceLangName = sourceLang === 'en' ? 'English' : sourceLang === 'ar' ? 'Arabic' : 'German';
 
+    console.log(`Translating field from ${sourceLang} to ${targetLangs.join(', ')}...`);
+
     for (const targetLang of targetLangs) {
         const targetLangName = targetLang === 'en' ? 'English' : targetLang === 'ar' ? 'Arabic' : 'German';
 
         if (isHtml) {
             field[targetLang] = await translateHtml(sourceText, targetLangName);
         } else {
-            // If source is not English, we modify the prompt slightly via translateText logic or specific call
-            // But translateText takes a targetLanguage string. The prompt inside says "Translate the following text to X".
-            // It implicitly handles any source language because Gemini is multimodal/multilingual.
             field[targetLang] = await translateText(sourceText, targetLangName);
         }
     }
