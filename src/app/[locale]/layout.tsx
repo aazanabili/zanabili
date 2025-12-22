@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zanabili.work"),
+  metadataBase: new URL("https://my.zanabili.work"),
   title: "Personal Portfolio",
   description: "Senior Full Stack Engineer Portfolio",
 };
@@ -40,13 +40,13 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Zanabili",
-    "url": "https://zanabili.work",
+    "url": "https://my.zanabili.work",
     "sameAs": [
       "https://github.com/zanabili",
       "https://linkedin.com/in/zanabili"
     ],
     "jobTitle": "Senior Full Stack Engineer",
-    "email": "info@zanabili.work"
+    "email": "info@my.zanabili.work"
   };
 
   return (

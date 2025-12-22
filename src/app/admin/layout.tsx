@@ -1,4 +1,5 @@
 import "@/app/globals.css";
+import type { Metadata } from "next";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
 import { Geist, Geist_Mono } from "next/font/google";
 
@@ -11,6 +12,17 @@ const geistMono = Geist_Mono({
     variable: "--font-geist-mono",
     subsets: ["latin"],
 });
+
+
+
+export const metadata: Metadata = {
+    metadataBase: new URL("https://my.zanabili.work"),
+    title: "Portfolio Admin",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function AdminLayout({
     children,
