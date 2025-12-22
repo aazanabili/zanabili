@@ -140,10 +140,60 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
         }
     };
 
+    const translateAllMissingFields = async (currentData: any) => {
+        const fieldKeys = ["intro", "philosophy", "philosophyContent", "experience", "experienceContent"];
+        let updatedData = { ...currentData };
+        let anyChanges = false;
+
+        for (const key of fieldKeys) {
+            const field = updatedData[key];
+            const isHtml = key.toLowerCase().includes("content") || key === "intro";
+
+            // Find source language
+            let sourceLang: string | null = null;
+            if (!isFieldEmpty(field.en)) sourceLang = 'en';
+            else if (!isFieldEmpty(field.ar)) sourceLang = 'ar';
+            else if (!isFieldEmpty(field.de)) sourceLang = 'de';
+
+            if (sourceLang) {
+                const langs = ['en', 'ar', 'de'];
+                const targetLangs = langs.filter(l => l !== sourceLang && isFieldEmpty(field[l]));
+
+                if (targetLangs.length > 0) {
+                    try {
+                        const result = await translateFieldAction(field[sourceLang], sourceLang, isHtml);
+                        if (result.success && result.translations) {
+                            const fieldCopy = { ...field };
+                            Object.entries(result.translations).forEach(([lang, text]) => {
+                                if (isFieldEmpty(fieldCopy[lang])) {
+                                    fieldCopy[lang] = text;
+                                }
+                            });
+                            updatedData[key] = fieldCopy;
+                            anyChanges = true;
+                        }
+                    } catch (e) {
+                        console.error(`Auto-save translation failed for ${key}:`, e);
+                    }
+                }
+            }
+        }
+
+        if (anyChanges) {
+            setData(updatedData);
+            return updatedData;
+        }
+        return currentData;
+    };
+
     const handleSave = async () => {
         setLoading(true);
         try {
-            const result: any = await updateSiteConfig("about", data);
+            // Step 1: Translate missing fields first
+            const dataToSave = await translateAllMissingFields(data);
+
+            // Step 2: Save everything
+            const result: any = await updateSiteConfig("about", dataToSave);
             if (result.success && result.config) {
                 const content = result.config.content;
                 setData((prev: any) => ({
@@ -155,7 +205,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                     experience: normalizeLocalizedField(content.experience),
                     experienceContent: normalizeLocalizedField(content.experienceContent),
                 }));
-                alert("About page updated successfully! Auto-translations applied on save.");
+                alert("About page updated successfully! Auto-translations completed and saved.");
             }
         } catch (error) {
             console.error(error);
