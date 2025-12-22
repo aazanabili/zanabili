@@ -51,6 +51,7 @@ export function EditSkillDialog({ skill }: { skill: any }) {
             <DialogContent className="max-h-[85vh] overflow-y-auto max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>Edit Skill</DialogTitle>
+                    <div className="sr-only">Make changes to the skill details here.</div>
                 </DialogHeader>
                 <SkillForm
                     initialData={initialData}

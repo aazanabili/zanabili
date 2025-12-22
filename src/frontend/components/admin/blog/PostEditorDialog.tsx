@@ -166,6 +166,7 @@ export function PostEditorDialog({ post, trigger }: PostEditorDialogProps) {
             >
                 <DialogHeader className="px-6 py-4 border-b flex flex-row items-center justify-between">
                     <DialogTitle>{post ? "Edit Post" : "Add New Post"}</DialogTitle>
+                    <div className="sr-only">Fill in the details for the blog post content and metadata.</div>
                     <div>
                         <input
                             type="file"

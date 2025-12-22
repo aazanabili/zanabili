@@ -28,6 +28,7 @@ export function AddSkillDialog() {
             <DialogContent className="max-h-[85vh] overflow-y-auto max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>Add New Skill</DialogTitle>
+                    <div className="sr-only">Fill in the details for the new skill.</div>
                 </DialogHeader>
                 <SkillForm
                     onSubmit={handleSubmit}

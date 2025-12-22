@@ -28,6 +28,7 @@ export function AddServiceDialog() {
             <DialogContent className="max-h-[85vh] overflow-y-auto max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>Add New Service</DialogTitle>
+                    <div className="sr-only">Fill in the details for the new service.</div>
                 </DialogHeader>
                 <ServiceForm
                     onSubmit={handleSubmit}

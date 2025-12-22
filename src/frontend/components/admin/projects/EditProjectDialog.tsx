@@ -57,6 +57,7 @@ export function EditProjectDialog({ project }: { project: any }) {
             >
                 <DialogHeader className="px-6 py-4 border-b">
                     <DialogTitle>Edit Project</DialogTitle>
+                    <div className="sr-only">Make changes to the project details here.</div>
                 </DialogHeader>
                 <ScrollArea className="flex-1 p-6">
                     <ProjectForm

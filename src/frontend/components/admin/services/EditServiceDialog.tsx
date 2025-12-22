@@ -47,6 +47,7 @@ export function EditServiceDialog({ service }: { service: any }) {
             <DialogContent className="max-h-[85vh] overflow-y-auto max-w-2xl">
                 <DialogHeader>
                     <DialogTitle>Edit Service</DialogTitle>
+                    <div className="sr-only">Make changes to the service details here.</div>
                 </DialogHeader>
                 <ServiceForm
                     initialData={initialData}

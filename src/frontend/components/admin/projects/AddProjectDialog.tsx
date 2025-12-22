@@ -34,6 +34,7 @@ export function AddProjectDialog() {
             >
                 <DialogHeader className="px-6 py-4 border-b">
                     <DialogTitle>Add New Project</DialogTitle>
+                    <div className="sr-only">Fill in the details for the new project.</div>
                 </DialogHeader>
                 <ScrollArea className="flex-1 p-6">
                     <ProjectForm
