@@ -36,7 +36,12 @@ export async function deleteFile(url: string | undefined): Promise<void> {
     try {
         await unlink(filepath);
     } catch (e) {
-        // Silent fail if file doesn't exist or error occurs
+        // Silent fail if file doesn't exist (ENOENT)
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        if ((e as any).code === "ENOENT") {
+            return;
+        }
+        // Log other errors
         console.warn(`Could not delete file at ${filepath}:`, (e as Error).message);
     }
 }
