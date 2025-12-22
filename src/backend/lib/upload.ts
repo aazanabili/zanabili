@@ -12,7 +12,7 @@ export async function saveUploadedFile(file: File | null): Promise<string | unde
     const filename = `${timestamp}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "")}`;
 
     // Ensure uploads dir exists
-    const uploadDir = join(process.cwd(), "public", "uploads");
+    const uploadDir = process.env.UPLOAD_DIR || join(process.cwd(), "uploads");
     try {
         await mkdir(uploadDir, { recursive: true });
     } catch (e) {
@@ -22,15 +22,26 @@ export async function saveUploadedFile(file: File | null): Promise<string | unde
     const filepath = join(uploadDir, filename);
     await writeFile(filepath, buffer);
 
-    return `/uploads/${filename}`;
+    return `/api/uploads/${filename}`;
 }
 
 export async function deleteFile(url: string | undefined): Promise<void> {
-    if (!url || typeof url !== "string" || !url.startsWith("/uploads/")) return;
+    if (!url || typeof url !== "string") return;
 
-    // Extract filename from URL (e.g., /uploads/123-img.jpg -> 123-img.jpg)
-    const filename = url.replace("/uploads/", "");
-    const uploadDir = process.env.UPLOAD_DIR || join(process.cwd(), "public", "uploads");
+    // Support both old (/uploads/) and new (/api/uploads/) paths
+    let filename = "";
+    if (url.startsWith("/api/uploads/")) {
+        filename = url.replace("/api/uploads/", "");
+    } else if (url.startsWith("/uploads/")) {
+        filename = url.replace("/uploads/", "");
+    } else {
+        return;
+    }
+
+    const uploadDir = process.env.UPLOAD_DIR || join(process.cwd(), "uploads");
+    // Also try public/uploads for old files if we want to be thorough, but let's stick to new system
+    // Actually, if we switch systems, we might want to check both or just new. 
+    // Let's stick to the new system path for now.
     const filepath = join(uploadDir, filename);
 
     try {
