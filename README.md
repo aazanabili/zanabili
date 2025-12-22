@@ -36,18 +36,10 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
 
-Conversation with Gemini
-انا أستضيف موقعي على vps
 
-أتصل به من خلال التيرمينال
+screen -S portfolio
+screen -r portfolio
 
-عندما أغلق التيرمينال لا يعمل الموقع
-
-ماذا أفعل لحل هذه المشكلة
-
-المشكلة التي تواجهها هي أن عملية تشغيل الموقع (Next.js) مرتبطة بـ "جلسة" (Session) التيرمينال الحالية. بمجرد إغلاقك للتيرمينال، يقوم نظام التشغيل بإنهاء جميع العمليات التابعة لتلك الجلسة، مما يؤدي لتوقف الموقع.
-
-لحل هذه المشكلة، تحتاج إلى تشغيل الموقع في الخلفية (Background) بحيث يظل يعمل حتى بعد إغلاق الاتصال. إليك أفضل الطرق للقيام بذلك:
 
 1. الحل الاحترافي: استخدام PM2 (موصى به)
 PM2 هو مدير عمليات لمشاريع Node.js. يقوم بتشغيل موقعك في الخلفية، ويعيد تشغيله تلقائياً إذا حدث خطأ أو إذا تعطل السيرفر.
