@@ -130,12 +130,30 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
                     <Input
                         id="slug"
                         value={formData.slug}
-                        onChange={(e) => handleCommonChange('slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
+                        onChange={(e) => {
+                            let value = e.target.value;
+                            // Smart handling: if user pastes a URL, extract the last segment
+                            if (value.startsWith('http://') || value.startsWith('https://')) {
+                                try {
+                                    // Remove trailing slash if present
+                                    if (value.endsWith('/')) value = value.slice(0, -1);
+                                    const parts = value.split('/');
+                                    value = parts[parts.length - 1];
+                                } catch (err) {
+                                    // Fallback if parsing fails
+                                }
+                            }
+                            // Allow alphanumeric, dashes, dots, and underscores
+                            const cleanValue = value.toLowerCase().replace(/[^a-z0-9-._]/g, "");
+                            handleCommonChange('slug', cleanValue);
+                        }}
                         required
-                        placeholder="e.g. my-awesome-project"
+                        placeholder="e.g. my-awesome-project (or paste full URL)"
                     />
                     <p className="text-[10px] text-muted-foreground mt-1">
-                        Determines the project URL: /projects/<b>{formData.slug || "slug"}</b>
+                        Determines the project URL: /projects/<b>{formData.slug || "slug"}</b>.
+                        <br />
+                        <span className="opacity-80">Tip: Paste a full URL to automatically extract the slug.</span>
                     </p>
                 </div>
                 <div>
