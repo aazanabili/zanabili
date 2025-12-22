@@ -1,6 +1,6 @@
 "use client";
 
-import { useEditor, EditorContent } from '@tiptap/react';
+import { useEditor, EditorContent, ReactNodeViewRenderer } from '@tiptap/react';
 import { Editor } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import Image from '@tiptap/extension-image';
@@ -18,13 +18,21 @@ import {
     AlignLeft, AlignCenter, AlignRight, AlignJustify,
     List, ListOrdered, Link as LinkIcon, Image as ImageIcon,
     Youtube as YoutubeIcon, Smile, Undo, Redo,
-    Heading1, Heading2, Quote, Code, Highlighter, Trash2
+    Heading1, Heading2, Quote, Code, Highlighter, Trash2,
+    Type, Check, X
 } from 'lucide-react';
 import { Button } from "@/frontend/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/frontend/components/ui/popover";
+import { Input } from "@/frontend/components/ui/input";
+import { Label } from "@/frontend/components/ui/label";
 import { uploadImage } from "@/backend/actions/ai";
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useTheme } from "next-themes";
+
+// Custom Extensions
+import { FontSize } from './extensions/simple-font-size';
+import { ResizableImageComponent } from './extensions/ResizableImageComponent';
+import { ResizableYoutubeComponent } from './extensions/ResizableYoutubeComponent';
 
 interface RichTextEditorProps {
     content: string;
@@ -32,18 +40,33 @@ interface RichTextEditorProps {
     lang: 'en' | 'ar' | 'de';
 }
 
-const MenuBar = ({ editor, onImageUpload, onYoutubeEmbed }: { editor: Editor | null, onImageUpload: () => void, onYoutubeEmbed: () => void }) => {
+const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUpload: () => void }) => {
     if (!editor) return null;
 
-    const addLink = () => {
-        const previousUrl = editor.getAttributes('link').href;
-        const url = window.prompt('URL', previousUrl);
-        if (url === null) return;
-        if (url === '') {
+    // Link Input State
+    const [linkUrl, setLinkUrl] = useState('');
+    const [isLinkOpen, setIsLinkOpen] = useState(false);
+
+    // YouTube Input State
+    const [youtubeUrl, setYoutubeUrl] = useState('');
+    const [isYoutubeOpen, setIsYoutubeOpen] = useState(false);
+
+    const setLink = () => {
+        if (linkUrl === '') {
             editor.chain().focus().extendMarkRange('link').unsetLink().run();
-            return;
+        } else {
+            editor.chain().focus().extendMarkRange('link').setLink({ href: linkUrl }).run();
         }
-        editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
+        setIsLinkOpen(false);
+        setLinkUrl('');
+    };
+
+    const setYoutube = () => {
+        if (youtubeUrl) {
+            editor.chain().focus().setYoutubeVideo({ src: youtubeUrl }).run();
+        }
+        setIsYoutubeOpen(false);
+        setYoutubeUrl('');
     };
 
     const ToggleButton = ({ isActive, onClick, icon: Icon }: { isActive: boolean, onClick: () => void, icon: any }) => (
@@ -52,6 +75,7 @@ const MenuBar = ({ editor, onImageUpload, onYoutubeEmbed }: { editor: Editor | n
             size="icon"
             className="h-8 w-8"
             onClick={onClick}
+            type="button" // Prevent form submission
         >
             <Icon className="h-4 w-4" />
         </Button>
@@ -63,17 +87,47 @@ const MenuBar = ({ editor, onImageUpload, onYoutubeEmbed }: { editor: Editor | n
         <div className="border-b bg-muted/40 p-2 flex flex-wrap gap-1 items-center sticky top-0 z-10">
             {/* History */}
             <div className="flex items-center gap-0.5">
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()}>
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} type="button">
                     <Undo className="h-4 w-4" />
                 </Button>
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()}>
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} type="button">
                     <Redo className="h-4 w-4" />
                 </Button>
             </div>
             <Separator />
 
-            {/* Text Style */}
+            {/* Font Size & Style */}
             <div className="flex items-center gap-0.5">
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <Button variant="ghost" size="sm" className="h-8 px-2 gap-1" type="button">
+                            <Type className="h-4 w-4" />
+                            <span className="text-xs">{editor.getAttributes('textStyle').fontSize || 'Auto'}</span>
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-20 p-1">
+                        <div className="flex flex-col gap-0.5">
+                            {['12', '14', '16', '18', '20', '24', '30', '36'].map(size => (
+                                <button
+                                    key={size}
+                                    className="text-xs hover:bg-accent hover:text-accent-foreground p-1 rounded text-left"
+                                    onClick={() => editor.chain().focus().setFontSize(size).run()}
+                                    type="button"
+                                >
+                                    {size}px
+                                </button>
+                            ))}
+                            <button
+                                className="text-xs hover:bg-destructive hover:text-destructive-foreground p-1 rounded text-left border-t mt-1"
+                                onClick={() => editor.chain().focus().unsetFontSize().run()}
+                                type="button"
+                            >
+                                Reset
+                            </button>
+                        </div>
+                    </PopoverContent>
+                </Popover>
+
                 <ToggleButton isActive={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()} icon={Bold} />
                 <ToggleButton isActive={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()} icon={Italic} />
                 <ToggleButton isActive={editor.isActive('underline')} onClick={() => editor.chain().focus().toggleUnderline().run()} icon={UnderlineIcon} />
@@ -82,7 +136,7 @@ const MenuBar = ({ editor, onImageUpload, onYoutubeEmbed }: { editor: Editor | n
 
                 <Popover>
                     <PopoverTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" type="button">
                             <div className="w-4 h-4 rounded-sm border" style={{ backgroundColor: editor.getAttributes('textStyle')?.color || 'currentColor' }} />
                         </Button>
                     </PopoverTrigger>
@@ -94,9 +148,10 @@ const MenuBar = ({ editor, onImageUpload, onYoutubeEmbed }: { editor: Editor | n
                                     className="w-6 h-6 rounded-full border shadow-sm hover:scale-110 transition-transform"
                                     style={{ backgroundColor: color }}
                                     onClick={() => editor.chain().focus().setColor(color).run()}
+                                    type="button"
                                 />
                             ))}
-                            <button className="w-6 h-6 rounded-full border flex items-center justify-center text-xs" onClick={() => editor.chain().focus().unsetColor().run()}>
+                            <button className="w-6 h-6 rounded-full border flex items-center justify-center text-xs" onClick={() => editor.chain().focus().unsetColor().run()} type="button">
                                 <Trash2 className="h-3 w-3" />
                             </button>
                         </div>
@@ -131,20 +186,69 @@ const MenuBar = ({ editor, onImageUpload, onYoutubeEmbed }: { editor: Editor | n
 
             {/* Media */}
             <div className="flex items-center gap-0.5">
-                <Button variant={editor.isActive('link') ? "secondary" : "ghost"} size="icon" className="h-8 w-8" onClick={addLink}>
-                    <LinkIcon className="h-4 w-4" />
-                </Button>
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onImageUpload}>
+                {/* Link Popover */}
+                <Popover open={isLinkOpen} onOpenChange={(open) => {
+                    setIsLinkOpen(open);
+                    if (open) {
+                        setLinkUrl(editor.getAttributes('link').href || '');
+                    }
+                }}>
+                    <PopoverTrigger asChild>
+                        <Button variant={editor.isActive('link') ? "secondary" : "ghost"} size="icon" className="h-8 w-8" type="button">
+                            <LinkIcon className="h-4 w-4" />
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-80 p-3">
+                        <div className="flex flex-col gap-2">
+                            <Label>Link URL</Label>
+                            <div className="flex gap-2">
+                                <Input
+                                    value={linkUrl}
+                                    onChange={(e) => setLinkUrl(e.target.value)}
+                                    placeholder="https://example.com"
+                                    onKeyDown={(e) => e.key === 'Enter' && setLink()}
+                                />
+                                <Button size="icon" onClick={setLink} type="button">
+                                    <Check className="h-4 w-4" />
+                                </Button>
+                            </div>
+                        </div>
+                    </PopoverContent>
+                </Popover>
+
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onImageUpload} type="button">
                     <ImageIcon className="h-4 w-4" />
                 </Button>
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onYoutubeEmbed}>
-                    <YoutubeIcon className="h-4 w-4" />
-                </Button>
+
+                {/* YouTube Popover */}
+                <Popover open={isYoutubeOpen} onOpenChange={setIsYoutubeOpen}>
+                    <PopoverTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" type="button">
+                            <YoutubeIcon className="h-4 w-4" />
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-80 p-3">
+                        <div className="flex flex-col gap-2">
+                            <Label>YouTube URL</Label>
+                            <div className="flex gap-2">
+                                <Input
+                                    value={youtubeUrl}
+                                    onChange={(e) => setYoutubeUrl(e.target.value)}
+                                    placeholder="https://youtube.com/watch?v=..."
+                                    onKeyDown={(e) => e.key === 'Enter' && setYoutube()}
+                                />
+                                <Button size="icon" onClick={setYoutube} type="button">
+                                    <Check className="h-4 w-4" />
+                                </Button>
+                            </div>
+                        </div>
+                    </PopoverContent>
+                </Popover>
 
                 {/* Emoji */}
                 <Popover>
                     <PopoverTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" type="button">
                             <Smile className="h-4 w-4" />
                         </Button>
                     </PopoverTrigger>
@@ -164,6 +268,23 @@ const MenuBar = ({ editor, onImageUpload, onYoutubeEmbed }: { editor: Editor | n
 export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps) {
     const { theme } = useTheme();
 
+    const handleFileUpload = async (file: File) => {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const res = await uploadImage(formData);
+            if (res?.success && res.url) {
+                editor?.chain().focus().setImage({ src: res.url }).run();
+            } else {
+                alert('Image upload failed');
+            }
+        } catch (error) {
+            console.error('Upload failed', error);
+            alert('Upload failed');
+        }
+    };
+
     const editor = useEditor({
         extensions: [
             StarterKit.configure({
@@ -172,8 +293,9 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
             Image.configure({
                 inline: true,
                 allowBase64: true,
-                HTMLAttributes: {
-                    class: 'rounded-lg max-w-full h-auto border border-neutral-200 dark:border-neutral-800 my-4',
+            }).extend({
+                addNodeView() {
+                    return ReactNodeViewRenderer(ResizableImageComponent);
                 },
             }),
             Youtube.configure({
@@ -181,8 +303,9 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                 nocookie: true,
                 width: 640,
                 height: 480,
-                HTMLAttributes: {
-                    class: 'rounded-lg overflow-hidden aspect-video w-full my-4 shadow-sm',
+            }).extend({
+                addNodeView() {
+                    return ReactNodeViewRenderer(ResizableYoutubeComponent);
                 },
             }),
             Link.configure({
@@ -193,9 +316,10 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
             }),
             Underline,
             TextAlign.configure({
-                types: ['heading', 'paragraph'],
+                types: ['heading', 'paragraph', 'image', 'youtube'], // Enable align for media too
             }),
             TextStyle,
+            FontSize,
             Color,
             Highlight,
             Placeholder.configure({
@@ -210,6 +334,28 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
             attributes: {
                 class: `prose dark:prose-invert max-w-none focus:outline-none min-h-[300px] p-4 ${lang === 'ar' ? 'text-right' : 'text-left'}`,
             },
+            handleDrop: (view, event, slice, moved) => {
+                if (!moved && event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length > 0) {
+                    const file = event.dataTransfer.files[0];
+                    if (file.type.startsWith('image/')) {
+                        event.preventDefault();
+                        handleFileUpload(file);
+                        return true; // Handled
+                    }
+                }
+                return false;
+            },
+            handlePaste: (view, event, slice) => {
+                if (event.clipboardData && event.clipboardData.files && event.clipboardData.files.length > 0) {
+                    const file = event.clipboardData.files[0];
+                    if (file.type.startsWith('image/')) {
+                        event.preventDefault();
+                        handleFileUpload(file);
+                        return true; // Handled
+                    }
+                }
+                return false;
+            }
         },
         immediatelyRender: false,
     });
@@ -221,38 +367,17 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
         input.onchange = async () => {
             if (input.files?.length) {
                 const file = input.files[0];
-                const formData = new FormData();
-                formData.append('file', file);
-
-                try {
-                    const res = await uploadImage(formData);
-                    if (res?.success && res.url) {
-                        editor?.chain().focus().setImage({ src: res.url }).run();
-                    } else {
-                        alert('Image upload failed');
-                    }
-                } catch (error) {
-                    console.error('Upload failed', error);
-                    alert('Upload failed');
-                }
+                handleFileUpload(file);
             }
         };
         input.click();
-    }, [editor]);
-
-    const handleYoutubeEmbed = useCallback(() => {
-        const url = window.prompt('Enter YouTube URL');
-        if (url) {
-            editor?.chain().focus().setYoutubeVideo({ src: url }).run();
-        }
-    }, [editor]);
+    }, [editor]); // editor dep is fine here as it triggers external click, but file upload logic is separate now
 
     return (
         <div className="rounded-md border bg-background overflow-hidden flex flex-col w-full">
             <MenuBar
                 editor={editor}
                 onImageUpload={handleImageUpload}
-                onYoutubeEmbed={handleYoutubeEmbed}
             />
             <div className={`flex-1 overflow-y-auto cursor-text ${lang === 'ar' ? 'rtl' : 'ltr'}`}>
                 <EditorContent editor={editor} />
