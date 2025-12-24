@@ -13,6 +13,8 @@ import { ArrowRight, Github, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
 import { ServicesSection } from "@/frontend/components/ServicesSection";
+import { Hero3DContainer } from "@/frontend/components/3d/Hero3DContainer";
+// const HeroGeometry = dynamic(() => import("@/frontend/components/3d/HeroGeometry").then(mod => mod.HeroGeometry), { ssr: false });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -40,16 +42,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Navbar />
 
       {/* Hero Section */}
-      <section id="about" className="w-full relative min-h-[50vh] flex flex-col justify-center">
+      <section id="about" className="w-full relative min-h-[60vh] flex flex-col justify-center overflow-hidden">
+        <Hero3DContainer />
+        {/* <HeroGeometry /> */}
+        {/* Abstract Background Element (optional) */}
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background opacity-70"></div>
+
         {/* No local bg here, using global */}
-        <div className="relative py-24 md:py-32 flex flex-col items-center text-center px-4 max-w-4xl mx-auto z-10">
-          <h1 className={`text-4xl md:text-6xl font-bold ${locale === 'ar' ? 'tracking-normal leading-relaxed pb-2' : 'tracking-tighter'} bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-500 dark:to-pink-500 mb-6 drop-shadow-sm animate-in fade-in slide-in-from-bottom-4 duration-1000`}>
+        <div className="relative py-24 md:py-32 flex flex-col items-center text-center px-4 max-w-5xl mx-auto z-10 space-y-8">
+          <h1 className={`text-5xl md:text-7xl font-extrabold ${locale === 'ar' ? 'leading-relaxed pb-4' : 'tracking-tight'} bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground/80 to-primary/50 mb-2 drop-shadow-sm animate-in fade-in slide-in-from-bottom-6 duration-1000`}>
             {heroTitle}
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-8 animate-in fade-in slide-in-from-bottom-5 duration-1000 delay-200">
+          <p className="text-xl md:text-2xl text-muted-foreground/80 max-w-3xl leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
             {heroSubtitle}
           </p>
-
+          <div className="flex gap-4 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-300">
+            {/* Action buttons could go here if prompted, keeping clean for now */}
+          </div>
         </div>
       </section>
 

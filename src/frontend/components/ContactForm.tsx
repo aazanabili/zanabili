@@ -56,8 +56,8 @@ export function ContactForm() {
     }
 
     return (
-        <div className="w-full max-w-md mx-auto p-6 bg-card rounded-xl border shadow-sm">
-            <h2 className="text-2xl font-bold mb-4">{tNav("contact")}</h2>
+        <div className="w-full max-w-md mx-auto p-6 md:p-8 bg-card rounded-2xl border border-border/50 shadow-lg shadow-primary/5 transition-shadow hover:shadow-primary/10">
+            <h2 className="text-3xl font-bold mb-6 text-center">{tNav("contact")}</h2>
             {success && (
                 <div className="mb-4 p-3 bg-green-500/10 text-green-500 rounded-md text-sm">
                     {t("messageSent")}

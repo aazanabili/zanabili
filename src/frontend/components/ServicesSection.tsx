@@ -58,7 +58,7 @@ export async function ServicesSection({ locale }: { locale: string }) {
                         }
 
                         return (
-                            <SpotlightCard key={service._id || index} className="p-8 w-full md:w-80 flex flex-col items-start min-h-[250px] bg-white dark:bg-neutral-950 border-neutral-200 dark:border-neutral-800">
+                            <SpotlightCard key={service._id || index} className="p-8 w-full md:w-80 flex flex-col items-start min-h-[250px] bg-card hover:bg-card/80 transition-colors">
                                 <div className="mb-4 p-3 bg-neutral-100 dark:bg-neutral-900 rounded-lg">
                                     <IconComponent className="w-8 h-8 text-blue-500" />
                                 </div>

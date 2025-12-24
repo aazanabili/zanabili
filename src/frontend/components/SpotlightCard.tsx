@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
+import { HTMLMotionProps, motion, useMotionTemplate, useMotionValue, useTransform } from "framer-motion";
 import { cn } from "@/frontend/lib/utils";
 
-interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SpotlightCardProps extends HTMLMotionProps<"div"> {
     children: React.ReactNode;
     className?: string;
     spotlightColor?: string;
@@ -20,22 +20,30 @@ export function SpotlightCard({
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
 
+    const rotateX = useTransform(mouseY, [0, 400], [5, -5]);
+    const rotateY = useTransform(mouseX, [0, 400], [-5, 5]);
+
     function handleMouseMove({
         currentTarget,
         clientX,
         clientY,
     }: React.MouseEvent) {
-        const { left, top } = currentTarget.getBoundingClientRect();
+        const { left, top, width, height } = currentTarget.getBoundingClientRect();
         mouseX.set(clientX - left);
         mouseY.set(clientY - top);
     }
 
     return (
-        <div
+        <motion.div
             ref={divRef}
             onMouseMove={handleMouseMove}
+            style={{
+                perspective: 1000,
+                rotateX,
+                rotateY
+            }}
             className={cn(
-                "group relative border border-neutral-200 dark:border-neutral-800 bg-white/50 dark:bg-neutral-900/50 overflow-hidden rounded-xl transition-transform duration-300 hover:scale-105 hover:border-primary/50",
+                "group relative border border-neutral-200 dark:border-neutral-800 bg-card text-card-foreground overflow-hidden rounded-xl transition-all duration-300 hover:shadow-xl hover:border-sidebar-primary/50",
                 className
             )}
             {...props}
@@ -52,7 +60,7 @@ export function SpotlightCard({
           `,
                 }}
             />
-            <div className="relative h-full">{children}</div>
-        </div>
+            <div className="relative h-full transform-style-3d">{children}</div>
+        </motion.div>
     );
 }

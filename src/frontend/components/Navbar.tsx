@@ -25,7 +25,7 @@ export function Navbar() {
         <motion.nav
             initial={{ y: -100 }}
             animate={{ y: 0 }}
-            className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md"
+            className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
         >
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <Link href="/" className="text-xl font-bold font-mono">

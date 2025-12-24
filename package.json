@@ -20,6 +20,8 @@
     "@radix-ui/react-scroll-area": "^1.2.10",
     "@radix-ui/react-slot": "^1.2.4",
     "@radix-ui/react-tabs": "^1.1.13",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.2",
     "@tiptap/core": "^3.14.0",
     "@tiptap/extension-bubble-menu": "^3.14.0",
     "@tiptap/extension-color": "^3.14.0",
@@ -37,6 +39,7 @@
     "@tiptap/starter-kit": "^3.14.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/react-resizable": "^3.0.8",
+    "@types/three": "^0.182.0",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -60,6 +63,7 @@
     "react-resizable": "^3.0.5",
     "replicate": "^1.4.0",
     "tailwind-merge": "^3.4.0",
+    "three": "^0.182.0",
     "zod": "^4.2.1"
   },
   "devDependencies": {

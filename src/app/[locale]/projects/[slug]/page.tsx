@@ -58,13 +58,13 @@ export default async function ProjectDetailPage({ params }: Props) {
 
                     {/* Header Section */}
                     <div className="text-center space-y-6 mb-12">
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
+                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-muted-foreground">
                             {title}
                         </h1>
 
                         <div className="flex flex-wrap justify-center gap-2">
                             {project.tech_stack.map((tech: string) => (
-                                <span key={tech} className="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 rounded-full text-xs font-medium border border-neutral-200 dark:border-neutral-700 flex items-center gap-1.5">
+                                <span key={tech} className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-xs font-medium border border-border flex items-center gap-1.5">
                                     <Code size={12} />
                                     {tech}
                                 </span>
@@ -73,7 +73,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
                         <div className="flex flex-wrap justify-center gap-4 pt-2">
                             {project.live_url && (
-                                <Button asChild className="gap-2 rounded-full px-6">
+                                <Button asChild className="gap-2 rounded-full px-6 shadow-lg shadow-primary/20">
                                     <a href={project.live_url} target="_blank" rel="noopener noreferrer">
                                         <ExternalLink className="w-4 h-4" />
                                         {locale === 'ar' ? 'معاينة المشروع' : 'Live Demo'}
@@ -92,7 +92,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                     </div>
 
                     {/* Featured Image */}
-                    <div className="mb-12 rounded-2xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 aspect-video relative group">
+                    <div className="mb-12 rounded-2xl overflow-hidden shadow-2xl border border-border bg-card aspect-video relative group">
                         <img
                             src={project.image}
                             alt={title}

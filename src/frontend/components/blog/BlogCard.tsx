@@ -27,7 +27,7 @@ export function BlogCard({ post, locale }: BlogCardProps) {
     const excerpt = contentHtml.replace(/<[^>]*>?/gm, '').substring(0, 150) + "...";
 
     return (
-        <SpotlightCard className="h-full flex flex-col overflow-hidden border-neutral-200 dark:border-neutral-800 group">
+        <SpotlightCard className="h-full flex flex-col overflow-hidden border-border/50 bg-card group hover:shadow-xl transition-all duration-300">
             <Link href={`/${locale}/blog/${post.slug}`} className="block h-48 overflow-hidden bg-muted relative">
                 {post.coverImage ? (
                     <img

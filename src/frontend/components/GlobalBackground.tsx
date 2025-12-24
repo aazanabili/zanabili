@@ -3,6 +3,9 @@
 import { useMotionTemplate, useMotionValue, motion } from "framer-motion";
 import React, { useEffect } from "react";
 import { cn } from "@/frontend/lib/utils";
+import dynamic from "next/dynamic";
+
+const InteractiveBackground = dynamic(() => import("@/frontend/components/3d/InteractiveBackground").then(mod => mod.InteractiveBackground), { ssr: false });
 
 export const GlobalBackground = () => {
     const mouseX = useMotionValue(0);
@@ -26,6 +29,7 @@ export const GlobalBackground = () => {
     return (
         <div style={{ "--spotlight-color": "rgba(29, 78, 216, 0.15)" } as React.CSSProperties} className="contents">
             <div className="fixed inset-0 z-[-1] overflow-hidden bg-background pointer-events-none transition-colors duration-300">
+                <InteractiveBackground />
                 {/* Grid Pattern */}
                 <div className="absolute inset-0 bg-grid-black/[0.05] dark:bg-grid-white/[0.03] bg-[size:50px_50px]" />
 

@@ -23,8 +23,8 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                         </Button>
                     </Link>
                     <div>
-                        <h1 className="text-4xl font-bold tracking-tight">Blog</h1>
-                        <p className="text-muted-foreground mt-2">Latest updates and articles.</p>
+                        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-muted-foreground/80">Blog</h1>
+                        <p className="text-muted-foreground mt-2 text-lg">Latest updates and articles.</p>
                     </div>
                 </div>
 

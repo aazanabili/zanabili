@@ -10,7 +10,7 @@ export async function Footer() {
     const links = socialConfig?.content || {};
 
     return (
-        <footer className="w-full border-t py-6 md:py-8 bg-background">
+        <footer className="w-full border-t border-border/40 py-8 md:py-12 bg-background/50 backdrop-blur-sm">
             <div className="container mx-auto flex flex-col items-center justify-between gap-4 md:flex-row px-4">
 
                 {/* Logo & Copyright */}
