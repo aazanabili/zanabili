@@ -14,7 +14,8 @@ export function GlobalConfigForm() {
     const [loading, setLoading] = useState(false);
     const [content, setContent] = useState({
         siteTitle: { en: "", ar: "", de: "" },
-        favicon: ""
+        favicon: "",
+        ogImage: ""
     });
 
     useEffect(() => {
@@ -23,7 +24,8 @@ export function GlobalConfigForm() {
             if (config && config.content) {
                 setContent(prev => ({
                     siteTitle: { ...prev.siteTitle, ...config.content.siteTitle },
-                    favicon: config.content.favicon || ""
+                    favicon: config.content.favicon || "",
+                    ogImage: config.content.ogImage || ""
                 }));
             }
         };
@@ -40,22 +42,22 @@ export function GlobalConfigForm() {
         }));
     };
 
-    const handleImageUpload = async (file: File | null) => {
+    const handleImageUpload = (field: 'favicon' | 'ogImage') => async (file: File | null) => {
         if (file) {
             const formData = new FormData();
             formData.append("file", file);
             try {
                 const res = await uploadImage(formData);
                 if (res.success && res.url) {
-                    setContent((prev: any) => ({ ...prev, favicon: res.url }));
-                    alert("Favicon uploaded");
+                    setContent((prev: any) => ({ ...prev, [field]: res.url }));
+                    alert(`${field === 'favicon' ? 'Favicon' : 'Image'} uploaded`);
                 }
             } catch (e) {
                 console.error("Upload failed", e);
                 alert("Upload failed");
             }
         } else {
-            setContent((prev: any) => ({ ...prev, favicon: "" }));
+            setContent((prev: any) => ({ ...prev, [field]: "" }));
         }
     };
 
@@ -67,7 +69,8 @@ export function GlobalConfigForm() {
             if (result.success && result.config) {
                 setContent(prev => ({
                     siteTitle: { ...prev.siteTitle, ...result.config.content.siteTitle },
-                    favicon: result.config.content.favicon || ""
+                    favicon: result.config.content.favicon || "",
+                    ogImage: result.config.content.ogImage || ""
                 }));
                 alert("Global settings saved successfully!");
             } else {
@@ -88,18 +91,33 @@ export function GlobalConfigForm() {
             </CardHeader>
             <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                        <Label>Favicon</Label>
-                        <div className="mt-2">
-                            <ImageUpload
-                                name="favicon"
-                                defaultValue={content.favicon}
-                                onFileSelect={handleImageUpload}
-                            />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <Label>Favicon</Label>
+                            <div className="mt-2">
+                                <ImageUpload
+                                    name="favicon"
+                                    defaultValue={content.favicon}
+                                    onFileSelect={handleImageUpload('favicon')}
+                                />
+                            </div>
+                            <p className="text-sm text-muted-foreground mt-1">
+                                Upload a square image (32x32 or 16x16) for the browser tab.
+                            </p>
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1">
-                            Upload a square image (e.g., 32x32 or 16x16) for the browser tab icon.
-                        </p>
+                        <div>
+                            <Label>Social Share Image</Label>
+                            <div className="mt-2">
+                                <ImageUpload
+                                    name="ogImage"
+                                    defaultValue={content.ogImage}
+                                    onFileSelect={handleImageUpload('ogImage')}
+                                />
+                            </div>
+                            <p className="text-sm text-muted-foreground mt-1">
+                                Recommended size: 1200x630. Appears on generic link previews.
+                            </p>
+                        </div>
                     </div>
 
                     <Tabs defaultValue="en">
