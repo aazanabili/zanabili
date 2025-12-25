@@ -27,7 +27,7 @@ export async function getPosts({
     await connectToDatabase();
     const query = publishedOnly ? { published: true } : {};
     const posts = await BlogPost.find(query)
-        .sort({ createdAt: -1 })
+        .sort({ isPinned: -1, order: 1, createdAt: -1, _id: -1 })
         .skip(offset)
         .limit(limit)
         .lean();
@@ -184,3 +184,43 @@ export async function deletePost(id: string) {
     }
 }
 
+
+import mongoose from "mongoose";
+
+// ... existing code ...
+
+export async function reorderPosts(items: { _id: string; order: number }[]) {
+    await requireAuth();
+    try {
+        await connectToDatabase();
+        const operations = items.map((item) => ({
+            updateOne: {
+                filter: { _id: new mongoose.Types.ObjectId(item._id) },
+                update: { $set: { order: item.order } },
+            },
+        }));
+        await BlogPost.bulkWrite(operations);
+        revalidatePath("/admin");
+        revalidatePath("/", "layout"); // Revalidate everything to be safe
+        revalidatePath("/blog");
+        return { success: true };
+    } catch (error) {
+        console.error("Error reordering posts:", error);
+        return { success: false, error: "Failed to reorder posts" };
+    }
+}
+
+export async function togglePostPin(id: string, isPinned: boolean) {
+    await requireAuth();
+    try {
+        await connectToDatabase();
+        await BlogPost.findByIdAndUpdate(id, { isPinned });
+        revalidatePath("/admin");
+        revalidatePath("/", "layout");
+        revalidatePath("/blog");
+        return { success: true };
+    } catch (error) {
+        console.error("Error toggling post pin:", error);
+        return { success: false, error: "Failed to toggle pin" };
+    }
+}

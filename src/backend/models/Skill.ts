@@ -15,6 +15,8 @@ export interface ISkill extends Document {
         ar: string;
         de: string;
     };
+    order: number;
+    isPinned: boolean;
 }
 
 const SkillSchema: Schema = new Schema({
@@ -34,8 +36,10 @@ const SkillSchema: Schema = new Schema({
         en: { type: String, default: '' },
         ar: { type: String, default: '' },
         de: { type: String, default: '' }
-    }
-});
+    },
+    order: { type: Number, default: 0 },
+    isPinned: { type: Boolean, default: false },
+}, { timestamps: true });
 
 // Force re-compilation of the model in development
 if (process.env.NODE_ENV !== 'production') {

@@ -12,6 +12,8 @@ export interface IService extends Document {
         de: string;
     };
     icon: string;
+    order: number;
+    isPinned: boolean;
 }
 
 const ServiceSchema = new Schema<IService>({
@@ -25,7 +27,9 @@ const ServiceSchema = new Schema<IService>({
         ar: { type: String, default: "" },
         de: { type: String, default: "" }
     },
-    icon: { type: String, default: "Code" } // Default to a safe icon
+    icon: { type: String, default: "Code" }, // Default to a safe icon
+    order: { type: Number, default: 0 },
+    isPinned: { type: Boolean, default: false },
 }, { timestamps: true });
 
 // Prevent overwrite model error

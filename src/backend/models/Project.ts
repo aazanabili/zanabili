@@ -16,6 +16,8 @@ export interface IProject extends Document {
     repo_url?: string;
     image: string;
     slug: string;
+    order: number;
+    isPinned: boolean;
 }
 
 const ProjectSchema: Schema = new Schema({
@@ -34,7 +36,9 @@ const ProjectSchema: Schema = new Schema({
     live_url: { type: String },
     repo_url: { type: String },
     image: { type: String, required: true },
-});
+    order: { type: Number, default: 0 },
+    isPinned: { type: Boolean, default: false },
+}, { timestamps: true });
 
 // Force re-compilation
 if (process.env.NODE_ENV !== 'production') {

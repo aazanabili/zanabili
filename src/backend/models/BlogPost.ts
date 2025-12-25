@@ -17,6 +17,8 @@ export interface IBlogPost extends Document {
     tags: string[];
     createdAt: Date;
     updatedAt: Date;
+    order: number;
+    isPinned: boolean;
 }
 
 const BlogPostSchema: Schema = new Schema(
@@ -36,13 +38,19 @@ const BlogPostSchema: Schema = new Schema(
         author: { type: String },
         published: { type: Boolean, default: false },
         tags: [{ type: String }],
+        order: { type: Number, default: 0 },
+        isPinned: { type: Boolean, default: false },
     },
     {
         timestamps: true, // Automatically manages createdAt and updatedAt
     }
 );
 
-// Prevent reconfiguration of the model if it's already compiled
+// Force re-compilation of the model in development to pick up schema changes
+if (process.env.NODE_ENV !== 'production') {
+    delete mongoose.models.BlogPost;
+}
+
 const BlogPost: Model<IBlogPost> =
     mongoose.models.BlogPost || mongoose.model<IBlogPost>("BlogPost", BlogPostSchema);
 

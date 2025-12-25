@@ -40,8 +40,12 @@ export function EditProjectDialog({ project }: { project: any }) {
     };
 
     async function handleSubmit(data: any) {
-        await updateProject(project._id, data);
-        setOpen(false);
+        const result = await updateProject(project._id, data);
+        if (result?.success) {
+            setOpen(false);
+        } else {
+            alert(result?.error || "Failed to update project");
+        }
     }
 
     return (

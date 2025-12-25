@@ -16,8 +16,12 @@ export function AddSkillDialog() {
     const [open, setOpen] = useState(false);
 
     async function handleSubmit(data: any) {
-        await addSkill(data);
-        setOpen(false);
+        const result = await addSkill(data);
+        if (result?.success) {
+            setOpen(false);
+        } else {
+            alert(result?.error || "Failed to add skill");
+        }
     }
 
     return (

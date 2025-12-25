@@ -7,10 +7,8 @@ import { Button } from "@/frontend/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/frontend/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
 import { MessagesList } from "@/frontend/components/admin/messages/MessagesList";
-import { AddSkillDialog } from "@/frontend/components/admin/skills/AddSkillDialog";
-import { AddProjectDialog } from "@/frontend/components/admin/projects/AddProjectDialog";
-import { EditSkillDialog } from "@/frontend/components/admin/skills/EditSkillDialog";
-import { EditProjectDialog } from "@/frontend/components/admin/projects/EditProjectDialog";
+import { SkillsManager } from "@/frontend/components/admin/skills/SkillsManager";
+import { ProjectsManager } from "@/frontend/components/admin/projects/ProjectsManager";
 import { SiteConfigForm } from "@/frontend/components/admin/shared/SiteConfigForm";
 import { GlobalConfigForm } from "@/frontend/components/admin/settings/GlobalConfigForm";
 import { SocialLinksForm } from "@/frontend/components/admin/shared/SocialLinksForm";
@@ -19,8 +17,6 @@ import { ServicesManager } from "@/frontend/components/admin/services/ServicesMa
 import { AboutManager } from "@/frontend/components/admin/about/AboutManager";
 import { getPosts } from "@/backend/actions/blog";
 import { logoutAdmin } from "@/backend/actions/auth";
-import { deleteSkill } from "@/backend/actions/skills";
-import { deleteProject } from "@/backend/actions/projects";
 import { toggleReadStatus, deleteMessage } from "@/backend/actions/messages";
 import { ThemeToggle } from "@/frontend/components/ThemeToggle";
 import { ChangePasswordForm } from "@/frontend/components/admin/security/ChangePasswordForm";
@@ -105,39 +101,6 @@ export function AdminDashboardClient({
         }
     };
 
-    const handleDeleteSkill = async (id: string) => {
-        const previousSkills = [...skills];
-        setSkills((prev) => prev.filter((s) => s._id !== id));
-
-        try {
-            const result = await deleteSkill(id);
-            if (!result.success) {
-                throw new Error("Server failed");
-            }
-            router.refresh();
-        } catch (error) {
-            console.error("Failed to delete skill", error);
-            setSkills(previousSkills);
-            alert("Failed to delete skill");
-        }
-    };
-
-    const handleDeleteProject = async (id: string) => {
-        const previousProjects = [...projects];
-        setProjects((prev) => prev.filter((p) => p._id !== id));
-
-        try {
-            const result = await deleteProject(id);
-            if (!result.success) {
-                throw new Error("Server failed");
-            }
-            router.refresh();
-        } catch (error) {
-            console.error("Failed to delete project", error);
-            setProjects(previousProjects);
-            alert("Failed to delete project");
-        }
-    };
 
     const [mounted, setMounted] = useState(false);
 
@@ -197,105 +160,15 @@ export function AdminDashboardClient({
                 </TabsContent>
 
                 <TabsContent value="skills">
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between">
-                            <CardTitle>All Skills</CardTitle>
-                            <AddSkillDialog />
-                        </CardHeader>
-                        <CardContent>
-                            {skills.length === 0 ? (
-                                <p className="text-muted-foreground text-center py-8">No skills added yet.</p>
-                            ) : (
-                                <div className="grid gap-4">
-                                    {skills.map((skill: any) => (
-                                        <div key={skill._id} className="flex items-center justify-between p-4 border rounded-lg">
-                                            <div className="flex items-center gap-4">
-                                                {skill.image ? (
-                                                    <img src={skill.image} alt={typeof skill.name === 'string' ? skill.name : skill.name?.en} className="w-10 h-10 rounded-full object-cover" />
-                                                ) : (
-                                                    <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
-                                                        <span className="text-lg font-bold">
-                                                            {(typeof skill.name === 'string' ? skill.name : skill.name?.en || "S").substring(0, 1)}
-                                                        </span>
-                                                    </div>
-                                                )}
-                                                <div>
-                                                    <h4 className="font-semibold">{typeof skill.name === 'string' ? skill.name : skill.name?.en || "Untitled"}</h4>
-                                                    <p className="text-sm text-muted-foreground">{skill.category} • {skill.proficiency}%</p>
-                                                </div>
-                                            </div>
-                                            <div className="flex gap-2">
-                                                <EditSkillDialog skill={skill} />
-                                                <DeleteConfirmDialog
-                                                    onConfirm={() => handleDeleteSkill(skill._id)}
-                                                    description="Are you sure you want to delete this skill?"
-                                                    trigger={
-                                                        <Button variant="destructive" size="sm">
-                                                            Delete
-                                                        </Button>
-                                                    }
-                                                />
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </CardContent>
-                    </Card>
+                    <SkillsManager initialSkills={skills} />
                 </TabsContent>
 
                 <TabsContent value="projects" className="space-y-4">
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between">
-                            <CardTitle>All Projects</CardTitle>
-                            <AddProjectDialog />
-                        </CardHeader>
-                        <CardContent>
-                            {projects.length === 0 ? (
-                                <p className="text-muted-foreground text-center py-8">No projects added yet.</p>
-                            ) : (
-                                <div className="grid gap-4">
-                                    {projects.map((project: any) => (
-                                        <div key={project._id} className="flex items-center justify-between p-4 border rounded-lg">
-                                            <div className="flex items-center gap-4">
-                                                {project.image ? (
-                                                    <img src={project.image} alt={typeof project.title === 'string' ? project.title : project.title?.en} className="w-16 h-10 rounded object-cover" />
-                                                ) : (
-                                                    <div className="w-16 h-10 rounded bg-secondary flex items-center justify-center">
-                                                        <span className="font-bold">
-                                                            {(typeof project.title === 'string' ? project.title : project.title?.en || "P").substring(0, 1)}
-                                                        </span>
-                                                    </div>
-                                                )}
-                                                <div>
-                                                    <h4 className="font-semibold">{typeof project.title === 'string' ? project.title : project.title?.en || "Untitled"}</h4>
-                                                    <p className="text-sm text-muted-foreground max-w-md truncate">
-                                                        {typeof project.description === 'string' ? project.description : project.description?.en || "No description"}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div className="flex gap-2">
-                                                <EditProjectDialog project={project} />
-                                                <DeleteConfirmDialog
-                                                    onConfirm={() => handleDeleteProject(project._id)}
-                                                    description="Are you sure you want to delete this project?"
-                                                    trigger={
-                                                        <Button variant="destructive" size="sm">
-                                                            Delete
-                                                        </Button>
-                                                    }
-                                                />
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </CardContent>
-                    </Card>
+                    <ProjectsManager initialProjects={projects} />
                 </TabsContent>
 
                 <TabsContent value="services" className="space-y-4">
-                    <ServicesManager services={services} />
+                    <ServicesManager initialServices={services} />
                 </TabsContent>
 
                 <TabsContent value="blog" className="space-y-4">

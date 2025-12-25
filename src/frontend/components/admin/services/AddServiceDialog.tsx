@@ -16,8 +16,12 @@ export function AddServiceDialog() {
     const [open, setOpen] = useState(false);
 
     async function handleSubmit(data: any) {
-        await addService(data);
-        setOpen(false);
+        const result = await addService(data);
+        if (result?.success) {
+            setOpen(false);
+        } else {
+            alert(result?.error || "Failed to add service");
+        }
     }
 
     return (

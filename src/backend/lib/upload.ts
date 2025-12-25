@@ -6,8 +6,8 @@ export async function saveUploadedFile(file: File | null): Promise<string | unde
     // 1. Validate File Existence
     if (!file || typeof file === "string") return undefined;
 
-    // 2. Validate File Size (Max 5MB)
-    const MAX_SIZE = 5 * 1024 * 1024;
+    // 2. Validate File Size (Max 10MB)
+    const MAX_SIZE = 10 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
         throw new Error("File size exceeds 5MB limit.");
     }
