@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cairo } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
 import "@/app/globals.css";
-import { GlobalBackground } from "@/frontend/components/GlobalBackground";
+// import { GlobalBackground } from "@/frontend/components/GlobalBackground"; // Replaced by ThreeBackground
+import ThreeBackground from "@/frontend/components/3d/ThreeBackground";
 import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  variable: "--font-cairo",
+  weight: ["300", "400", "700", "900"],
 });
 
 export const metadata: Metadata = {
@@ -52,21 +49,22 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background text-foreground`}
+        className={`${cairo.variable} antialiased min-h-screen bg-background text-foreground font-sans`}
       >
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
+            defaultTheme="dark" // Default to dark for neon theme
             enableSystem
             disableTransitionOnChange
           >
-            <GlobalBackground />
+            <ThreeBackground />
+            {/* <GlobalBackground />  Removed old background */}
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <div className="relative z-10">
+            <div className="relative z-10 selection:bg-primary selection:text-black pt-20">
               {children}
               <ScrollToTop />
             </div>

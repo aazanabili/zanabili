@@ -371,7 +371,10 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                 (currentHTML === "" || currentHTML === "<p></p>"));
 
         if (isActuallyDifferent) {
-            editor.commands.setContent(content, { emitUpdate: false });
+            // Defer the update to avoid "flushSync was called from inside a lifecycle method" error
+            queueMicrotask(() => {
+                editor.commands.setContent(content, { emitUpdate: false });
+            });
         }
     }, [content, editor]);
 

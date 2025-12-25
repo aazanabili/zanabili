@@ -10,7 +10,7 @@ interface SectionWrapperProps {
     children: ReactNode;
     className?: string;
     delay?: number;
-    color?: "blue" | "purple" | "green" | "emerald";
+    color?: string; // Kept for compatibility but ignored or used for accents
     id?: string;
 }
 
@@ -20,38 +20,8 @@ export function SectionWrapper({
     children,
     className,
     delay = 0,
-    color = "blue",
     id
 }: SectionWrapperProps) {
-
-    const colorMap = {
-        blue: {
-            bg: "bg-blue-500/10",
-            text: "text-blue-600 dark:text-blue-400",
-            gradient: "from-transparent via-blue-500 to-transparent",
-            glow: "from-blue-500/10 to-indigo-500/10"
-        },
-        purple: {
-            bg: "bg-purple-500/10",
-            text: "text-purple-600 dark:text-purple-400",
-            gradient: "from-transparent via-purple-500 to-transparent",
-            glow: "from-purple-500/10 to-pink-500/10"
-        },
-        green: {
-            bg: "bg-green-500/10",
-            text: "text-green-600 dark:text-green-400",
-            gradient: "from-transparent via-green-500 to-transparent",
-            glow: "from-green-500/10 to-teal-500/10"
-        },
-        emerald: {
-            bg: "bg-emerald-500/10",
-            text: "text-emerald-600 dark:text-emerald-400",
-            gradient: "from-transparent via-emerald-500 to-transparent",
-            glow: "from-emerald-500/10 to-cyan-500/10"
-        }
-    };
-
-    const theme = colorMap[color];
 
     return (
         <motion.div
@@ -60,34 +30,32 @@ export function SectionWrapper({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, delay: delay * 0.1 }}
-            className={cn("w-full py-12 md:py-16 relative", className)}
+            className={cn("w-full py-16 md:py-24 relative", className)}
         >
             {/* Header */}
-            <div className="flex flex-col items-center mb-12 text-center relative z-10">
+            <div className="flex flex-col items-center mb-16 text-center relative z-10">
                 {icon && (
-                    <motion.div
-                        initial={{ scale: 0 }}
-                        whileInView={{ scale: 1 }}
-                        transition={{ type: "spring", stiffness: 260, damping: 20, delay: delay * 0.1 + 0.2 }}
-                        className={cn("p-4 rounded-2xl mb-6 backdrop-blur-sm border border-white/10 shadow-lg", theme.bg, theme.text)}
-                    >
+                    <div className="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6 text-primary border border-primary/20 shadow-[0_0_15px_rgba(0,242,234,0.1)]">
                         {icon}
-                    </motion.div>
+                    </div>
                 )}
-                <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-foreground to-muted-foreground">
-                    {title}
+                <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tighter text-foreground">
+                    {title} <span className="text-primary/70 block md:inline md:text-3xl font-light tracking-widest uppercase mt-2 md:mt-0 md:ml-4 opacity-70"></span>
                 </h2>
-                <div className={cn("h-1.5 w-24 rounded-full opacity-60", "bg-gradient-to-r", theme.gradient)}></div>
+                <div className="h-1 w-24 rounded-full bg-gradient-to-r from-transparent via-primary to-transparent opacity-80"></div>
             </div>
 
             {/* Content Container */}
-            <div className="relative max-w-5xl mx-auto px-4">
-                {/* Background Glow */}
-                <div className={cn("absolute -inset-8 rounded-[3rem] blur-3xl opacity-30 select-none pointer-events-none", "bg-gradient-to-br", theme.glow)}></div>
+            <div className="relative max-w-6xl mx-auto px-6">
 
                 {/* Main Card */}
-                <div className="relative bg-card/40 backdrop-blur-xl border border-white/10 dark:border-white/5 rounded-[2rem] p-8 md:p-12 shadow-2xl">
-                    {children}
+                <div className="relative bg-white/50 dark:bg-white/5 backdrop-blur-md border border-border/50 rounded-2xl p-8 md:p-12 shadow-2xl hover:border-primary/30 transition-all duration-500">
+                    {/* Subtle Glow Behind */}
+                    <div className="absolute -inset-4 bg-primary/10 rounded-[2.5rem] blur-2xl -z-10 opacity-30 dark:opacity-50"></div>
+
+                    <div className="text-foreground leading-relaxed">
+                        {children}
+                    </div>
                 </div>
             </div>
         </motion.div>

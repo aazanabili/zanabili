@@ -28,12 +28,21 @@ export async function saveUploadedFile(file: File | null): Promise<string | unde
 export async function deleteFile(url: string | undefined): Promise<void> {
     if (!url || typeof url !== "string") return;
 
+    // Support full URLs by extracting pathname
+    let path = url;
+    try {
+        const urlObj = new URL(url, 'http://dummy.com'); // Base required for relative URLs if not full
+        path = urlObj.pathname;
+    } catch (e) {
+        // ignore invalid format, treat as relative string
+    }
+
     // Support both old (/uploads/) and new (/api/uploads/) paths
     let filename = "";
-    if (url.startsWith("/api/uploads/")) {
-        filename = url.replace("/api/uploads/", "");
-    } else if (url.startsWith("/uploads/")) {
-        filename = url.replace("/uploads/", "");
+    if (path.startsWith("/api/uploads/")) {
+        filename = path.replace("/api/uploads/", "");
+    } else if (path.startsWith("/uploads/")) {
+        filename = path.replace("/uploads/", "");
     } else {
         return;
     }

@@ -6,6 +6,7 @@
   },
   "AboutPage": {
     "title": "Über Mich",
+    "description": "Entwickler, Designer und Schöpfer",
     "intro": "Ich bin ein leidenschaftlicher Full-Stack-Entwickler mit einem Gespür für die Entwicklung robuster und skalierbarer Webanwendungen.",
     "philosophy": "Philosophie",
     "philosophyContent": "Ich glaube an das Schreiben von sauberem, wartungsfreundlichem Code und die Lösung realer Probleme durch Technologie.",

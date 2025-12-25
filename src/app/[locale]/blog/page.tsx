@@ -3,7 +3,7 @@ import { BlogList } from "@/frontend/components/blog/BlogList";
 import { Button } from "@/frontend/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Navbar } from "@/frontend/components/Navbar";
+import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
     // Safely handle params
@@ -14,7 +14,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
     return (
         <div className="flex min-h-screen flex-col">
-            <Navbar />
+            <NavbarContainer />
             <div className="container mx-auto py-12 px-4">
                 <div className="flex items-center gap-4 mb-8">
                     <Link href={`/${currentLocale}`}>
@@ -23,8 +23,8 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                         </Button>
                     </Link>
                     <div>
-                        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-muted-foreground/80">Blog</h1>
-                        <p className="text-muted-foreground mt-2 text-lg">Latest updates and articles.</p>
+                        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">Blog</h1>
+                        <p className="text-foreground/70 mt-2 text-lg">Latest updates and articles.</p>
                     </div>
                 </div>
 

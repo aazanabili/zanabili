@@ -20,12 +20,15 @@ import { Checkbox } from "@/frontend/components/ui/checkbox";
 import { marked } from "marked";
 import matter from "gray-matter";
 
+import { useRouter } from "next/navigation";
+
 interface PostEditorDialogProps {
     post?: any; // If provided, edit mode
     trigger?: React.ReactNode;
 }
 
 export function PostEditorDialog({ post, trigger }: PostEditorDialogProps) {
+    const router = useRouter();
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const [activeTab, setActiveTab] = useState<'en' | 'ar' | 'de'>('en');
@@ -148,6 +151,7 @@ export function PostEditorDialog({ post, trigger }: PostEditorDialogProps) {
         setLoading(false);
         if (result?.success) {
             setOpen(false);
+            router.refresh();
         } else {
             alert("Failed to save post");
         }

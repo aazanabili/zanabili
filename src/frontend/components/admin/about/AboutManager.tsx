@@ -18,6 +18,8 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
 
     const [data, setData] = useState<any>({
         profileImage: "",
+        userName: { en: "", ar: "", de: "" },
+        userDescription: { en: "", ar: "", de: "" },
         intro: { en: "", ar: "", de: "" },
         philosophy: { en: "", ar: "", de: "" },
         philosophyContent: { en: "", ar: "", de: "" },
@@ -57,6 +59,8 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
             setData((prev: any) => ({
                 ...prev,
                 profileImage: content.profileImage || prev.profileImage,
+                userName: normalizeLocalizedField(content.userName),
+                userDescription: normalizeLocalizedField(content.userDescription),
                 intro: normalizeLocalizedField(content.intro || content.introduction),
                 philosophy: normalizeLocalizedField(content.philosophy),
                 philosophyContent: normalizeLocalizedField(content.philosophyContent),
@@ -141,13 +145,13 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
     };
 
     const translateAllMissingFields = async (currentData: any) => {
-        const fieldKeys = ["intro", "philosophy", "philosophyContent", "experience", "experienceContent"];
+        const fieldKeys = ["userName", "userDescription", "intro", "philosophy", "philosophyContent", "experience", "experienceContent"];
         let updatedData = { ...currentData };
         let anyChanges = false;
 
         for (const key of fieldKeys) {
             const field = updatedData[key];
-            const isHtml = key.toLowerCase().includes("content") || key === "intro";
+            const isHtml = key.toLowerCase().includes("content") || key === "intro" || key === "userDescription";
 
             // Find source language
             let sourceLang: string | null = null;
@@ -199,6 +203,8 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                 setData((prev: any) => ({
                     ...prev,
                     profileImage: content.profileImage || prev.profileImage,
+                    userName: normalizeLocalizedField(content.userName),
+                    userDescription: normalizeLocalizedField(content.userDescription),
                     intro: normalizeLocalizedField(content.intro || content.introduction),
                     philosophy: normalizeLocalizedField(content.philosophy),
                     philosophyContent: normalizeLocalizedField(content.philosophyContent),
@@ -364,6 +370,11 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                 </Card>
 
                 {/* Localized Content Sections */}
+                <div className="grid lg:grid-cols-2 gap-8">
+                    {renderFieldTabs("userName", "Full Name", false)}
+                    {renderFieldTabs("userDescription", "Short Description", true)}
+                </div>
+
                 {renderFieldTabs("intro", "Introduction Text", true)}
 
                 <div className="grid lg:grid-cols-2 gap-8">

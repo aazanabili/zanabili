@@ -4,27 +4,12 @@ import Link from "next/link";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { Navbar } from "@/frontend/components/Navbar";
+import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 
 interface Props {
     params: Promise<{ locale: string; slug: string }>;
 }
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const resolvedParams = await params;
-    const post = await getPostBySlug(resolvedParams.slug);
-    if (!post) return {};
-
-    const lang = resolvedParams.locale as 'en' | 'ar' | 'de';
-    return {
-        title: post.title[lang] || post.title.en,
-        description: (post.content[lang] || post.content.en || "").substring(0, 150),
-        openGraph: {
-            images: post.coverImage ? [post.coverImage] : [],
-        }
-    };
-}
-
+//...
 export default async function BlogPostPage({ params }: Props) {
     const resolvedParams = await params;
     const { locale, slug } = resolvedParams;
@@ -42,7 +27,7 @@ export default async function BlogPostPage({ params }: Props) {
 
     return (
         <div className="flex min-h-screen flex-col">
-            <Navbar />
+            <NavbarContainer />
             <article className="container mx-auto py-12 px-6 md:px-12 max-w-5xl">
                 <div className="mb-8">
                     <Link href={`/${locale}/blog`}>

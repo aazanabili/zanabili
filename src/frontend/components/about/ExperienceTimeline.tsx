@@ -32,7 +32,7 @@ const TimelineItem = ({ title, description, date, index }: TimelineItemProps) =>
                 <div className="p-6 bg-card border border-border/50 rounded-2xl shadow-lg hover:shadow-xl hover:border-primary/50 transition-all duration-300">
                     <span className="text-secondary-foreground text-sm font-mono mb-2 block">{date}</span>
                     <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">{title}</h3>
-                    <div className="text-muted-foreground text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: description }} />
+                    <div className="text-black dark:text-foreground/80 text-sm font-semibold leading-relaxed" dangerouslySetInnerHTML={{ __html: description }} />
                 </div>
             </div>
 
@@ -86,9 +86,9 @@ export function ExperienceTimeline({ content }: { content: string }) {
             >
                 <div className="absolute left-2.5 md:left-[29px] top-6 w-3 h-3 bg-primary rounded-full shadow-[0_0_15px_rgba(var(--primary),0.8)]" />
 
-                <div className="bg-card/50 backdrop-blur-md border border-border/50 p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md transition-all">
+                <div className="bg-white/80 dark:bg-card/50 backdrop-blur-md border border-border/50 p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-md transition-all">
                     <div
-                        className="prose dark:prose-invert max-w-none text-muted-foreground prose-headings:text-foreground prose-a:text-primary"
+                        className="text-black dark:text-foreground font-semibold leading-relaxed"
                         dangerouslySetInnerHTML={{ __html: content }}
                     />
                 </div>

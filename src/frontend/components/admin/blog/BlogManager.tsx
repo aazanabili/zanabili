@@ -8,6 +8,7 @@ import { deletePost } from "@/backend/actions/blog";
 import { Badge } from "@/frontend/components/ui/badge";
 import { Edit, Trash } from "lucide-react";
 
+import { useRouter } from "next/navigation";
 import { Input } from "@/frontend/components/ui/input";
 import { Search } from "lucide-react";
 
@@ -16,11 +17,13 @@ interface BlogManagerProps {
 }
 
 export function BlogManager({ posts }: BlogManagerProps) {
+    const router = useRouter();
     const [searchQuery, setSearchQuery] = useState("");
 
     const handleDelete = async (id: string) => {
         if (confirm("Are you sure you want to delete this post?")) {
             await deletePost(id);
+            router.refresh();
         }
     };
 

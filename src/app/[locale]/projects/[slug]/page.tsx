@@ -4,28 +4,13 @@ import Link from "next/link";
 import { ArrowLeft, Github, ExternalLink, Calendar, Code } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { Navbar } from "@/frontend/components/Navbar";
+import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 
 interface Props {
     params: Promise<{ locale: string; slug: string }>;
 }
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const resolvedParams = await params;
-    const project = await getProjectBySlug(resolvedParams.slug);
-    if (!project) return {};
-
-    const lang = resolvedParams.locale as 'en' | 'ar' | 'de';
-    return {
-        title: project.title[lang] || project.title.en,
-        description: (project.description[lang] || project.description.en || "").substring(0, 150),
-        openGraph: {
-            images: project.image ? [project.image] : [],
-        }
-    };
-}
-
+//...
 export default async function ProjectDetailPage({ params }: Props) {
     const resolvedParams = await params;
     const { locale, slug } = resolvedParams;
@@ -43,7 +28,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
     return (
         <div className="flex min-h-screen flex-col">
-            <Navbar />
+            <NavbarContainer />
             <main className="flex-grow">
                 <article className="container mx-auto py-12 px-4 md:px-6 max-w-5xl">
                     {/* Back Button */}

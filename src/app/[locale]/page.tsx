@@ -1,7 +1,7 @@
 import { getPublicData } from "@/backend/actions/home";
 import { getSiteConfig } from "@/backend/actions/site-config";
 import { ContactForm } from "@/frontend/components/ContactForm";
-import { Navbar } from "@/frontend/components/Navbar";
+import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { SpotlightCard } from "@/frontend/components/SpotlightCard";
 import { CookieConsent } from "@/frontend/components/CookieConsent";
@@ -14,6 +14,7 @@ import Link from "next/link";
 
 import { ServicesSection } from "@/frontend/components/ServicesSection";
 import { Hero3DContainer } from "@/frontend/components/3d/Hero3DContainer";
+import { HeroHeader } from "@/frontend/components/HeroHeader";
 // const HeroGeometry = dynamic(() => import("@/frontend/components/3d/HeroGeometry").then(mod => mod.HeroGeometry), { ssr: false });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -39,26 +40,25 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <main className="flex min-h-screen flex-col items-center">
-      <Navbar />
+      <NavbarContainer />
 
       {/* Hero Section */}
-      <section id="about" className="w-full relative min-h-[60vh] flex flex-col justify-center overflow-hidden">
-        <Hero3DContainer />
-        {/* <HeroGeometry /> */}
-        {/* Abstract Background Element (optional) */}
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background opacity-70"></div>
+      <section id="about" className="w-full relative min-h-[80vh] flex flex-col justify-center items-center overflow-hidden pt-24 md:pt-32">
+        {/* Global Background Handles 3D */}
 
-        {/* No local bg here, using global */}
-        <div className="relative py-24 md:py-32 flex flex-col items-center text-center px-4 max-w-5xl mx-auto z-10 space-y-8">
-          <h1 className={`text-5xl md:text-7xl font-extrabold ${locale === 'ar' ? 'leading-relaxed pb-4' : 'tracking-tight'} bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground/80 to-primary/50 mb-2 drop-shadow-sm animate-in fade-in slide-in-from-bottom-6 duration-1000`}>
-            {heroTitle}
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground/80 max-w-3xl leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-            {heroSubtitle}
-          </p>
-          <div className="flex gap-4 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-300">
-            {/* Action buttons could go here if prompted, keeping clean for now */}
-          </div>
+        {/* Abstract Light Glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-primary/20 blur-[120px] rounded-full -z-10 opacity-30 animate-pulse"></div>
+
+        <div className="relative py-24 md:py-32 flex flex-col items-center text-center px-6 max-w-7xl mx-auto z-10 space-y-12">
+          <HeroHeader
+            title={heroTitle}
+            subtitle={heroSubtitle}
+          />
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-500">
+          <ArrowRight className="rotate-90" />
         </div>
       </section>
 

@@ -12,6 +12,7 @@ import { AddProjectDialog } from "@/frontend/components/admin/projects/AddProjec
 import { EditSkillDialog } from "@/frontend/components/admin/skills/EditSkillDialog";
 import { EditProjectDialog } from "@/frontend/components/admin/projects/EditProjectDialog";
 import { SiteConfigForm } from "@/frontend/components/admin/shared/SiteConfigForm";
+import { GlobalConfigForm } from "@/frontend/components/admin/settings/GlobalConfigForm";
 import { SocialLinksForm } from "@/frontend/components/admin/shared/SocialLinksForm";
 import { BlogManager } from "@/frontend/components/admin/blog/BlogManager";
 import { ServicesManager } from "@/frontend/components/admin/services/ServicesManager";
@@ -307,6 +308,7 @@ export function AdminDashboardClient({
 
                 <TabsContent value="settings">
                     <div className="grid gap-6 max-w-4xl grid-cols-1 md:grid-cols-2">
+                        <GlobalConfigForm />
                         <SiteConfigForm />
                         <SocialLinksForm />
                         <ChangePasswordForm />

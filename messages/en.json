@@ -6,6 +6,7 @@
   },
   "AboutPage": {
     "title": "About Me",
+    "description": "Developer, Designer, and Creator",
     "intro": "I'm a passionate Full Stack Developer with a knack for building robust and scalable web applications.",
     "philosophy": "Philosophy",
     "philosophyContent": "I believe in writing clean, maintainable code and solving real-world problems through technology.",
