@@ -29,6 +29,14 @@ export async function updateSiteConfig(section: string, content: any) {
             }
         }
 
+        // If updating 'global' section, check if favicon has changed and delete old file
+        if (section === "global") {
+            const oldConfig = await SiteConfig.findOne({ section }).lean();
+            if (oldConfig?.content?.favicon && oldConfig.content.favicon !== content.favicon) {
+                await deleteFile(oldConfig.content.favicon);
+            }
+        }
+
         // Auto-translate fields in content
         for (const key in content) {
             if (Object.prototype.hasOwnProperty.call(content, key)) {

@@ -8,17 +8,29 @@ import "@/app/globals.css";
 import ThreeBackground from "@/frontend/components/3d/ThreeBackground";
 import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 
+import { getSiteConfig } from "@/backend/actions/site-config";
+
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
   variable: "--font-cairo",
   weight: ["300", "400", "700", "900"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://my.zanabili.work"),
-  title: "Personal Portfolio",
-  description: "Senior Full Stack Engineer Portfolio",
-};
+export async function generateMetadata() {
+  const config = await getSiteConfig("global");
+  const favicon = config?.content?.favicon || "/favicon.ico";
+
+  return {
+    metadataBase: new URL("https://my.zanabili.work"),
+    title: "Personal Portfolio",
+    description: "Senior Full Stack Engineer Portfolio",
+    icons: {
+      icon: favicon,
+      shortcut: favicon,
+      apple: favicon,
+    }
+  };
+}
 
 export default async function RootLayout({
   children,

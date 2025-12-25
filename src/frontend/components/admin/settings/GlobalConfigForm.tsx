@@ -7,11 +7,14 @@ import { Label } from "@/frontend/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/frontend/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
 import { updateSiteConfig, getSiteConfig } from "@/backend/actions/site-config";
+import { uploadImage } from "@/backend/actions/ai";
+import { ImageUpload } from "@/frontend/components/admin/shared/ImageUpload";
 
 export function GlobalConfigForm() {
     const [loading, setLoading] = useState(false);
     const [content, setContent] = useState({
-        siteTitle: { en: "", ar: "", de: "" }
+        siteTitle: { en: "", ar: "", de: "" },
+        favicon: ""
     });
 
     useEffect(() => {
@@ -19,7 +22,8 @@ export function GlobalConfigForm() {
             const config = await getSiteConfig("global");
             if (config && config.content) {
                 setContent(prev => ({
-                    siteTitle: { ...prev.siteTitle, ...config.content.siteTitle }
+                    siteTitle: { ...prev.siteTitle, ...config.content.siteTitle },
+                    favicon: config.content.favicon || ""
                 }));
             }
         };
@@ -36,6 +40,25 @@ export function GlobalConfigForm() {
         }));
     };
 
+    const handleImageUpload = async (file: File | null) => {
+        if (file) {
+            const formData = new FormData();
+            formData.append("file", file);
+            try {
+                const res = await uploadImage(formData);
+                if (res.success && res.url) {
+                    setContent((prev: any) => ({ ...prev, favicon: res.url }));
+                    alert("Favicon uploaded");
+                }
+            } catch (e) {
+                console.error("Upload failed", e);
+                alert("Upload failed");
+            }
+        } else {
+            setContent((prev: any) => ({ ...prev, favicon: "" }));
+        }
+    };
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
@@ -43,7 +66,8 @@ export function GlobalConfigForm() {
             const result = await updateSiteConfig("global", content);
             if (result.success && result.config) {
                 setContent(prev => ({
-                    siteTitle: { ...prev.siteTitle, ...result.config.content.siteTitle }
+                    siteTitle: { ...prev.siteTitle, ...result.config.content.siteTitle },
+                    favicon: result.config.content.favicon || ""
                 }));
                 alert("Global settings saved successfully!");
             } else {
@@ -64,6 +88,20 @@ export function GlobalConfigForm() {
             </CardHeader>
             <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
+                    <div>
+                        <Label>Favicon</Label>
+                        <div className="mt-2">
+                            <ImageUpload
+                                name="favicon"
+                                defaultValue={content.favicon}
+                                onFileSelect={handleImageUpload}
+                            />
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-1">
+                            Upload a square image (e.g., 32x32 or 16x16) for the browser tab icon.
+                        </p>
+                    </div>
+
                     <Tabs defaultValue="en">
                         <TabsList className="grid w-full grid-cols-3">
                             <TabsTrigger value="en">English</TabsTrigger>
