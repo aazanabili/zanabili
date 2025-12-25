@@ -1,5 +1,6 @@
 import 'server-only';
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { compare, hash } from 'bcryptjs';
 import { decrypt, encrypt, SessionPayload } from './session';
 
@@ -57,7 +58,7 @@ export async function verifyPassword(password: string, hash: string) {
 export async function requireAuth() {
     const session = await verifySession();
     if (!session) {
-        throw new Error('Unauthorized');
+        redirect('/admin/login');
     }
     return session;
 }
