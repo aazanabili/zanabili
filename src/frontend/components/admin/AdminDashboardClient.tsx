@@ -24,6 +24,8 @@ import { deleteProject } from "@/backend/actions/projects";
 import { toggleReadStatus, deleteMessage } from "@/backend/actions/messages";
 import { ThemeToggle } from "@/frontend/components/ThemeToggle";
 import { ChangePasswordForm } from "@/frontend/components/admin/security/ChangePasswordForm";
+import { BackupManager } from "@/frontend/components/admin/settings/BackupManager";
+import { DeleteConfirmDialog } from "@/frontend/components/admin/shared/DeleteConfirmDialog";
 
 interface AdminDashboardClientProps {
     initialMessages: any[];
@@ -86,8 +88,6 @@ export function AdminDashboardClient({
     };
 
     const handleDeleteMessage = async (id: string) => {
-        if (!confirm("Are you sure you want to delete this message?")) return;
-
         // Optimistic Update
         const previousMessages = [...messages];
         setMessages((prev) => prev.filter((msg) => msg._id !== id));
@@ -106,8 +106,6 @@ export function AdminDashboardClient({
     };
 
     const handleDeleteSkill = async (id: string) => {
-        if (!confirm("Are you sure you want to delete this skill?")) return;
-
         const previousSkills = [...skills];
         setSkills((prev) => prev.filter((s) => s._id !== id));
 
@@ -125,8 +123,6 @@ export function AdminDashboardClient({
     };
 
     const handleDeleteProject = async (id: string) => {
-        if (!confirm("Are you sure you want to delete this project?")) return;
-
         const previousProjects = [...projects];
         setProjects((prev) => prev.filter((p) => p._id !== id));
 
@@ -230,13 +226,15 @@ export function AdminDashboardClient({
                                             </div>
                                             <div className="flex gap-2">
                                                 <EditSkillDialog skill={skill} />
-                                                <Button
-                                                    variant="destructive"
-                                                    size="sm"
-                                                    onClick={() => handleDeleteSkill(skill._id)}
-                                                >
-                                                    Delete
-                                                </Button>
+                                                <DeleteConfirmDialog
+                                                    onConfirm={() => handleDeleteSkill(skill._id)}
+                                                    description="Are you sure you want to delete this skill?"
+                                                    trigger={
+                                                        <Button variant="destructive" size="sm">
+                                                            Delete
+                                                        </Button>
+                                                    }
+                                                />
                                             </div>
                                         </div>
                                     ))}
@@ -278,13 +276,15 @@ export function AdminDashboardClient({
                                             </div>
                                             <div className="flex gap-2">
                                                 <EditProjectDialog project={project} />
-                                                <Button
-                                                    variant="destructive"
-                                                    size="sm"
-                                                    onClick={() => handleDeleteProject(project._id)}
-                                                >
-                                                    Delete
-                                                </Button>
+                                                <DeleteConfirmDialog
+                                                    onConfirm={() => handleDeleteProject(project._id)}
+                                                    description="Are you sure you want to delete this project?"
+                                                    trigger={
+                                                        <Button variant="destructive" size="sm">
+                                                            Delete
+                                                        </Button>
+                                                    }
+                                                />
                                             </div>
                                         </div>
                                     ))}
@@ -312,6 +312,9 @@ export function AdminDashboardClient({
                         <SiteConfigForm />
                         <SocialLinksForm />
                         <ChangePasswordForm />
+                        <div className="md:col-span-2">
+                            <BackupManager />
+                        </div>
                     </div>
                 </TabsContent>
             </Tabs>

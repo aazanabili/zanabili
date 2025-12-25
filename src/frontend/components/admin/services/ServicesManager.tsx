@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/frontend/components/
 import { Button } from "@/frontend/components/ui/button";
 import { AddServiceDialog } from "./AddServiceDialog";
 import { EditServiceDialog } from "./EditServiceDialog";
+import { DeleteConfirmDialog } from "@/frontend/components/admin/shared/DeleteConfirmDialog";
 import { deleteService } from "@/backend/actions/services";
 import { useRouter } from "next/navigation";
 import { useState } from "react"; // For local optimistic updates if needed, though simpler via router.refresh
@@ -12,7 +13,6 @@ export function ServicesManager({ services }: { services: any[] }) {
     const router = useRouter();
 
     const handleDelete = async (id: string) => {
-        if (!confirm("Are you sure you want to delete this service?")) return;
         try {
             await deleteService(id);
             router.refresh();
@@ -52,13 +52,15 @@ export function ServicesManager({ services }: { services: any[] }) {
                                 </div>
                                 <div className="flex gap-2">
                                     <EditServiceDialog service={service} />
-                                    <Button
-                                        variant="destructive"
-                                        size="sm"
-                                        onClick={() => handleDelete(service._id)}
-                                    >
-                                        Delete
-                                    </Button>
+                                    <DeleteConfirmDialog
+                                        onConfirm={() => handleDelete(service._id)}
+                                        description="Are you sure you want to delete this service?"
+                                        trigger={
+                                            <Button variant="destructive" size="sm">
+                                                Delete
+                                            </Button>
+                                        }
+                                    />
                                 </div>
                             </div>
                         ))}
