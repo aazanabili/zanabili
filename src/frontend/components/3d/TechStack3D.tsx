@@ -35,7 +35,7 @@ function FloatingText({ text, position }: { text: string, position: [number, num
                     color={color}
                     anchorX="center"
                     anchorY="middle"
-                    font="/fonts/GeistMono-Bold.otf" // Fallback to default if not found
+
                 >
                     {text}
                 </Text>
