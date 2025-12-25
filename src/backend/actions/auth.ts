@@ -92,7 +92,10 @@ export async function changeAdminPassword(formData: FormData) {
         {
             $set: {
                 section: 'security',
-                content: { adminPasswordHash: hashedPassword }
+                content: {
+                    adminPasswordHash: hashedPassword,
+                    lastPasswordReset: Date.now()
+                }
             }
         },
         { upsert: true, new: true }

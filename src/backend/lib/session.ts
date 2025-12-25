@@ -6,6 +6,7 @@ const key = new TextEncoder().encode(SECRET_KEY);
 export interface SessionPayload {
     role: 'admin';
     expires: number;
+    iat?: number;
     [key: string]: any;
 }
 
