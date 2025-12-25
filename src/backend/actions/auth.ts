@@ -6,7 +6,17 @@ import { encrypt, verifyPassword, hashPassword, requireAuth } from "@/backend/li
 import dbConnect from "@/backend/lib/db";
 import { SiteConfig } from "@/backend/models/SiteConfig";
 
+import { rateLimit } from "@/backend/lib/rate-limit"; // Ensure this path is correct based on where you created the file
+import { headers } from "next/headers";
+
 export async function loginAdmin(formData: FormData) {
+    const ip = (await headers()).get("x-forwarded-for") || "unknown";
+    try {
+        await rateLimit(ip);
+    } catch (e) {
+        return { error: "Too many login attempts. Please try again in 15 minutes." };
+    }
+
     const password = formData.get("password") as string;
 
     await dbConnect();

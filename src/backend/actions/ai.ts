@@ -4,6 +4,8 @@ import dbConnect from "@/backend/lib/db";
 import { saveUploadedFile } from "@/backend/lib/upload";
 
 import { translateText, translateHtml } from "@/backend/lib/translation-service";
+import { rateLimit } from "@/backend/lib/rate-limit";
+import { headers } from "next/headers";
 
 export async function uploadImage(formData: FormData) {
     // Helper to upload image from Tiptap or elsewhere
@@ -17,6 +19,9 @@ export async function uploadImage(formData: FormData) {
 
 export async function translateFieldAction(text: string, sourceLang: string, isHtml: boolean = false) {
     try {
+        const ip = (await headers()).get("x-forwarded-for") || "unknown";
+        await rateLimit(ip);
+
         const langs = ['en', 'ar', 'de'];
         const targetLangs = langs.filter(l => l !== sourceLang);
 

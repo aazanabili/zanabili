@@ -1,15 +1,31 @@
+import 'server-only';
 import { writeFile, mkdir, unlink } from "fs/promises";
 import { join } from "path";
 
 export async function saveUploadedFile(file: File | null): Promise<string | undefined> {
+    // 1. Validate File Existence
     if (!file || typeof file === "string") return undefined;
+
+    // 2. Validate File Size (Max 5MB)
+    const MAX_SIZE = 5 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+        throw new Error("File size exceeds 5MB limit.");
+    }
+
+    // 3. Validate File Type (Strict Whitelist)
+    const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/x-icon"];
+    if (!ALLOWED_TYPES.includes(file.type)) {
+        throw new Error("Invalid file type. Only images (JPG, PNG, WEBP, GIF, ICO) are allowed.");
+    }
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Create unique filename
+    // 4. Create unique filename
     const timestamp = Date.now();
-    const filename = `${timestamp}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "")}`;
+    // Sanitize harder: Only alphanumeric, dots, and hyphens. Remove risky chars like / \ ..
+    const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, "").substring(0, 50);
+    const filename = `${timestamp}-${safeName}`;
 
     // Ensure uploads dir exists
     const uploadDir = process.env.UPLOAD_DIR || join(process.cwd(), "uploads");
