@@ -16,42 +16,31 @@ const cairo = Cairo({
   weight: ["300", "400", "700", "900"],
 });
 
-const config = await getSiteConfig("global");
-const favicon = config?.content?.favicon || "/favicon.ico";
-const ogImage = config?.content?.ogImage || favicon; // Fallback to favicon if no specific OG image
-
-return {
-  metadataBase: new URL("https://my.zanabili.work"),
-  title: {
-    template: '%s | Zanabili.work',
-    default: 'Zanabili.work - Senior Full Stack Engineer',
-  },
-  description: "Senior Full Stack Engineer Portfolio specializing in modern web applications, AI integration, and cloud architecture.",
-  icons: {
-    icon: favicon,
+icons: {
+  icon: favicon,
     shortcut: favicon,
-    apple: favicon,
+      apple: favicon,
   },
-  openGraph: {
-    title: "Zanabili.work - Senior Full Stack Engineer",
+openGraph: {
+  title: "Zanabili.work - Senior Full Stack Engineer",
     description: "Building modern web applications with cutting-edge technology.",
-    images: [
-      {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Zanabili Portfolio Preview",
-      }
-    ],
-    type: "website",
-    locale: "en_US",
-    siteName: "Zanabili.work",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: "Zanabili Portfolio Preview",
+        }
+      ],
+        type: "website",
+          locale: "en_US",
+            siteName: "Zanabili.work",
   },
-  twitter: {
-    card: "summary_large_image",
+twitter: {
+  card: "summary_large_image",
     title: "Zanabili.work",
-    description: "Senior Full Stack Engineer Portfolio",
-    images: [ogImage],
+      description: "Senior Full Stack Engineer Portfolio",
+        images: [ogImage],
   }
 };
 }
