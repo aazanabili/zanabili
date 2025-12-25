@@ -70,7 +70,9 @@ export function BlogManager({ posts: initialPosts }: BlogManagerProps) {
             setPosts((items) => {
                 const oldIndex = items.findIndex((item) => item._id === active.id);
                 const newIndex = items.findIndex((item) => item._id === over?.id);
-                return arrayMove(items, oldIndex, newIndex);
+                const newItems = arrayMove(items, oldIndex, newIndex);
+                // Update order
+                return newItems.map((item, index) => ({ ...item, order: index }));
             });
             setHasUnsavedChanges(true);
         }
@@ -122,9 +124,20 @@ export function BlogManager({ posts: initialPosts }: BlogManagerProps) {
 
         // Optimistic update
         const previousPosts = [...posts];
-        setPosts(posts.map(post =>
-            post._id === id ? { ...post, isPinned: !currentStatus } : post
-        ));
+        setPosts(current => {
+            const updated = current.map(post =>
+                post._id === id ? { ...post, isPinned: !currentStatus } : post
+            );
+            // Re-sort
+            return updated.sort((a, b) => {
+                // 1. Pinned first
+                if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+                // 2. Order (Manual)
+                if (a.order !== b.order) return (a.order || 0) - (b.order || 0);
+                // 3. Fallback to Date
+                return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+            });
+        });
 
         try {
             const result = await togglePostPin(id, !currentStatus);

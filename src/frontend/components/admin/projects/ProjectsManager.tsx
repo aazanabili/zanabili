@@ -66,7 +66,9 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
             setProjects((items) => {
                 const oldIndex = items.findIndex((item) => item._id === active.id);
                 const newIndex = items.findIndex((item) => item._id === over?.id);
-                return arrayMove(items, oldIndex, newIndex);
+                const newItems = arrayMove(items, oldIndex, newIndex);
+                // Update order property to match new index
+                return newItems.map((item, index) => ({ ...item, order: index }));
             });
             setHasUnsavedChanges(true); // Flag that we need to save order
         }
@@ -110,10 +112,29 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
     const handleTogglePin = async (id: string, currentStatus: boolean, e: React.MouseEvent) => {
         e.stopPropagation();
         e.preventDefault();
+
+        // Optimistic Update
+        const previousProjects = [...projects];
+        setProjects(current => {
+            const updated = current.map(item =>
+                item._id === id ? { ...item, isPinned: !currentStatus } : item
+            );
+            // Re-sort to restore position
+            return updated.sort((a, b) => {
+                // 1. Pinned first
+                if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+                // 2. Order (Manual)
+                if (a.order !== b.order) return (a.order || 0) - (b.order || 0);
+                // 3. Fallback to Date
+                return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+            });
+        });
+
         const result = await toggleProjectPin(id, !currentStatus);
         if (result.success) {
             router.refresh();
         } else {
+            setProjects(previousProjects);
             alert("Failed to toggle pin");
         }
     };

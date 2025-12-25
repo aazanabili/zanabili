@@ -67,7 +67,9 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
             setSkills((items) => {
                 const oldIndex = items.findIndex((item) => item._id === active.id);
                 const newIndex = items.findIndex((item) => item._id === over?.id);
-                return arrayMove(items, oldIndex, newIndex);
+                const newItems = arrayMove(items, oldIndex, newIndex);
+                // Update order property
+                return newItems.map((item, index) => ({ ...item, order: index }));
             });
             setHasUnsavedChanges(true); // Flag that we need to save order
         }
@@ -117,10 +119,29 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
     const handleTogglePin = async (id: string, currentStatus: boolean, e: React.MouseEvent) => {
         e.stopPropagation();
         e.preventDefault();
+
+        // Optimistic Update
+        const previousSkills = [...skills];
+        setSkills(current => {
+            const updated = current.map(item =>
+                item._id === id ? { ...item, isPinned: !currentStatus } : item
+            );
+            // Re-sort
+            return updated.sort((a, b) => {
+                // 1. Pinned first
+                if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+                // 2. Order (Manual)
+                if (a.order !== b.order) return (a.order || 0) - (b.order || 0);
+                // 3. Fallback to Date
+                return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+            });
+        });
+
         const result = await toggleSkillPin(id, !currentStatus);
         if (result.success) {
             router.refresh();
         } else {
+            setSkills(previousSkills);
             alert("Failed to toggle pin");
         }
     };
