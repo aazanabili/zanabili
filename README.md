@@ -1,4 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Professional Portfolio & Blog
+
+This is a modern, full-stack Portfolio and Blog application built with **Next.js 15**, featuring a robust Admin Panel, Internationalization (i18n), and a polished UI.
+
+## Features
+
+- **Tech Stack**: Next.js 15 (App Router), TypeScript, Tailwind CSS, MongoDB (Mongoose).
+- **Internationalization**: Full support for multiple languages (starting with Arabic and English) using `next-intl`.
+- **Admin Panel**: Comprehensive dashboard to manage:
+  - **Projects**: Create, edit, and localized projects.
+  - **Blog Posts**: Rich text editing with TinyMCE, media management.
+  - **Services**: Manage professional services offered.
+  - **About Me**: Update personal information and bio.
+  - **Skills**: Manage technical skills.
+  - **Social Links**: Configure social media profiles.
+- **Security**: Secure authentication for admin access.
+- **UI/UX**: Responsive design, dark/light mode support, and smooth animations found in `src/frontend/components/ui`.
 
 ## Getting Started
 
@@ -16,69 +32,60 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Server Management (Deployment)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Using Screen (Simple Manual Method)
 
-## Learn More
+Use `screen` to keep your server running in the background, even after you disconnect from SSH.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-
+**Start a new session:**
+```bash
 screen -S portfolio
+```
+Inside this screen, run your start command (e.g., `npm run start` or `npm run dev`).
+
+**Detach from session (Keep it running):**
+- Press `Ctrl + A`
+- Then press `D`
+- You will be returned to your main terminal, and the server keeps running.
+
+**Restore the session (Re-attach):**
+If you disconnect and come back days later:
+```bash
 screen -r portfolio
+```
+This brings you back to the running server terminal.
 
+---
 
-1. الحل الاحترافي: استخدام PM2 (موصى به)
-PM2 هو مدير عمليات لمشاريع Node.js. يقوم بتشغيل موقعك في الخلفية، ويعيد تشغيله تلقائياً إذا حدث خطأ أو إذا تعطل السيرفر.
+### 2. Using PM2 (Recommended for Production)
 
-تثبيت PM2 عالمياً:
+PM2 is a production process manager for Node.js. It keeps your app alive forever and reloads it without downtime.
 
-Bash
+**Install PM2:**
+```bash
 npm install pm2 -g
-تشغيل مشروعك: بدلاً من npm run dev (الذي يُستخدم للتطوير فقط)، يفضل بناء المشروع أولاً ثم تشغيله:
+```
 
-Bash
+**Build and Start:**
+It is recommended to build the project for production first:
+```bash
 npm run build
-ثم تشغيله عبر PM2:
+```
 
-Bash
+**Start with PM2:**
+```bash
 pm2 start npm --name "my-portfolio" -- run start
-لحفظ القائمة ليعمل مع بداية تشغيل السيرفر:
+```
 
-Bash
+**Save Process List:**
+To ensure the app restarts after a server reboot:
+```bash
 pm2 save
-ملاحظة: يفضل دائماً استخدام npm run start بدلاً من dev على السيرفر (VPS) لأنها أسرع وأكثر استقراراً.
-
-
-1. مراقبة الموقع (Monitoring)
-لرؤية استهلاك المعالج والذاكرة لكل العمليات بشكل حي:
-
-Bash
-
-pm2 monit
-2. رؤية سجلات الأحداث (Logs)
-إذا أردت رؤية ما يحدث "خلف الكواليس" أو تتبع الأخطاء:
-
-Bash
-
-pm2 logs my-portfolio
-3. إعداد التشغيل التلقائي عند إعادة تشغيل السيرفر
-أنت قمت بعمل pm2 save وهذا ممتاز، ولكن لضمان أن PM2 نفسه يبدأ العمل تلقائياً إذا أعيد تشغيل السيرفر بالكامل (Reboot)، نفذ هذا الأمر:
-
-Bash
-
 pm2 startup
-سيعطيك النظام سطراً نصياً طويلاً يبدأ بكلمة sudo.. قم بنسخ ذلك السطر ولصقه في التيرمينال واضغط Enter.
+```
+(Follow the instructions output by `pm2 startup` to copy/paste the sudo command).
+
+**Monitoring & Logs:**
+- Monitor status: `pm2 monit`
+- View logs: `pm2 logs my-portfolio`
