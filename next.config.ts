@@ -11,7 +11,7 @@ const nextConfig = {
     poweredByHeader: false, // Security: Hide Next.js version
     experimental: {
         serverActions: {
-            bodySizeLimit: '10mb' as any,
+            bodySizeLimit: '50mb' as any,
         },
     },
     async headers() {
