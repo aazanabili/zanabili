@@ -29,7 +29,7 @@ export default async function BlogPostPage({ params }: Props) {
     return (
         <div className="flex min-h-screen flex-col">
             <NavbarContainer />
-            <article className="container mx-auto py-12 px-6 md:px-12 max-w-5xl">
+            <article className="container mx-auto py-12 px-6 md:px-12 max-w-7xl">
                 <div className="mb-8">
                     <Link href={`/${locale}/blog`}>
                         <Button variant="ghost" className="gap-2 pl-0">
