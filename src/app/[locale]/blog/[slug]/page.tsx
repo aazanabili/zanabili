@@ -5,6 +5,7 @@ import { ArrowLeft, Calendar } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
+import { ImageZoomWrapper } from "@/frontend/components/ui/ImageZoomWrapper";
 
 interface Props {
     params: Promise<{ locale: string; slug: string }>;
@@ -38,37 +39,39 @@ export default async function BlogPostPage({ params }: Props) {
                     </Link>
                 </div>
 
-                <div className={`space-y-6 text-center mb-12`}>
-                    <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                        <Calendar className="w-4 h-4" />
-                        <span>{new Date(post.createdAt).toLocaleDateString(locale)}</span>
+                <ImageZoomWrapper>
+                    <div className={`space-y-6 text-center mb-12`}>
+                        <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                            <Calendar className="w-4 h-4" />
+                            <span>{new Date(post.createdAt).toLocaleDateString(locale)}</span>
+                        </div>
+                        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">{title}</h1>
+                        {post.tags && post.tags.length > 0 && (
+                            <div className="flex justify-center gap-2 pt-2">
+                                {post.tags.map((tag: string) => (
+                                    <span key={tag} className="px-2 py-1 bg-secondary rounded text-xs font-medium">
+                                        #{tag}
+                                    </span>
+                                ))}
+                            </div>
+                        )}
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">{title}</h1>
-                    {post.tags && post.tags.length > 0 && (
-                        <div className="flex justify-center gap-2 pt-2">
-                            {post.tags.map((tag: string) => (
-                                <span key={tag} className="px-2 py-1 bg-secondary rounded text-xs font-medium">
-                                    #{tag}
-                                </span>
-                            ))}
+
+                    {post.coverImage && (
+                        <div className="mb-12 rounded-xl overflow-hidden shadow-md w-full">
+                            <img
+                                src={post.coverImage}
+                                alt={title}
+                                className="w-full max-h-[600px] object-cover"
+                            />
                         </div>
                     )}
-                </div>
 
-                {post.coverImage && (
-                    <div className="mb-12 rounded-xl overflow-hidden shadow-md w-full">
-                        <img
-                            src={post.coverImage}
-                            alt={title}
-                            className="w-full max-h-[600px] object-cover"
-                        />
-                    </div>
-                )}
-
-                <div
-                    className={`prose dark:prose-invert max-w-none lg:prose-xl mx-auto ${isRtl ? 'rtl text-right' : ''}`}
-                    dangerouslySetInnerHTML={{ __html: content }}
-                />
+                    <div
+                        className={`prose dark:prose-invert max-w-none lg:prose-xl mx-auto ${isRtl ? 'rtl text-right' : ''}`}
+                        dangerouslySetInnerHTML={{ __html: content }}
+                    />
+                </ImageZoomWrapper>
             </article>
         </div>
     );
