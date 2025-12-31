@@ -185,10 +185,11 @@
 
 /* Ensure images inside tables don't break layout */
 .prose table img {
-  max-width: 100px;
+  max-width: 80px !important;
   /* Limit image size in tables significantly */
-  height: auto;
+  height: auto !important;
   display: inline-block;
+  margin: 0 auto;
 }
 
 /* YouTube Embed Responsive Styles */

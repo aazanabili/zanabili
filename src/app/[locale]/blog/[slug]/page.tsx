@@ -62,7 +62,7 @@ export default async function BlogPostPage({ params }: Props) {
                             <img
                                 src={post.coverImage}
                                 alt={title}
-                                className="w-full max-h-[350px] object-cover"
+                                className="w-full max-h-[250px] object-cover"
                             />
                         </div>
                     )}
