@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: Props) {
                     )}
 
                     <div
-                        className={`prose dark:prose-invert max-w-none lg:prose-xl mx-auto ${isRtl ? 'rtl text-right' : ''}`}
+                        className={`prose dark:prose-invert max-w-7xl lg:prose-xl mx-auto ${isRtl ? 'rtl text-right' : ''}`}
                         dangerouslySetInnerHTML={{ __html: content }}
                     />
                 </ImageZoomWrapper>

@@ -1,4 +1,5 @@
 "use client";
+import React from 'react';
 
 import { useState } from "react";
 import { Button } from "@/frontend/components/ui/button";
@@ -7,6 +8,8 @@ import { Label } from "@/frontend/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/frontend/components/ui/tabs";
 import { ImageUpload } from "@/frontend/components/admin/shared/ImageUpload";
 import { RichTextEditor } from "@/frontend/components/admin/shared/RichTextEditor";
+import { marked } from "marked";
+import matter from "gray-matter";
 
 interface ProjectFormData {
     title: { en: string; ar: string; de: string };
@@ -26,6 +29,8 @@ interface ProjectFormProps {
 
 export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormProps) {
     const [loading, setLoading] = useState(false);
+    // Use Ref to ensure the import handler always sees the correct language despite closure staleness
+    const importTargetLangRef = React.useRef<'en' | 'ar' | 'de'>('en');
 
     const [formData, setFormData] = useState<ProjectFormData>({
         title: {
@@ -67,6 +72,11 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
         setFormData(prev => ({ ...prev, [field]: value }));
     };
 
+    const triggerImport = (lang: 'en' | 'ar' | 'de') => {
+        importTargetLangRef.current = lang;
+        document.getElementById('project-md-upload')?.click();
+    };
+
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         setLoading(true);
@@ -84,6 +94,89 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
 
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Hidden file input for markdown import */}
+            <input
+                type="file"
+                accept=".md"
+                className="hidden"
+                id="project-md-upload"
+                onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+
+                    const targetLang = importTargetLangRef.current;
+
+                    const reader = new FileReader();
+                    reader.onload = async (event) => {
+                        const text = event.target?.result as string;
+                        try {
+                            const { data, content } = matter(text);
+
+                            // Extract title from content if missing in frontmatter
+                            let extractedTitle = data.title;
+                            let processedContent = content;
+
+                            if (!extractedTitle) {
+                                // Try to find first H1
+                                const h1Match = content.match(/^#\s+(.*)$/m);
+                                if (h1Match) {
+                                    extractedTitle = h1Match[1].trim();
+                                    // Optionally remove the title from content to avoid duplication
+                                    // processedContent = content.replace(h1Match[0], '').trim(); 
+                                }
+                            }
+
+                            // Standardize YouTube links to embeds
+                            const renderer = new marked.Renderer();
+                            renderer.link = ({ href, title, text }) => {
+                                const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+$/;
+                                if (youtubeRegex.test(href)) {
+                                    const videoId = href.split('v=')[1] || href.split('/').pop();
+                                    if (videoId) {
+                                        const cleanId = videoId.split(/[?&]/)[0];
+                                        return `<div data-youtube-video><iframe src="https://www.youtube.com/embed/${cleanId}"></iframe></div>`;
+                                    }
+                                }
+                                return `<a href="${href}" title="${title || ''}">${text}</a>`;
+                            };
+
+                            const htmlContent = await marked.parse(processedContent, { renderer });
+
+                            setFormData(prev => {
+                                const newTitle = extractedTitle || prev.title[targetLang];
+                                // Ensure EN title is populated if currently empty (required field)
+                                const enTitle = prev.title.en || (targetLang !== 'en' ? newTitle : "");
+
+                                return {
+                                    ...prev,
+                                    title: {
+                                        ...prev.title,
+                                        [targetLang]: newTitle,
+                                        en: prev.title.en || newTitle // Fallback: set EN title if missing
+                                    },
+                                    description: {
+                                        ...prev.description,
+                                        [targetLang]: htmlContent || prev.description[targetLang]
+                                    },
+                                    tech_stack: data.tech_stack
+                                        ? (Array.isArray(data.tech_stack) ? data.tech_stack.join(", ") : data.tech_stack)
+                                        : (data.tags ? (Array.isArray(data.tags) ? data.tags.join(", ") : data.tags) : prev.tech_stack),
+                                    live_url: data.live_url || data.link || prev.live_url,
+                                    repo_url: data.repo_url || data.github || prev.repo_url,
+                                    slug: data.slug || prev.slug,
+                                    image: data.image || data.coverImage || prev.image,
+                                };
+                            });
+                        } catch (err) {
+                            console.error(err);
+                            alert("Failed to parse markdown");
+                        }
+                    };
+                    reader.readAsText(file);
+                    e.target.value = "";
+                }}
+            />
+
             <Tabs defaultValue="en">
                 <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="en">English</TabsTrigger>
@@ -94,7 +187,17 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
                 {(['en', 'ar', 'de'] as const).map((lang) => (
                     <TabsContent key={lang} value={lang} className="space-y-4 pt-4" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
                         <div>
-                            <Label htmlFor={`title-${lang}`}>Title ({lang.toUpperCase()})</Label>
+                            <div className="flex justify-between items-center mb-2">
+                                <Label htmlFor={`title-${lang}`}>Title ({lang.toUpperCase()})</Label>
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => triggerImport(lang)}
+                                >
+                                    Import Markdown ({lang.toUpperCase()})
+                                </Button>
+                            </div>
                             <Input
                                 id={`title-${lang}`}
                                 value={formData.title[lang]}

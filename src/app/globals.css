@@ -149,29 +149,28 @@
 /* Responsive Table Styling for Blog Content */
 .prose table {
   display: table;
-  /* Revert to table display to fill width naturally */
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 1.5rem;
-  table-layout: auto;
-  /* Allow auto sizing */
+  table-layout: fixed;
+  /* STRICTLY force table to fit container width */
 }
 
 .prose table td,
 .prose table th {
   border: 1px solid var(--border);
   padding: 0.75rem;
-  /* Removed min-width to prevent forced overflow */
   word-wrap: break-word;
-  /* Ensure long words break */
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  /* Break words anywhere necessary to prevent overflow */
+  white-space: normal;
+  vertical-align: top;
 }
 
 .prose table th {
   background-color: var(--muted);
   font-weight: 600;
   text-align: left;
-  /* Usually better for headers */
 }
 
 /* Ensure images inside tables don't break layout */

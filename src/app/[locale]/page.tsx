@@ -101,10 +101,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     <Link href={`/${locale}/projects/${projectSlug}`}>
                       <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{projectTitle}</h3>
                     </Link>
-                    <div
-                      className="text-muted-foreground mb-4 flex-grow text-sm prose dark:prose-invert max-w-none line-clamp-4"
-                      dangerouslySetInnerHTML={{ __html: projectDesc }}
-                    />
+                    <div className="relative mb-4 flex-grow h-[100px] overflow-hidden">
+                      <div
+                        className="text-muted-foreground text-sm prose dark:prose-invert max-w-none"
+                        dangerouslySetInnerHTML={{ __html: projectDesc }}
+                      />
+                      {/* Fade out effect */}
+                      <div className="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-white dark:from-neutral-950 to-transparent pointer-events-none" />
+                    </div>
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.tech_stack.map((tech: string) => (
                         <span key={tech} className="px-2 py-1 bg-neutral-800 rounded text-xs text-neutral-300">
