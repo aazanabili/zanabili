@@ -88,11 +88,35 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
 
         setLoading(true);
         try {
-            const submissionData = {
-                ...formData,
-                // Split tech stack into array if it's a string
-                tech_stack: formData.tech_stack.split(",").map(t => t.trim()).filter(Boolean),
-            };
+            const submissionData = new FormData();
+            submissionData.append("title[en]", formData.title.en);
+            submissionData.append("title[ar]", formData.title.ar);
+            submissionData.append("title[de]", formData.title.de);
+
+            submissionData.append("description[en]", formData.description.en);
+            submissionData.append("description[ar]", formData.description.ar);
+            submissionData.append("description[de]", formData.description.de);
+
+            // Send tech_stack as string, backend handles splitting
+            // formData.tech_stack is already a comma-separated string based on state init
+            submissionData.append("tech_stack", formData.tech_stack);
+
+            submissionData.append("slug", formData.slug);
+            submissionData.append("live_url", formData.live_url || "");
+            submissionData.append("repo_url", formData.repo_url || "");
+
+            if (formData.image instanceof File) {
+                submissionData.append("image", formData.image);
+            } else if (typeof formData.image === 'string') {
+                // For updates, we might want to send the existing URL just in case, 
+                // but backend currently ignores string for 'image' unless we handled it.
+                // Backend logic: if `image` in FormData is File, upload. Else ignore.
+                // So we don't strictly need to append existing string URL.
+                // But let's append it as 'image' anyway, strictly matching blog logic usually sends it if no new file.
+                // Actually blog logic checks `if (coverImageFile instanceof File)`.
+                // So sending string is harmless but ignored.
+            }
+
             await onSubmit(submissionData);
         } finally {
             setLoading(false);

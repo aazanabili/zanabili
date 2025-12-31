@@ -37,21 +37,42 @@ export async function getProjectBySlug(slug: string) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export async function addProject(data: any) {
+export async function addProject(formData: FormData) {
     await requireAuth();
     await dbConnect();
 
     try {
-        // Check if image is a File and save it
-        if (data.image instanceof File) {
-            const imageUrl = await saveUploadedFile(data.image);
+        // Construct data object manually from FormData, checking for nulls
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const data: any = {
+            title: {
+                en: formData.get("title[en]") as string,
+                ar: formData.get("title[ar]") as string,
+                de: formData.get("title[de]") as string,
+            },
+            description: {
+                en: formData.get("description[en]") as string,
+                ar: formData.get("description[ar]") as string,
+                de: formData.get("description[de]") as string,
+            },
+            slug: formData.get("slug") as string,
+            tech_stack: (formData.get("tech_stack") as string)?.split(",").map(t => t.trim()).filter(Boolean) || [],
+            live_url: formData.get("live_url") as string,
+            repo_url: formData.get("repo_url") as string,
+            order: 0, // Default
+            isPinned: false
+        };
+
+        const imageFile = formData.get("image");
+        if (imageFile instanceof File && imageFile.size > 0) {
+            const imageUrl = await saveUploadedFile(imageFile);
             if (imageUrl) {
                 data.image = imageUrl;
             } else {
                 console.error("Image upload failed");
                 return { success: false, error: "Image upload failed" };
             }
-        } else if (!data.image) {
+        } else {
             // If no image provided at all (and it's required by schema)
             return { success: false, error: "Project image is required" };
         }
@@ -89,24 +110,51 @@ export async function addProject(data: any) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export async function updateProject(id: string, data: any) {
+export async function updateProject(id: string, formData: FormData) {
     await requireAuth();
 
     try {
         const oldProject = await Project.findById(id);
 
-        // Check if image is a File and save it
-        if (data.image instanceof File && data.image.size > 0) {
-            const imageUrl = await saveUploadedFile(data.image);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const data: any = {
+            title: {
+                en: formData.get("title[en]") as string,
+                ar: formData.get("title[ar]") as string,
+                de: formData.get("title[de]") as string,
+            },
+            description: {
+                en: formData.get("description[en]") as string,
+                ar: formData.get("description[ar]") as string,
+                de: formData.get("description[de]") as string,
+            },
+            slug: formData.get("slug") as string,
+            tech_stack: (formData.get("tech_stack") as string)?.split(",").map(t => t.trim()).filter(Boolean) || [],
+            live_url: formData.get("live_url") as string,
+            repo_url: formData.get("repo_url") as string,
+        };
+
+        const imageFile = formData.get("image");
+        if (imageFile instanceof File && imageFile.size > 0) {
+            const imageUrl = await saveUploadedFile(imageFile);
             if (imageUrl) {
                 if (oldProject && oldProject.image) {
                     await deleteFile(oldProject.image);
                 }
                 data.image = imageUrl;
             }
-        } else {
-            delete data.image; // Don't overwrite with null/empty if not present
+        } else if (typeof imageFile === 'string') {
+            // If passed as string (existing URL), keep it? 
+            // Usually form doesn't send string for file input. 
+            // But if we want to support it:
+            // data.image = imageFile; 
+            // Logic in ProjectForm usually sends file only if new one selected.
+            // If not selected, we don't send "image" field?
+            // Or we send nothing.
+            // If we send nothing, we shouldn't overwrite existing image.
         }
+
+        // If imageFile is null/undefined/empty string, we do NOT set data.image, so it updates only other fields.
 
         console.log("[Project Action] Processing translation for Update Project...");
         if (data.title) {
