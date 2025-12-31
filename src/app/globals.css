@@ -147,24 +147,34 @@
 }
 
 /* Responsive Table Styling for Blog Content */
+/* Responsive Table Styling for Blog Content */
 .prose table {
-  display: table;
+  display: block;
   width: 100%;
+  overflow-x: auto;
+  /* Enable horizontal scrolling */
   border-collapse: collapse;
   margin-bottom: 1.5rem;
-  table-layout: fixed;
-  /* STRICTLY force table to fit container width */
+  font-size: 0.85rem;
+  /* Smaller font for better density */
 }
 
-.prose table td,
-.prose table th {
+/* Ensure table cells have minimum width to prevent cramping */
+.prose table th,
+.prose table td {
+  padding: 0.5rem;
+  /* Compact padding */
   border: 1px solid var(--border);
-  padding: 0.75rem;
-  word-wrap: break-word;
-  overflow-wrap: anywhere;
-  /* Break words anywhere necessary to prevent overflow */
-  white-space: normal;
+  min-width: 120px;
+  /* Force minimum width to trigger scroll if needed */
   vertical-align: top;
+  white-space: normal;
+}
+
+.prose table th {
+  background-color: var(--muted);
+  font-weight: 600;
+  text-align: left;
 }
 
 .prose table th {
@@ -175,7 +185,8 @@
 
 /* Ensure images inside tables don't break layout */
 .prose table img {
-  max-width: 100%;
+  max-width: 100px;
+  /* Limit image size in tables significantly */
   height: auto;
   display: inline-block;
 }

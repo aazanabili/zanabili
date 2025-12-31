@@ -29,7 +29,7 @@ export default async function BlogPostPage({ params }: Props) {
     return (
         <div className="flex min-h-screen flex-col">
             <NavbarContainer />
-            <article className="container mx-auto py-12 px-6 md:px-12 max-w-7xl">
+            <article className="container mx-auto py-12 px-2 md:px-4 max-w-[98vw]">
                 <div className="mb-8">
                     <Link href={`/${locale}/blog`}>
                         <Button variant="ghost" className="gap-2 pl-0">
@@ -62,13 +62,13 @@ export default async function BlogPostPage({ params }: Props) {
                             <img
                                 src={post.coverImage}
                                 alt={title}
-                                className="w-full max-h-[600px] object-cover"
+                                className="w-full max-h-[350px] object-cover"
                             />
                         </div>
                     )}
 
                     <div
-                        className={`prose dark:prose-invert max-w-7xl lg:prose-xl mx-auto ${isRtl ? 'rtl text-right' : ''}`}
+                        className={`prose dark:prose-invert max-w-none w-full mx-auto ${isRtl ? 'rtl text-right' : ''}`}
                         dangerouslySetInnerHTML={{ __html: content }}
                     />
                 </ImageZoomWrapper>

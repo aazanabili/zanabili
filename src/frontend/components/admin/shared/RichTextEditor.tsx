@@ -29,6 +29,12 @@ import { uploadImage } from "@/backend/actions/ai";
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { useTheme } from "next-themes";
 
+import { Table } from '@tiptap/extension-table';
+import { TableCell } from '@tiptap/extension-table-cell';
+import { TableHeader } from '@tiptap/extension-table-header';
+import { TableRow } from '@tiptap/extension-table-row';
+import { Table as TableIcon, Columns, Rows, Combine, Split, Minus, Plus } from 'lucide-react';
+
 // Custom Extensions
 import { FontSize } from './extensions/simple-font-size';
 import { ResizableImageComponent } from './extensions/ResizableImageComponent';
@@ -83,8 +89,62 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
 
     const Separator = () => <div className="w-[1px] h-6 bg-border mx-1" />;
 
+    // Table Menu Config
+    const TableMenu = () => (
+        <Popover>
+            <PopoverTrigger asChild>
+                <Button variant={editor.isActive('table') ? "secondary" : "ghost"} size="icon" className="h-8 w-8" type="button" title="Table Operations">
+                    <TableIcon className="h-4 w-4" />
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-2" align="start">
+                <div className="grid grid-cols-2 gap-1 min-w-[200px]">
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs" onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}>
+                        <TableIcon className="h-3 w-3" /> Insert Table
+                    </Button>
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => editor.chain().focus().deleteTable().run()} disabled={!editor.can().deleteTable()}>
+                        <Trash2 className="h-3 w-3" /> Delete Table
+                    </Button>
+
+                    <div className="col-span-2 h-[1px] bg-border my-1" />
+
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs" onClick={() => editor.chain().focus().addColumnBefore().run()} disabled={!editor.can().addColumnBefore()}>
+                        <Columns className="h-3 w-3" /> Add Col Before
+                    </Button>
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs" onClick={() => editor.chain().focus().addColumnAfter().run()} disabled={!editor.can().addColumnAfter()}>
+                        <Columns className="h-3 w-3" /> Add Col After
+                    </Button>
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => editor.chain().focus().deleteColumn().run()} disabled={!editor.can().deleteColumn()}>
+                        <Minus className="h-3 w-3" /> Del Column
+                    </Button>
+
+                    <div className="col-span-2 h-[1px] bg-border my-1" />
+
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs" onClick={() => editor.chain().focus().addRowBefore().run()} disabled={!editor.can().addRowBefore()}>
+                        <Rows className="h-3 w-3" /> Add Row Before
+                    </Button>
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs" onClick={() => editor.chain().focus().addRowAfter().run()} disabled={!editor.can().addRowAfter()}>
+                        <Rows className="h-3 w-3" /> Add Row After
+                    </Button>
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => editor.chain().focus().deleteRow().run()} disabled={!editor.can().deleteRow()}>
+                        <Minus className="h-3 w-3" /> Del Row
+                    </Button>
+
+                    <div className="col-span-2 h-[1px] bg-border my-1" />
+
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs" onClick={() => editor.chain().focus().mergeCells().run()} disabled={!editor.can().mergeCells()}>
+                        <Combine className="h-3 w-3" /> Merge Cells
+                    </Button>
+                    <Button variant="ghost" size="sm" className="justify-start gap-2 text-xs" onClick={() => editor.chain().focus().splitCell().run()} disabled={!editor.can().splitCell()}>
+                        <Split className="h-3 w-3" /> Split Cell
+                    </Button>
+                </div>
+            </PopoverContent>
+        </Popover>
+    );
+
     return (
-        <div className="border-b bg-muted/40 p-2 flex flex-wrap gap-1 items-center sticky top-0 z-10">
+        <div className="border-b bg-muted/40 p-2 flex flex-wrap gap-1 items-center sticky top-0 z-10 transition-all">
             {/* History */}
             <div className="flex items-center gap-0.5">
                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} type="button">
@@ -93,6 +153,12 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} type="button">
                     <Redo className="h-4 w-4" />
                 </Button>
+            </div>
+            <Separator />
+
+            {/* Table */}
+            <div className="flex items-center gap-0.5">
+                <TableMenu />
             </div>
             <Separator />
 
@@ -314,6 +380,13 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                     class: 'text-primary underline cursor-pointer',
                 },
             }),
+            Table.configure({
+                resizable: true,
+                lastColumnResizable: false,
+            }),
+            TableRow,
+            TableHeader,
+            TableCell,
             Underline,
             TextAlign.configure({
                 types: ['heading', 'paragraph', 'image', 'youtube'], // Enable align for media too
