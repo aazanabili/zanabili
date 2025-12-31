@@ -30,8 +30,8 @@ const MAX_RETRIES = 2;
 // To be safe and ensure "at least 5 parts" for large texts (e.g. 2000 words), 
 // 2000 words / 5 = 400 words/chunk. 400 * 6 = 2400 chars.
 // Let's set limit to 2500 chars.
-const CHUNK_SIZE_TEXT = 2500;
-const CHUNK_SIZE_HTML = 3000; // HTML has overhead
+const CHUNK_SIZE_TEXT = 15000; // Increased to reduce API calls (Gemini context is large)
+const CHUNK_SIZE_HTML = 20000; // HTML has overhead, increased significantly
 
 function getWordCount(text: string): number {
     return text.trim().split(/\s+/).length;

@@ -79,6 +79,13 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
+
+        // Validate at least one title exists
+        if (!formData.title.en && !formData.title.ar && !formData.title.de) {
+            alert("Please provide a title in at least one language.");
+            return;
+        }
+
         setLoading(true);
         try {
             const submissionData = {
@@ -144,15 +151,13 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
 
                             setFormData(prev => {
                                 const newTitle = extractedTitle || prev.title[targetLang];
-                                // Ensure EN title is populated if currently empty (required field)
-                                const enTitle = prev.title.en || (targetLang !== 'en' ? newTitle : "");
 
                                 return {
                                     ...prev,
                                     title: {
                                         ...prev.title,
                                         [targetLang]: newTitle,
-                                        en: prev.title.en || newTitle // Fallback: set EN title if missing
+                                        en: targetLang === 'en' ? newTitle : prev.title.en // Don't force-fill EN unless importing to EN
                                     },
                                     description: {
                                         ...prev.description,
@@ -202,7 +207,7 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
                                 id={`title-${lang}`}
                                 value={formData.title[lang]}
                                 onChange={(e) => handleInputChange('title', lang, e.target.value)}
-                                required={lang === 'en'}
+                            // Removed required check to allow backend translation
                             />
                         </div>
                         <div>

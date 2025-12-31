@@ -56,8 +56,15 @@ export async function addProject(data: any) {
             return { success: false, error: "Project image is required" };
         }
 
-        if (data.title) await translateLocalizedField(data.title);
-        if (data.description) await translateLocalizedField(data.description, true);
+        console.log("[Project Action] Processing translation for Add Project...");
+        if (data.title) {
+            console.log("[Project Action] Translating title...");
+            await translateLocalizedField(data.title);
+        }
+        if (data.description) {
+            console.log("[Project Action] Translating description (HTML)...");
+            await translateLocalizedField(data.description, true);
+        }
 
         // Auto-generate slug from English title if not provided
         const slug = data.slug || generateSlug(data.title.en);
@@ -101,8 +108,15 @@ export async function updateProject(id: string, data: any) {
             delete data.image; // Don't overwrite with null/empty if not present
         }
 
-        if (data.title) await translateLocalizedField(data.title);
-        if (data.description) await translateLocalizedField(data.description, true);
+        console.log("[Project Action] Processing translation for Update Project...");
+        if (data.title) {
+            console.log("[Project Action] Translating title...");
+            await translateLocalizedField(data.title);
+        }
+        if (data.description) {
+            console.log("[Project Action] Translating description (HTML)...");
+            await translateLocalizedField(data.description, true);
+        }
 
         // Slug logic for update
         if (data.title?.en && (!oldProject?.slug || data.slug !== oldProject?.slug)) {
