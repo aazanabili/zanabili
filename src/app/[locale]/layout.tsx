@@ -53,6 +53,9 @@ export async function generateMetadata() {
       title: "Zanabili.work",
       description: "Senior Full Stack Engineer Portfolio",
       images: [ogImage],
+    },
+    verification: {
+      google: "x4COlTr196LwDB80eRYRkzfmtwAC8scjEk62yt2E5zg",
     }
   };
 }
