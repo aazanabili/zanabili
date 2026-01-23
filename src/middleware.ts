@@ -42,5 +42,10 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/', '/(ar|en|de)/:path*', '/admin/:path*']
+    // Matcher:
+    // 1. Matches all paths starting with / (root)
+    // 2. Excludes /api, /_next, /_static, /_vercel (common internals)
+    // 3. Excludes files with extensions (e.g. .ico, .xml, .css, .js)
+    // 4. INCLUDE /admin explicitly
+    matcher: ['/((?!api|_next|_static|_vercel|.*\\..*).*)', '/admin/:path*']
 };
