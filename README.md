@@ -89,3 +89,56 @@ pm2 startup
 **Monitoring & Logs:**
 - Monitor status: `pm2 monit`
 - View logs: `pm2 logs my-portfolio`
+
+---
+
+# Reconstruction Prompt (For Future AI)
+
+Use the following detailed prompt to recreate this application using an AI coding assistant:
+
+> **Objective**: Build a high-performance, multilingual Personal Portfolio & Blog with a custom Admin Dashboard.
+> 
+> **Technology Stack**:
+> - **Core**: Next.js 16+ (App Router), React 19, TypeScript.
+> - **Styling**: Tailwind CSS v4, Framer Motion, GSAP, Radix UI.
+> - **3D/Graphics**: @react-three/fiber, @react-three/drei, Three.js.
+> - **Database**: MongoDB (Mongoose).
+> - **Internationalization**: `next-intl` (Languages: English, Arabic, German).
+> - **Forms & Validation**: React Hook Form, Zod.
+> - **Editor**: Tiptap (Rich Text for Blog).
+> - **Auth**: `jose` (JWT direct handling) with secure HTTP-only cookies.
+> 
+> **Architecture Overview**:
+> - **Directory Structure**:
+>   - `src/app/[locale]`: All public pages localized.
+>   - `src/backend`: Contains `models/` (Mongoose), `actions/` (Server Actions), `lib/` (DB connection).
+>   - `src/frontend`: Contains `components/` (UI, 3D scenes).
+>   - `src/middleware.ts`: Handles i18n routing and Admin protection/redirection.
+> 
+> **Database Schemas**:
+> 1.  **Project**: `title` (localized), `description` (localized), `slug`, `tech_stack` (array), `image` (url), `repo_url`, `live_url`, `isPinned`, `order`.
+> 2.  **Skill**: `name` (localized), `image`, `proficiency` (0-100), `isPinned`.
+> 3.  **BlogPost**: `title` (localized), `content` (localized HTML), `slug`, `tags`, `published`.
+> 4.  **SiteConfig**: A singleton model for dynamic Hero text, SEO settings, and Social links.
+> 
+> **Key Features**:
+> 1.  **Admin Panel** (`/admin`):
+>     - Secure Login.
+>     - **CRUD Operations**: customized forms for Projects, Skills, and Blog Posts.
+>     - **AI Utility**: Button to "Auto-Translate" fields using an LLM API.
+>     - **Rich Text**: Tiptap editor for writing blog posts with image support.
+> 2.  **Public Portfolio**:
+>     - **Hero Section**: Interactive 3D Background (Particles/Mesh).
+>     - **Spotlight Cards**: Hover effects for Projects and Skills.
+>     - **Animations**: Page transitions and scroll animations using Framer Motion.
+>     - **Theme**: Default Dark Mode with Neon aesthetic.
+> 3.  **Localization**:
+>     - content fallback (if AR is empty, show EN).
+>     - RTL support for Arabic.
+> 
+> **Step-by-Step Implementation**:
+> 1.  Setup Next.js with Tailwind and i18n routing.
+> 2.  Configure Mongoose and define Schemas.
+> 3.  Implement Admin Authentication (Middleware + Server Actions).
+> 4.  Build the Admin Dashboard to manage content.
+> 5.  Develop the Public Interface with High-End UI components.
