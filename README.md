@@ -54,6 +54,13 @@ If you disconnect and come back days later:
 ```bash
 screen -r portfolio
 ```
+show all open screen
+screen -ls
+
+kill screen
+screen -X -S portfolio quit
+
+
 This brings you back to the running server terminal.
 
 ---
