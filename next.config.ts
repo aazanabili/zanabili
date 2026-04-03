@@ -1,12 +1,12 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 
-import path from "path";
-
 const withNextIntl = createNextIntlPlugin('./src/localization/request.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    outputFileTracingRoot: path.join(__dirname, '../../'),
+    // Standalone output: produces a self-contained build for Docker deployment
+    // This copies only the necessary files (including node_modules) to .next/standalone
+    output: 'standalone' as const,
     allowedDevOrigins: ["my.zanabili.work", "zanabili.dev", "*.zanabili.dev", "72.61.80.152"],
     poweredByHeader: false, // Security: Hide Next.js version
     experimental: {

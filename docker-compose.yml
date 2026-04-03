@@ -1,17 +1,77 @@
-version: "3.8"
+# ============================================
+# Docker Compose - Zanabili Portfolio & Blog
+# Full stack: Next.js App + MongoDB
+# ============================================
+#
+# Usage:
+#   docker compose up -d --build     # Build and start all services
+#   docker compose up -d             # Start without rebuilding
+#   docker compose down              # Stop all services
+#   docker compose logs -f app       # Follow app logs
+#   docker compose logs -f mongodb   # Follow database logs
+#   docker compose restart app       # Restart app only
+#   docker compose build app         # Rebuild app image only
+#
+# Data:
+#   - MongoDB data persists in 'mongodb_data' Docker volume
+#   - Uploaded media persists in './uploads' directory (bind mount)
+#
+# ============================================
 
 services:
+
+  # ---- Next.js Application ----
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio-app
+    ports:
+      - "3004:3004"
+    environment:
+      # Database: uses the 'mongodb' service name as hostname (Docker internal DNS)
+      - MONGODB_URI=mongodb://${MONGO_USERNAME:-admin}:${MONGO_PASSWORD:-changeme}@mongodb:27017/portfolio?authSource=admin
+      # Auth
+      - ADMIN_SECRET=${ADMIN_SECRET:-change_this_jwt_secret}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-changeme}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
+      # Public URL
+      - NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL:-http://localhost:3004}
+      # Email (optional)
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      # AI Translation (optional)
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      # Persistent media uploads - bind mount so you can access files directly
+      - ./uploads:/app/uploads
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---- MongoDB Database ----
   mongodb:
-    image: mongo:latest
-    container_name: mongodb
+    image: mongo:7
+    container_name: portfolio-mongodb
     ports:
       - "27017:27017"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: dfgfdgfdgoronnswqhjzjh43rgg
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-changeme}
     volumes:
+      # Persistent database storage
       - mongodb_data:/data/db
-    restart: always
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
 
 volumes:
   mongodb_data:
+    name: portfolio-mongodb-data

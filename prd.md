@@ -1,0 +1,363 @@
+# Product Requirements Document (PRD)
+
+## Zanabili Portfolio & Blog
+
+**Version:** 0.1.0
+**Last Updated:** 2026-04-03
+**Domain:** my.zanabili.work
+**Status:** Production
+
+---
+
+## 1. Product Overview
+
+A full-stack multilingual personal portfolio and blog website with an integrated admin dashboard. The application serves as the primary professional web presence for Zanabili, showcasing projects, skills, services, blog posts, and contact information. It supports three languages (English, Arabic, German) with RTL support for Arabic.
+
+---
+
+## 2. Technology Stack
+
+| Layer | Technology | Version |
+|---|---|---|
+| Framework | Next.js (App Router) | 16.0.10 |
+| Language | TypeScript | ^5 |
+| UI | React | 19.2.1 |
+| Styling | Tailwind CSS v4 | ^4 |
+| UI Primitives | shadcn/ui (Radix) | new-york style |
+| Animation | Framer Motion, GSAP | ^12.23, ^3.14 |
+| 3D Graphics | Three.js, @react-three/fiber, drei | 0.182, 9.4, 10.7 |
+| Database | MongoDB (Mongoose) | ^9.0.2 |
+| Auth | jose (JWT HS256) + bcryptjs | ^6.1.3 / ^3.0.3 |
+| i18n | next-intl | ^4.6.1 |
+| Rich Text Editor | Tiptap | ^3.14.0 |
+| Forms | React Hook Form + Zod | ^7.68 / ^4.2.1 |
+| Drag & Drop | @dnd-kit | ^6.3.1 |
+| AI Translation | Google Gemini 2.0 Flash | ^0.24.1 |
+| Email | Nodemailer (SMTP) | ^7.0.11 |
+| Containerization | Docker + Docker Compose | - |
+
+---
+
+## 3. Architecture
+
+### 3.1 Directory Structure
+
+```
+portfolio/
+|-- src/
+|   |-- app/                        # Next.js App Router
+|   |   |-- [locale]/               # Public pages (en, ar, de)
+|   |   |   |-- page.tsx            # Homepage
+|   |   |   |-- about/page.tsx      # About page
+|   |   |   |-- blog/               # Blog listing + [slug] detail
+|   |   |   |-- projects/[slug]/    # Project detail pages
+|   |   |-- admin/                  # Admin panel (not localized)
+|   |   |   |-- login/page.tsx      # Admin login
+|   |   |   |-- page.tsx            # Admin dashboard
+|   |   |-- api/                    # API routes
+|   |   |   |-- admin/              # CRUD endpoints (blog, projects)
+|   |   |   |-- uploads/[filename]/ # File serving
+|   |   |-- globals.css             # Global styles (neon theme)
+|   |   |-- robots.ts               # Dynamic robots.txt
+|   |   |-- sitemap.ts              # Dynamic sitemap
+|   |-- backend/
+|   |   |-- actions/                # Server Actions (CRUD, auth, AI, backup)
+|   |   |-- lib/                    # DB connection, auth, session, rate-limit, upload
+|   |   |-- models/                 # Mongoose schemas
+|   |-- frontend/
+|   |   |-- components/
+|   |   |   |-- 3d/                 # Three.js scenes (background, hero, tech)
+|   |   |   |-- admin/              # Admin dashboard components
+|   |   |   |-- about/              # About page components
+|   |   |   |-- blog/               # Blog components
+|   |   |   |-- ui/                 # shadcn/ui primitives
+|   |   |-- lib/                    # Utilities (sanitize, cn, validations)
+|   |   |-- constants/              # Icon registry
+|   |-- localization/               # next-intl config (routing, request, navigation)
+|   |-- middleware.ts               # Auth guard + i18n routing
+|-- messages/                       # Translation files (en.json, ar.json, de.json)
+|-- uploads/                        # User-uploaded media files
+|-- public/                         # Static assets
+|-- scripts/                        # Utility scripts (translate, slug-fix)
+|-- Dockerfile                      # Multi-stage build for Next.js
+|-- docker-compose.yml              # Full stack (app + MongoDB)
+|-- .env.example                    # Environment variable template
+```
+
+### 3.2 Data Flow
+
+```
+Browser --> Middleware (auth + i18n) --> Next.js App Router
+                                            |
+                                    Server Actions ("use server")
+                                            |
+                                    Mongoose --> MongoDB
+                                            |
+                                    File System (uploads/)
+```
+
+### 3.3 Authentication Flow
+
+1. Admin visits `/admin/login`, enters password (no username).
+2. Password verified against hashed value in DB (`SiteConfig.security`) or fallback env var.
+3. JWT token (HS256, 1-day expiry) stored in HTTP-only cookie `admin_session`.
+4. Middleware validates JWT on every `/admin/*` request (except `/admin/login`).
+5. Session freshness check: token must be issued after last password reset.
+
+---
+
+## 4. Database Models
+
+### 4.1 Project
+| Field | Type | Description |
+|---|---|---|
+| title | `{ en, ar, de }` | Localized title |
+| description | `{ en, ar, de }` | Localized description (HTML) |
+| slug | String (unique) | URL-friendly identifier |
+| tech_stack | [String] | Technologies used |
+| image | String | Cover image URL |
+| repo_url | String | GitHub repository link |
+| live_url | String | Live demo link |
+| isPinned | Boolean | Pin to top of list |
+| order | Number | Display order |
+
+### 4.2 Skill
+| Field | Type | Description |
+|---|---|---|
+| name | `{ en, ar, de }` | Localized name |
+| description | `{ en, ar, de }` | Localized description |
+| image | String | Skill icon/image |
+| proficiency | Number (0-100) | Proficiency percentage |
+| category | String | Skill category |
+| isPinned | Boolean | Pin to top |
+| order | Number | Display order |
+
+### 4.3 BlogPost
+| Field | Type | Description |
+|---|---|---|
+| title | `{ en, ar, de }` | Localized title |
+| content | `{ en, ar, de }` | Localized content (HTML) |
+| slug | String (unique) | URL-friendly identifier |
+| tags | [String] | Post tags |
+| coverImage | String | Cover image URL |
+| published | Boolean | Published state |
+| isPinned | Boolean | Pin to top |
+| order | Number | Display order |
+
+### 4.4 Service
+| Field | Type | Description |
+|---|---|---|
+| title | `{ en, ar, de }` | Localized title |
+| description | `{ en, ar, de }` | Localized description |
+| icon | String | Icon identifier |
+| isPinned | Boolean | Pin to top |
+| order | Number | Display order |
+
+### 4.5 SiteConfig
+| Field | Type | Description |
+|---|---|---|
+| section | String (unique) | Config section key (hero, about, global, security, social) |
+| content | Mixed | Flexible JSON content per section |
+
+### 4.6 ContactLog
+| Field | Type | Description |
+|---|---|---|
+| name | String | Sender name |
+| email | String | Sender email |
+| message | String | Message content |
+| ip | String | Sender IP |
+| isRead | Boolean | Read status |
+
+---
+
+## 5. Features
+
+### 5.1 Public Website
+
+#### Homepage (`/[locale]`)
+- Hero section with animated text and 3D Three.js particle background
+- Services showcase section
+- Featured projects with SpotlightCard hover effects
+- Skills display with proficiency bars
+- Contact form with validation (Zod) and rate limiting
+- Cookie consent banner
+
+#### About Page (`/[locale]/about`)
+- Profile hero with image
+- Personal details and introduction
+- Philosophy section with 3D component
+- Experience timeline
+
+#### Blog (`/[locale]/blog`)
+- Blog listing with search functionality
+- Individual post pages (`/[locale]/blog/[slug]`)
+- Rich HTML content rendering with sanitization (DOMPurify)
+
+#### Projects (`/[locale]/projects/[slug]`)
+- Individual project detail pages
+- Technology stack display
+- Links to repository and live demo
+
+#### Cross-Cutting
+- Full i18n support (English, Arabic, German)
+- RTL layout support for Arabic
+- Dark/Light theme toggle (default: dark, neon cyan/pink palette)
+- Responsive design (mobile-first)
+- Dynamic sitemap and robots.txt
+- JSON-LD structured data (Person schema)
+- OpenGraph + Twitter card metadata
+- Security headers (HSTS, CSP, X-Frame-Options, etc.)
+
+### 5.2 Admin Dashboard (`/admin`)
+
+#### Authentication
+- Password-only login (no username)
+- Rate limiting: 5 attempts per 15 minutes
+- JWT session with HTTP-only cookie
+
+#### Content Management (7 Tabs)
+1. **Messages** - View/manage contact form submissions, mark as read
+2. **Skills** - CRUD, drag-and-drop reorder, pin/unpin, image upload
+3. **Projects** - CRUD, drag-and-drop reorder, pin/unpin, image upload, tech stack tags
+4. **Services** - CRUD, drag-and-drop reorder, pin/unpin, icon picker
+5. **Blog** - CRUD, Tiptap rich text editor (resizable images, YouTube embeds, tables, font size), publish/unpublish
+6. **About Page** - Hero config, personal details, introduction, philosophy, experience entries
+7. **Settings** - Global config (site title, favicon), social links, password change, backup export/restore
+
+#### AI Integration
+- Google Gemini 2.0 Flash auto-translation
+- When content is saved in one language, automatically translates to the other two
+- Supports text, HTML, and structured object translation
+
+#### Media Management
+- Image upload to server filesystem (`uploads/`)
+- Images served via `/api/uploads/[filename]`
+- Image deletion
+
+#### Data Backup
+- Full database export to JSON
+- Database restore from JSON backup
+
+---
+
+## 6. API Endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET/POST | `/api/admin/blog` | Blog CRUD |
+| GET/PUT/DELETE | `/api/admin/blog/[id]` | Blog item operations |
+| GET/POST | `/api/admin/projects` | Projects CRUD |
+| GET/PUT/DELETE | `/api/admin/projects/[id]` | Project item operations |
+| GET | `/api/uploads/[filename]` | Serve uploaded files |
+
+Server Actions handle all other mutations (skills, services, about, settings, auth, contact, backup).
+
+---
+
+## 7. Environment Variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `MONGODB_URI` | Yes | MongoDB connection string |
+| `ADMIN_SECRET` | Yes | JWT signing secret (HS256) |
+| `ADMIN_PASSWORD` | Yes | Fallback admin password (used on first login) |
+| `ADMIN_EMAIL` | Yes | Admin notification email |
+| `NEXT_PUBLIC_BASE_URL` | Yes | Public base URL for the app |
+| `SMTP_HOST` | No | SMTP server hostname |
+| `SMTP_PORT` | No | SMTP server port |
+| `SMTP_USER` | No | SMTP username |
+| `SMTP_PASS` | No | SMTP password |
+| `GEMINI_API_KEY` | No | Google Gemini API key for AI translation |
+
+---
+
+## 8. Deployment
+
+### Docker (Recommended)
+
+The application is fully containerized with Docker Compose:
+
+```bash
+# 1. Clone the repository
+git clone <repo-url>
+cd portfolio
+
+# 2. Create environment file
+cp .env.example .env
+# Edit .env with your values
+
+# 3. Build and start all services
+docker compose up -d --build
+
+# 4. Access the application
+# App:     http://localhost:3004
+# Admin:   http://localhost:3004/admin
+# MongoDB: localhost:27017
+```
+
+**Services:**
+- `app` - Next.js application (port 3004)
+- `mongodb` - MongoDB database (port 27017)
+
+**Persistent Data:**
+- `mongodb_data` volume - Database files
+- `./uploads` bind mount - Uploaded media files
+
+### Manual Deployment (Alternative)
+
+```bash
+npm install
+npm run build
+npm run start          # or use PM2: pm2 start npm --name "portfolio" -- run start
+```
+
+---
+
+## 9. Security
+
+- Password hashing with bcryptjs
+- JWT (HS256) with 1-day expiry in HTTP-only cookies
+- Rate limiting on login (5 attempts / 15 minutes)
+- In-memory rate limiting on contact form
+- Input sanitization with DOMPurify
+- Security headers: HSTS, X-XSS-Protection, X-Frame-Options, X-Content-Type-Options, CSP, Referrer-Policy
+- `poweredByHeader: false` (hides Next.js version)
+- robots.txt blocks `/admin` and `/api`
+- Admin routes protected by middleware JWT validation
+
+---
+
+## 10. Localization
+
+| Language | Code | Direction | Status |
+|---|---|---|---|
+| English | en | LTR | Default |
+| Arabic | ar | RTL | Full support |
+| German | de | LTR | Full support |
+
+- Static UI translations in `messages/{locale}.json`
+- Dynamic content (projects, blog, skills, etc.) stored with `{ en, ar, de }` fields
+- AI auto-translation via Google Gemini when saving content
+- Content fallback: if localized field is empty, falls back to English
+- Translation script: `npm run translate:messages` for static UI strings
+
+---
+
+## 11. Fonts & Theming
+
+- **Public site:** Cairo (Google Fonts) - Arabic + Latin support
+- **Admin panel:** Geist + Geist Mono
+- **Default theme:** Dark mode with neon aesthetic
+  - Primary: `#00f2ea` (cyan)
+  - Secondary: `#ff0050` (red/pink)
+  - Background: `#050505` (near-black)
+- Light mode available via theme toggle
+
+---
+
+## 12. Port Configuration
+
+| Service | Port | Purpose |
+|---|---|---|
+| Next.js App | 3004 | Web application |
+| MongoDB | 27017 | Database |
