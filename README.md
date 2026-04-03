@@ -44,7 +44,7 @@ MONGO_PASSWORD=your_strong_password_here
 ADMIN_SECRET=your_random_32char_jwt_secret
 ADMIN_PASSWORD=your_admin_password
 ADMIN_EMAIL=your@email.com
-NEXT_PUBLIC_BASE_URL=http://localhost:3004
+NEXT_PUBLIC_BASE_URL=http://localhost
 # Optional:
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
@@ -61,8 +61,8 @@ docker compose up -d --build
 
 ### 3. Open
 
-- **Website**: [http://localhost:3004](http://localhost:3004)
-- **Admin Panel**: [http://localhost:3004/admin](http://localhost:3004/admin)
+- **Website**: [http://localhost](http://localhost)
+- **Admin Panel**: [http://localhost/admin](http://localhost/admin)
 
 ---
 
@@ -95,7 +95,7 @@ docker compose ps
 docker compose logs -f app
 ```
 
-Your site is now live at `http://your-server-ip:3004`
+Your site is now live at `http://your-server-ip`
 
 ---
 
@@ -110,8 +110,8 @@ cp .env.example .env
 docker compose up -d --build
 
 # 3. Open browser
-# App:    http://localhost:3004
-# Admin:  http://localhost:3004/admin
+# App:    http://localhost
+# Admin:  http://localhost/admin
 ```
 
 ---
@@ -132,7 +132,7 @@ cp .env.example .env
 # 4. Run dev server
 npm run dev
 
-# App at http://localhost:3004
+# App at http://localhost
 ```
 
 ---

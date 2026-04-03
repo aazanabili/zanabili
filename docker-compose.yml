@@ -27,7 +27,7 @@ services:
       dockerfile: Dockerfile
     container_name: portfolio-app
     ports:
-      - "3004:3004"
+      - "80:80"
     environment:
       # Database: uses the 'mongodb' service name as hostname (Docker internal DNS)
       - MONGODB_URI=mongodb://${MONGO_USERNAME:-admin}:${MONGO_PASSWORD:-changeme}@mongodb:27017/portfolio?authSource=admin
@@ -36,7 +36,7 @@ services:
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-changeme}
       - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
       # Public URL
-      - NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL:-http://localhost:3004}
+      - NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL:-http://localhost}
       # Email (optional)
       - SMTP_HOST=${SMTP_HOST:-}
       - SMTP_PORT=${SMTP_PORT:-587}

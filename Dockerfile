@@ -44,7 +44,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # The actual values are injected at runtime via docker-compose environment.
 # MONGODB_URI is needed because sitemap.ts imports the DB module at build time.
 # ADMIN_SECRET is needed because session.ts reads it at module evaluation.
-ARG NEXT_PUBLIC_BASE_URL=http://localhost:3004
+ARG NEXT_PUBLIC_BASE_URL=http://localhost
 ENV NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL}
 ENV MONGODB_URI="mongodb://placeholder:placeholder@localhost:27017/placeholder?authSource=admin"
 ENV ADMIN_SECRET="build-time-placeholder-secret-not-used-at-runtime"
@@ -83,10 +83,10 @@ RUN mkdir -p /app/uploads && chown nextjs:nodejs /app/uploads
 USER nextjs
 
 # Expose the application port
-EXPOSE 3004
+EXPOSE 80
 
 # Set the port environment variable
-ENV PORT=3004
+ENV PORT=80
 ENV HOSTNAME="0.0.0.0"
 
 # Start the standalone server

@@ -290,13 +290,13 @@ cp .env.example .env
 docker compose up -d --build
 
 # 4. Access the application
-# App:     http://localhost:3004
-# Admin:   http://localhost:3004/admin
+# App:     http://localhost
+# Admin:   http://localhost/admin
 # MongoDB: localhost:27017
 ```
 
 **Services:**
-- `app` - Next.js application (port 3004)
+- `app` - Next.js application (port 80)
 - `mongodb` - MongoDB database (port 27017)
 
 **Persistent Data:**
@@ -359,5 +359,5 @@ npm run start          # or use PM2: pm2 start npm --name "portfolio" -- run sta
 
 | Service | Port | Purpose |
 |---|---|---|
-| Next.js App | 3004 | Web application |
+| Next.js App | 80 | Web application |
 | MongoDB | 27017 | Database |
