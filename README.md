@@ -19,6 +19,7 @@ A modern, full-stack multilingual Portfolio and Blog application built with **Ne
 - **3D Visuals**: Interactive Three.js backgrounds and hero sections.
 - **Security**: JWT auth, rate limiting, security headers, input sanitization.
 - **Docker**: Full containerization with Docker Compose (app + MongoDB).
+- **Deploy Script**: One-command deployment and updates via `deploy.sh`.
 
 ---
 
@@ -56,7 +57,8 @@ GEMINI_API_KEY=your_gemini_api_key
 ### 2. Build and Start
 
 ```bash
-docker compose up -d --build
+chmod +x deploy.sh
+./deploy.sh
 ```
 
 ### 3. Open
@@ -81,21 +83,52 @@ curl -fsSL https://get.docker.com | sh
 sudo usermod -aG docker $USER
 # Log out and back in for group changes to take effect
 
-# 4. Go to project and configure
+# 4. Go to project and deploy
 cd portfolio
-cp .env.example .env
+chmod +x deploy.sh
+./deploy.sh
+# First run: creates .env from template, tells you to edit it
 nano .env   # Fill in your production values
             # Set NEXT_PUBLIC_BASE_URL=https://your-domain.com
-
-# 5. Build and start
-docker compose up -d --build
-
-# 6. Verify everything is running
-docker compose ps
-docker compose logs -f app
+./deploy.sh
+# Second run: validates .env, builds, and starts everything
 ```
 
 Your site is now live at `http://your-server-ip`
+
+### Update on Server
+
+After pushing new code, just SSH in and run:
+
+```bash
+cd portfolio
+./deploy.sh            # pulls latest code, rebuilds, restarts
+```
+
+---
+
+## deploy.sh Commands
+
+The `deploy.sh` script handles deployment, updates, and maintenance:
+
+| Command | What it does |
+|---|---|
+| `./deploy.sh` | Deploy or update (pull code + build + start) |
+| `./deploy.sh --rebuild` | Force full rebuild without Docker cache |
+| `./deploy.sh --down` | Stop all containers |
+| `./deploy.sh --logs` | Show live logs (Ctrl+C to exit) |
+| `./deploy.sh --status` | Show container status + last 20 log lines |
+| `./deploy.sh --backup` | Backup database to timestamped `.gz` file |
+| `./deploy.sh --restore backup.gz` | Restore database from a backup file |
+
+What `./deploy.sh` does on each run:
+1. Checks Docker is installed
+2. Creates `.env` from template if missing (and stops for you to edit it)
+3. Validates that default passwords have been changed
+4. Pulls latest code from git (if repo, and no uncommitted changes)
+5. Builds the Docker image
+6. Starts all services (waits for MongoDB health check)
+7. Verifies the app is responding
 
 ---
 
@@ -104,12 +137,12 @@ Your site is now live at `http://your-server-ip`
 ```bash
 # 1. Create env file
 cp .env.example .env
-# Edit .env (defaults work for basic local testing)
+# Edit .env with your values
 
-# 2. Build and start
-docker compose up -d --build
+# 2. Deploy
+chmod +x deploy.sh
+./deploy.sh
 
-# 3. Open browser
 # App:    http://localhost
 # Admin:  http://localhost/admin
 ```
@@ -151,8 +184,6 @@ npm run dev
 | **Check status** | `docker compose ps` |
 | **Enter app container** | `docker exec -it portfolio-app sh` |
 | **Enter MongoDB shell** | `docker exec -it portfolio-mongodb mongosh -u admin -p` |
-| **Backup database** | `docker exec portfolio-mongodb mongodump --archive --gzip -u admin -p yourpass --authenticationDatabase admin > backup.gz` |
-| **Restore database** | `docker exec -i portfolio-mongodb mongorestore --archive --gzip -u admin -p yourpass --authenticationDatabase admin < backup.gz` |
 
 ---
 
@@ -176,6 +207,7 @@ portfolio/
 │   └── middleware.ts           # Auth guard + i18n routing
 ├── messages/                   # Translation files (en, ar, de)
 ├── uploads/                    # User-uploaded media (Docker volume)
+├── deploy.sh                   # One-command deploy and update script
 ├── Dockerfile                  # Multi-stage build
 ├── docker-compose.yml          # Full stack (app + MongoDB)
 ├── .env.example                # Environment variable template
