@@ -9,7 +9,7 @@ export async function NavbarContainer() {
     // Fallback logic: Localized -> English -> Default
     const siteTitle = config?.content?.siteTitle?.[locale] ||
         config?.content?.siteTitle?.['en'] ||
-        "Zanabili.work";
+        "Zanabili.dev";
 
     return <Navbar siteTitle={siteTitle} />;
 }

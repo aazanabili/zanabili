@@ -4,7 +4,7 @@
 
 **Version:** 0.1.0
 **Last Updated:** 2026-04-03
-**Domain:** my.zanabili.work
+**Domain:** my.zanabili.dev
 **Status:** Production
 
 ---

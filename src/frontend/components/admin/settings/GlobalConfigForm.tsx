@@ -134,7 +134,7 @@ export function GlobalConfigForm() {
                                     id="siteTitle-en"
                                     value={content.siteTitle.en}
                                     onChange={(e) => handleChange('en', e.target.value)}
-                                    placeholder="Zanabili.work"
+                                    placeholder="Zanabili.dev"
                                 />
                                 <p className="text-sm text-muted-foreground mt-1">
                                     Displayed in Navbar and Footer.
@@ -149,7 +149,7 @@ export function GlobalConfigForm() {
                                     id="siteTitle-ar"
                                     value={content.siteTitle.ar}
                                     onChange={(e) => handleChange('ar', e.target.value)}
-                                    placeholder="Zanabili.work"
+                                    placeholder="Zanabili.dev"
                                 />
                             </div>
                         </TabsContent>
@@ -161,7 +161,7 @@ export function GlobalConfigForm() {
                                     id="siteTitle-de"
                                     value={content.siteTitle.de}
                                     onChange={(e) => handleChange('de', e.target.value)}
-                                    placeholder="Zanabili.work"
+                                    placeholder="Zanabili.dev"
                                 />
                             </div>
                         </TabsContent>

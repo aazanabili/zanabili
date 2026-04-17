@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://my.zanabili.work"),
+    metadataBase: new URL("https://my.zanabili.dev"),
     title: "Portfolio Admin",
     robots: {
         index: false,

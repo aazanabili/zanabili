@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/frontend/components/ThemeToggle";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
-export function Navbar({ siteTitle = "Zanabili.work" }: { siteTitle?: string }) {
+export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
     const t = useTranslations("Navigation");
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);

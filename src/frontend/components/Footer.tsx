@@ -13,7 +13,7 @@ export async function Footer() {
     const links = socialConfig?.content || {};
     const siteTitle = globalConfig?.content?.siteTitle?.[locale] ||
         globalConfig?.content?.siteTitle?.['en'] ||
-        "Zanabili.work";
+        "Zanabili.dev";
 
     return (
         <footer className="w-full border-t border-border/40 py-8 md:py-12 bg-background/80 backdrop-blur-md">

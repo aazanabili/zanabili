@@ -22,10 +22,10 @@ export async function generateMetadata() {
   const ogImage = config?.content?.ogImage || favicon; // Fallback to favicon if no specific OG image
 
   return {
-    metadataBase: new URL("https://my.zanabili.work"),
+    metadataBase: new URL("https://my.zanabili.dev"),
     title: {
-      template: '%s | Zanabili.work',
-      default: 'Zanabili.work - Senior Full Stack Engineer',
+      template: '%s | Zanabili.dev',
+      default: 'Zanabili.dev - Senior Full Stack Engineer',
     },
     description: "Senior Full Stack Engineer Portfolio specializing in modern web applications, AI integration, and cloud architecture.",
     icons: {
@@ -34,7 +34,7 @@ export async function generateMetadata() {
       apple: favicon,
     },
     openGraph: {
-      title: "Zanabili.work - Senior Full Stack Engineer",
+      title: "Zanabili.dev - Senior Full Stack Engineer",
       description: "Building modern web applications with cutting-edge technology.",
       images: [
         {
@@ -46,11 +46,11 @@ export async function generateMetadata() {
       ],
       type: "website",
       locale: "en_US",
-      siteName: "Zanabili.work",
+      siteName: "Zanabili.dev",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Zanabili.work",
+      title: "Zanabili.dev",
       description: "Senior Full Stack Engineer Portfolio",
       images: [ogImage],
     },
@@ -77,13 +77,13 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Zanabili",
-    "url": "https://my.zanabili.work",
+    "url": "https://my.zanabili.dev",
     "sameAs": [
       "https://github.com/zanabili",
       "https://linkedin.com/in/zanabili"
     ],
     "jobTitle": "Senior Full Stack Engineer",
-    "email": "info@my.zanabili.work"
+    "email": "info@my.zanabili.dev"
   };
 
   return (

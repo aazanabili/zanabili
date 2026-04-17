@@ -3,7 +3,7 @@ import { getProjects } from '@/backend/actions/projects';
 import { getPosts } from '@/backend/actions/blog';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = 'https://my.zanabili.work';
+    const baseUrl = 'https://my.zanabili.dev';
     const locales = ['en', 'ar', 'de'];
 
     const staticRoutes = [

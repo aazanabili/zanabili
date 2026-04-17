@@ -7,7 +7,7 @@ const nextConfig = {
     // Standalone output: produces a self-contained build for Docker deployment
     // This copies only the necessary files (including node_modules) to .next/standalone
     output: 'standalone' as const,
-    allowedDevOrigins: ["my.zanabili.work", "zanabili.dev", "*.zanabili.dev", "72.61.80.152"],
+    allowedDevOrigins: ["my.zanabili.dev", "zanabili.dev", "*.zanabili.dev", "72.61.80.152"],
     poweredByHeader: false, // Security: Hide Next.js version
     experimental: {
         serverActions: {
