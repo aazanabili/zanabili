@@ -8,6 +8,7 @@
     "title": "Über Mich",
     "description": "Entwickler, Designer und Schöpfer",
     "intro": "Ich bin ein leidenschaftlicher Full-Stack-Entwickler mit einem Gespür für die Entwicklung robuster und skalierbarer Webanwendungen.",
+    "intro_title": "Einführung",
     "philosophy": "Philosophie",
     "philosophyContent": "Ich glaube an das Schreiben von sauberem, wartungsfreundlichem Code und die Lösung realer Probleme durch Technologie.",
     "experience": "Erfahrung",
@@ -37,5 +38,34 @@
       "messageSent": "Nachricht erfolgreich gesendet!",
       "readMore": "Mehr lesen"
     }
+  },
+  "ContactInfo": {
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp",
+    "businessHours": "Öffnungszeiten",
+    "openNow": "Jetzt geöffnet",
+    "closedNow": "Jetzt geschlossen",
+    "closed": "Geschlossen",
+    "chatOnWhatsApp": "Auf WhatsApp schreiben",
+    "callUs": "Anrufen",
+    "days": {
+      "monday": "Montag",
+      "tuesday": "Dienstag",
+      "wednesday": "Mittwoch",
+      "thursday": "Donnerstag",
+      "friday": "Freitag",
+      "saturday": "Samstag",
+      "sunday": "Sonntag"
+    }
+  },
+  "ServicesPage": {
+    "title": "Leistungen & Preise",
+    "subtitle": "IT-Dienstleistungen & Softwareentwicklung",
+    "viewCatalog": "Vollständigen Preiskatalog anzeigen",
+    "terms": "Allgemeine Geschäftsbedingungen",
+    "serviceCol": "Leistung",
+    "detailsCol": "Details",
+    "priceCol": "Erwarteter Preis",
+    "noServices": "Noch keine Leistungen konfiguriert."
   }
 }

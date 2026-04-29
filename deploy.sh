@@ -63,22 +63,40 @@ if [ "$1" == "--status" ]; then
     exit 0
 fi
 
-# -- Backup database --
+# -- Backup database and files --
 if [ "$1" == "--backup" ]; then
-    BACKUP_FILE="backup_$(date +%Y%m%d_%H%M%S).gz"
-    info "Backing up database to $BACKUP_FILE..."
+    BACKUP_TIME=$(date +%Y%m%d_%H%M%S)
+    DB_DUMP="mongodb_dump_${BACKUP_TIME}.gz"
+    FINAL_BACKUP="portfolio_backup_${BACKUP_TIME}.tar.gz"
+    
+    info "Starting full backup process..."
 
     # Read mongo credentials from .env
     MONGO_USER=$(grep -E '^MONGO_USERNAME=' .env | cut -d '=' -f2)
     MONGO_PASS=$(grep -E '^MONGO_PASSWORD=' .env | cut -d '=' -f2)
 
+    # 1. Dump Database
+    info "1/3 Backing up database..."
     docker exec portfolio-mongodb mongodump \
         --archive --gzip \
         -u "$MONGO_USER" -p "$MONGO_PASS" \
         --authenticationDatabase admin \
-        > "$BACKUP_FILE"
+        > "$DB_DUMP"
 
-    success "Backup saved: $BACKUP_FILE ($(du -h "$BACKUP_FILE" | cut -f1))"
+    # 2. Create archive
+    info "2/3 Bundling files into $FINAL_BACKUP..."
+    tar -czf "$FINAL_BACKUP" \
+        "$DB_DUMP" \
+        uploads/ \
+        .env \
+        docker-compose.yml \
+        deploy.sh 2>/dev/null || true
+
+    # 3. Cleanup DB dump
+    info "3/3 Cleaning up temporary files..."
+    rm -f "$DB_DUMP"
+
+    success "Full backup completed: $FINAL_BACKUP ($(du -h "$FINAL_BACKUP" | cut -f1))"
     exit 0
 fi
 

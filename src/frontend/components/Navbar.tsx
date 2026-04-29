@@ -17,8 +17,8 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
         { label: t("home"), href: "/" },
         { label: t("about"), href: "/about" },
         { label: t("skills"), href: "/#skills" },
-        { label: t("services"), href: "/#services" },
-        { label: t("projects"), href: "/#projects" },
+        { label: t("services"), href: "/services" },
+        { label: t("projects"), href: "/projects" },
         { label: "Blog", href: "/blog" },
     ];
 

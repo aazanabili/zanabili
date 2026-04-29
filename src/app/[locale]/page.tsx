@@ -12,9 +12,9 @@ import { Button } from "@/frontend/components/ui/button";
 import { ArrowRight, Github, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
-import { ServicesSection } from "@/frontend/components/ServicesSection";
 import { Hero3DContainer } from "@/frontend/components/3d/Hero3DContainer";
 import { HeroHeader } from "@/frontend/components/HeroHeader";
+import { ContactInfoCard } from "@/frontend/components/ContactInfoCard";
 // const HeroGeometry = dynamic(() => import("@/frontend/components/3d/HeroGeometry").then(mod => mod.HeroGeometry), { ssr: false });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -62,79 +62,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* Services Section */}
-      <ServicesSection locale={locale} />
 
-      {/* Projects Section */}
-      <section id="projects" className="w-full py-12 md:py-24 px-4">
-        <div className="container mx-auto">
-          <h2 className="text-3xl font-bold mb-12 text-center">{tCommon('projects')}</h2>
-          <div className="flex flex-wrap justify-center gap-8">
-            {projects.length === 0 ? (
-              <p className="text-center w-full text-muted-foreground">No projects added yet.</p>
-            ) : projects.map((project: any) => {
-              // Localized Title
-              const projectTitle = project.title?.[locale] || project.title?.['en'] || (typeof project.title === 'string' ? project.title : "Project");
-              // Localized Description
-              const projectDesc = project.description?.[locale] || project.description?.['en'] || (typeof project.description === 'string' ? project.description : "No description");
-              const projectSlug = project.slug || project._id;
-
-              return (
-                <SpotlightCard key={project._id} className="flex flex-col h-full w-full md:w-[22rem] lg:w-[24rem] group border border-neutral-200 dark:border-neutral-800">
-                  <Link href={`/${locale}/projects/${projectSlug}`} className="block">
-                    <div className="relative aspect-video w-full overflow-hidden bg-neutral-900">
-                      {/* Project Image */}
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={projectTitle}
-                          className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
-                        />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center text-neutral-700 font-mono">
-                          {projectTitle}
-                        </div>
-                      )}
-                    </div>
-                  </Link>
-                  <div className="p-6 flex flex-col flex-grow">
-                    <Link href={`/${locale}/projects/${projectSlug}`}>
-                      <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{projectTitle}</h3>
-                    </Link>
-                    <div className="relative mb-4 flex-grow h-[100px] overflow-hidden">
-                      <div
-                        className="text-muted-foreground text-sm prose dark:prose-invert max-w-none"
-                        dangerouslySetInnerHTML={{ __html: projectDesc }}
-                      />
-                      {/* Fade out effect */}
-                      <div className="absolute bottom-0 left-0 w-full h-8 bg-gradient-to-t from-white dark:from-neutral-950 to-transparent pointer-events-none" />
-                    </div>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tech_stack.map((tech: string) => (
-                        <span key={tech} className="px-2 py-1 bg-neutral-800 rounded text-xs text-neutral-300">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex gap-4 mt-auto">
-                      {project.repo_url && (
-                        <a href={project.repo_url} target="_blank" className="flex items-center gap-2 hover:text-primary">
-                          <Github size={16} /> Code
-                        </a>
-                      )}
-                      {project.live_url && (
-                        <a href={project.live_url} target="_blank" className="flex items-center gap-2 hover:text-primary">
-                          <ExternalLink size={16} /> Live
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </SpotlightCard>
-              )
-            })}
-          </div>
-        </div>
-      </section>
 
       {/* Skills Section */}
       <section id="skills" className="w-full py-12 md:py-24 px-4 bg-neutral-100/50 dark:bg-neutral-950/50">
@@ -181,8 +109,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* Contact Section */}
       <section id="contact" className="w-full py-12 md:py-24 px-4">
-        <div className="container mx-auto flex flex-col items-center">
-          <ContactForm />
+        <div className="container mx-auto">
+          <h2 className="text-3xl font-bold mb-12 text-center">{tCommon('contact')}</h2>
+          <div className="flex flex-col md:flex-row gap-8 justify-center items-start">
+            <ContactInfoCard />
+            <ContactForm />
+          </div>
         </div>
       </section>
 

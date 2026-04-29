@@ -2,9 +2,11 @@ import { MetadataRoute } from 'next';
 import { getProjects } from '@/backend/actions/projects';
 import { getPosts } from '@/backend/actions/blog';
 
+export const revalidate = 3600; // Revalidate sitemap every hour
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = 'https://my.zanabili.dev';
-    const locales = ['en', 'ar', 'de'];
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://my.zanabili.dev';
+    const locales = ['en', 'ar', 'de'] as const;
 
     const staticRoutes = [
         '',
@@ -12,9 +14,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/projects',
         '/blog',
         '/services',
-        '/skills',
-        '/contact',
     ];
+
+    // Build alternates map: each locale URL points to others
+    function buildAlternates(path: string) {
+        return {
+            languages: Object.fromEntries(
+                locales.map((loc) => [loc, `${baseUrl}/${loc}${path}`])
+            ) as Record<string, string>,
+        };
+    }
 
     try {
         const projects = await getProjects();
@@ -30,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                     lastModified: new Date(),
                     changeFrequency: 'weekly',
                     priority: route === '' ? 1.0 : 0.8,
+                    alternates: buildAlternates(route),
                 });
             });
         });
@@ -38,14 +48,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         projects.forEach((project: any) => {
             if (!project.slug) return;
-            // Encode slug to handle Arabic or special characters
             const encodedSlug = encodeURIComponent(project.slug);
+            const projectPath = `/projects/${encodedSlug}`;
             locales.forEach((locale) => {
                 sitemapEntries.push({
-                    url: `${baseUrl}/${locale}/projects/${encodedSlug}`,
+                    url: `${baseUrl}/${locale}${projectPath}`,
                     lastModified: new Date(project.updatedAt || project.createdAt || new Date()),
                     changeFrequency: 'monthly',
                     priority: 0.7,
+                    alternates: buildAlternates(projectPath),
                 });
             });
         });
@@ -55,25 +66,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         posts.forEach((post: any) => {
             if (!post.slug) return;
             const encodedSlug = encodeURIComponent(post.slug);
+            const postPath = `/blog/${encodedSlug}`;
             locales.forEach((locale) => {
                 sitemapEntries.push({
-                    url: `${baseUrl}/${locale}/blog/${encodedSlug}`,
+                    url: `${baseUrl}/${locale}${postPath}`,
                     lastModified: new Date(post.updatedAt || post.createdAt || new Date()),
                     changeFrequency: 'weekly',
                     priority: 0.9,
+                    alternates: buildAlternates(postPath),
                 });
             });
         });
 
         return sitemapEntries;
     } catch (error) {
-        console.error("Sitemap generation error:", error);
-        // Fallback for static routes
-        return staticRoutes.flatMap(route =>
-            locales.map(locale => ({
+        console.error('Sitemap generation error:', error);
+        // Fallback: static routes only, no DB dependency
+        return staticRoutes.flatMap((route) =>
+            locales.map((locale) => ({
                 url: `${baseUrl}/${locale}${route}`,
                 lastModified: new Date(),
-                priority: route === '' ? 1.0 : 0.8
+                changeFrequency: 'weekly' as const,
+                priority: route === '' ? 1.0 : 0.8,
+                alternates: buildAlternates(route),
             }))
         );
     }

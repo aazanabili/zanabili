@@ -2,11 +2,13 @@ import { getTranslations } from "next-intl/server";
 import { SpotlightCard } from "./SpotlightCard";
 import { IconMap } from "@/frontend/constants/icons";
 import { getServices } from "@/backend/actions/services";
-import { Code } from "lucide-react";
+import { Code, ArrowRight } from "lucide-react";
+import { Link } from "@/localization/navigation";
 
 export async function ServicesSection({ locale }: { locale: string }) {
     const t = await getTranslations({ locale, namespace: "Services" });
     const tHome = await getTranslations({ locale, namespace: "HomePage" });
+    const tSvc = await getTranslations({ locale, namespace: "ServicesPage" });
 
     // Fetch from DB
     let dbServices = [];
@@ -72,6 +74,17 @@ export async function ServicesSection({ locale }: { locale: string }) {
                             </SpotlightCard>
                         );
                     })}
+                </div>
+
+                {/* CTA to full catalog */}
+                <div className="flex justify-center mt-12">
+                    <Link
+                        href="/services"
+                        className="inline-flex items-center gap-2 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,242,234,0.3)]"
+                    >
+                        {tSvc("viewCatalog")}
+                        <ArrowRight className="h-4 w-4" />
+                    </Link>
                 </div>
             </div>
         </section>

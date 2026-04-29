@@ -14,6 +14,8 @@ import { GlobalConfigForm } from "@/frontend/components/admin/settings/GlobalCon
 import { SocialLinksForm } from "@/frontend/components/admin/shared/SocialLinksForm";
 import { BlogManager } from "@/frontend/components/admin/blog/BlogManager";
 import { ServicesManager } from "@/frontend/components/admin/services/ServicesManager";
+import { ServiceCatalogManager } from "@/frontend/components/admin/services/ServiceCatalogManager";
+import { CatalogMetaForm } from "@/frontend/components/admin/services/CatalogMetaForm";
 import { AboutManager } from "@/frontend/components/admin/about/AboutManager";
 import { getPosts } from "@/backend/actions/blog";
 import { logoutAdmin } from "@/backend/actions/auth";
@@ -21,6 +23,7 @@ import { toggleReadStatus, deleteMessage } from "@/backend/actions/messages";
 import { ThemeToggle } from "@/frontend/components/ThemeToggle";
 import { ChangePasswordForm } from "@/frontend/components/admin/security/ChangePasswordForm";
 import { BackupManager } from "@/frontend/components/admin/settings/BackupManager";
+import { ContactInfoForm } from "@/frontend/components/admin/settings/ContactInfoForm";
 import { DeleteConfirmDialog } from "@/frontend/components/admin/shared/DeleteConfirmDialog";
 
 interface AdminDashboardClientProps {
@@ -30,6 +33,8 @@ interface AdminDashboardClientProps {
     initialPosts: any[];
     initialServices: any[];
     initialAboutConfig: any;
+    initialCatalog: any;
+    initialCatalogMeta: any;
 }
 
 export function AdminDashboardClient({
@@ -38,7 +43,9 @@ export function AdminDashboardClient({
     initialProjects,
     initialPosts,
     initialServices,
-    initialAboutConfig
+    initialAboutConfig,
+    initialCatalog,
+    initialCatalogMeta,
 }: AdminDashboardClientProps) {
     const router = useRouter();
     const [messages, setMessages] = useState(initialMessages);
@@ -139,6 +146,7 @@ export function AdminDashboardClient({
                     <TabsTrigger value="skills">Skills</TabsTrigger>
                     <TabsTrigger value="projects">Projects</TabsTrigger>
                     <TabsTrigger value="services">Services</TabsTrigger>
+                    <TabsTrigger value="catalog">Catalog</TabsTrigger>
                     <TabsTrigger value="blog">Blog</TabsTrigger>
                     <TabsTrigger value="about">About Page</TabsTrigger>
                     <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -171,6 +179,10 @@ export function AdminDashboardClient({
                     <ServicesManager initialServices={services} />
                 </TabsContent>
 
+                <TabsContent value="catalog" className="space-y-4">
+                    <ServiceCatalogManager initialCategories={initialCatalog?.categories || []} />
+                </TabsContent>
+
                 <TabsContent value="blog" className="space-y-4">
                     <BlogManager posts={posts} />
                 </TabsContent>
@@ -184,7 +196,9 @@ export function AdminDashboardClient({
                         <GlobalConfigForm />
                         <SiteConfigForm />
                         <SocialLinksForm />
+                        <ContactInfoForm />
                         <ChangePasswordForm />
+                        <CatalogMetaForm initialMeta={initialCatalogMeta || {}} />
                         <div className="md:col-span-2">
                             <BackupManager />
                         </div>

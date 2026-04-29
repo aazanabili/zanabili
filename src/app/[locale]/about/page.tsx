@@ -2,98 +2,153 @@ import { getTranslations } from "next-intl/server";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { getSiteConfig } from "@/backend/actions/site-config";
-import { ExperienceTimeline } from "@/frontend/components/about/ExperienceTimeline";
-import { SectionWrapper } from "@/frontend/components/about/SectionWrapper";
 import { ProfileHero } from "@/frontend/components/about/ProfileHero";
-import { PersonalDetails } from "@/frontend/components/about/PersonalDetails";
 import { sanitize } from "@/frontend/lib/sanitize";
+import { User, Lightbulb, Briefcase } from "lucide-react";
+import type { Metadata } from "next";
 
-// Helper to get localized string or fallback
+// ── helpers ────────────────────────────────────────────────────────────────
 const getLoc = (content: any, key: string, locale: string, fallback: string) => {
-    if (content[key] && typeof content[key] === 'object') {
-        return content[key][locale] || content[key]['en'] || fallback;
+    if (content[key] && typeof content[key] === "object") {
+        return content[key][locale] || content[key]["en"] || fallback;
     }
-    return fallback;
+    return typeof content[key] === "string" ? content[key] : fallback;
 };
 
+/** Convert raw -------  separators → <hr>, and unwrap <strong> wrapping entire <p> */
+function formatContent(html: string): string {
+    return html
+        // replace any <p> that contains only dashes (---…) with a visual divider
+        .replace(/<p[^>]*>\s*-{3,}\s*<\/p>/gi, '<hr class="about-divider">')
+        // also plain text dash lines not wrapped in <p>
+        .replace(/^\s*-{3,}\s*$/gm, '<hr class="about-divider">')
+        // remove <strong> wrapping but keep text — makes fonts uniform
+        // We keep <strong> but let CSS handle it as medium weight
+        ;
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const t = await getTranslations({ locale, namespace: "AboutPage" });
+    return { title: t("title") };
+}
+
+// ── page ───────────────────────────────────────────────────────────────────
 export default async function About({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "AboutPage" });
 
-    // Fetch from DB
-    const config = await getSiteConfig("about");
+    const config  = await getSiteConfig("about");
     const content = config?.content || {};
 
-    // Localized content helpers
-    const userName = getLoc(content, "userName", locale, "Zanabili");
-    const userDescription = getLoc(content, "userDescription", locale, t("description") || "Developer, Designer, and Creator");
-    const intro = getLoc(content, "intro", locale, t("intro"));
-    const philosophyTitle = getLoc(content, "philosophy", locale, t("philosophy"));
-    const philosophyContent = getLoc(content, "philosophyContent", locale, t("philosophyContent"));
-    const experienceTitle = getLoc(content, "experience", locale, t("experience"));
-    const experienceContent = getLoc(content, "experienceContent", locale, t("experienceContent"));
+    const userName           = getLoc(content, "userName",           locale, "Zanabili");
+    const userDescription    = getLoc(content, "userDescription",    locale, t("description"));
+    const intro              = getLoc(content, "intro",              locale, t("intro"));
+    const philosophyTitle    = getLoc(content, "philosophy",         locale, t("philosophy"));
+    const philosophyContent  = getLoc(content, "philosophyContent",  locale, t("philosophyContent"));
+    const experienceTitle    = getLoc(content, "experience",         locale, t("experience"));
+    const experienceContent  = getLoc(content, "experienceContent",  locale, t("experienceContent"));
+
+    const introTitle = t("intro_title");      // "Introduction" localized
+    const isRtl = locale === "ar";
 
     return (
-        <main className="flex min-h-screen flex-col bg-transparent selection:bg-primary/20">
+        <main
+            className="flex min-h-screen flex-col bg-transparent"
+            dir={isRtl ? "rtl" : "ltr"}
+        >
             <NavbarContainer />
 
-            <div className="flex-1">
-                <div className="container mx-auto px-4 py-12 lg:py-24">
-                    <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
+            {/* ── Hero banner ── */}
+            <section className="relative overflow-hidden pt-28 pb-12 md:pt-36 md:pb-16">
+                {/* decorative blobs */}
+                <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-primary/5 blur-3xl" />
+                <div className="pointer-events-none absolute top-20 right-0 w-72 h-72 rounded-full bg-secondary/5 blur-3xl" />
 
-                        {/* Sticky Sidebar (Left) */}
-                        <div className="w-full lg:w-1/3 lg:sticky lg:top-32 order-1 lg:order-1">
-                            <div className="relative group">
-                                <div className="absolute -inset-4 bg-primary/20 rounded-full blur-3xl opacity-50 animate-pulse"></div>
-                                <ProfileHero profileImage={content.profileImage} />
-                                <PersonalDetails userName={userName} userDescription={userDescription} />
+                <div className="container mx-auto px-4">
+                    <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+
+                        {/* ── Left / Profile ── */}
+                        <div className="w-full lg:w-2/5 flex flex-col items-center lg:items-start">
+                            <ProfileHero profileImage={content.profileImage} />
+
+                            {/* Name + description under photo */}
+                            <div className="text-center lg:text-start mt-2">
+                                <h1 className="text-4xl md:text-5xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary via-foreground to-secondary leading-tight">
+                                    {userName}
+                                </h1>
+                                <div className="h-1 w-20 rounded-full bg-gradient-to-r from-primary to-secondary mt-3 mx-auto lg:mx-0" />
+                                <div
+                                    className="mt-4 text-muted-foreground text-lg leading-relaxed max-w-sm"
+                                    dangerouslySetInnerHTML={{ __html: sanitize(userDescription) }}
+                                />
                             </div>
                         </div>
 
-                        {/* Scrollable Content (Right) */}
-                        <div className="w-full lg:w-2/3 order-2 lg:order-2 space-y-12 lg:space-y-20">
-                            {/* Sections */}
-                            <div className="flex flex-col gap-0 border-l border-border/20 pl-0 md:pl-8">
-                                {/* 1. Introduction */}
-                                <SectionWrapper
-                                    id="intro"
-                                    title="Introduction"
-                                    icon={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>}
-                                    color="green"
-                                    delay={0.1}
-                                >
-                                    <div
-                                        className="max-w-none text-black dark:text-foreground font-semibold leading-relaxed"
-                                        dangerouslySetInnerHTML={{ __html: sanitize(intro) }}
-                                    />
-                                </SectionWrapper>
-
-                                {/* 2. Philosophy */}
-                                <SectionWrapper
-                                    id="philosophy"
-                                    title={philosophyTitle}
-                                    icon={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg>}
-                                    color="blue"
-                                    delay={0.2}
-                                >
-                                    <ExperienceTimeline content={sanitize(philosophyContent)} />
-                                </SectionWrapper>
-
-                                {/* 3. Experience */}
-                                <SectionWrapper
-                                    id="experience"
-                                    title={experienceTitle}
-                                    icon={<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>}
-                                    color="purple"
-                                    delay={0.3}
-                                >
-                                    <ExperienceTimeline content={sanitize(experienceContent)} />
-                                </SectionWrapper>
+                        {/* ── Right / Quick intro card ── */}
+                        <div className="w-full lg:w-3/5">
+                            <div className="relative rounded-2xl border border-border/50 bg-card/60 backdrop-blur-md p-8 shadow-xl hover:border-primary/30 transition-colors duration-500">
+                                <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 pointer-events-none" />
+                                <div className="flex items-center gap-3 mb-5">
+                                    <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 text-primary">
+                                        <User className="h-5 w-5" />
+                                    </span>
+                                    <h2 className="text-xl font-bold text-foreground">{introTitle}</h2>
+                                </div>
+                                <div
+                                    className="about-content"
+                                    dangerouslySetInnerHTML={{ __html: sanitize(formatContent(intro)) }}
+                                />
                             </div>
                         </div>
                     </div>
                 </div>
+            </section>
+
+            {/* ── Divider ── */}
+            <div className="container mx-auto px-4">
+                <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
             </div>
+
+            {/* ── Sections: Philosophy + Experience ── */}
+            <section className="container mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-8">
+
+                {/* Philosophy */}
+                <div className="group relative rounded-2xl border border-border/40 bg-card/50 backdrop-blur-md p-8 hover:border-primary/30 hover:shadow-primary/5 hover:shadow-xl transition-all duration-500">
+                    <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-primary/8 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="flex items-center gap-3 mb-6">
+                        <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 text-primary shrink-0">
+                            <Lightbulb className="h-5 w-5" />
+                        </span>
+                        <h2 className="text-xl font-bold text-foreground">{philosophyTitle}</h2>
+                    </div>
+                    <div
+                        className="about-content"
+                        dangerouslySetInnerHTML={{ __html: sanitize(formatContent(philosophyContent)) }}
+                    />
+                </div>
+
+                {/* Experience */}
+                <div className="group relative rounded-2xl border border-border/40 bg-card/50 backdrop-blur-md p-8 hover:border-secondary/30 hover:shadow-secondary/5 hover:shadow-xl transition-all duration-500">
+                    <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-secondary/8 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="flex items-center gap-3 mb-6">
+                        <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/10 border border-secondary/20 text-secondary shrink-0">
+                            <Briefcase className="h-5 w-5" />
+                        </span>
+                        <h2 className="text-xl font-bold text-foreground">{experienceTitle}</h2>
+                    </div>
+                    <div
+                        className="about-content"
+                        dangerouslySetInnerHTML={{ __html: sanitize(formatContent(experienceContent)) }}
+                    />
+                </div>
+
+            </section>
+
             <Footer />
         </main>
     );

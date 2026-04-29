@@ -223,3 +223,48 @@
 .tox-dialog-wrap__backdrop {
   pointer-events: auto !important;
 }
+
+/* ── About page content ─────────────────────────────────────────────────── */
+/* Unified body text — matches the Introduction card style exactly */
+.about-content {
+  font-size: 1rem;           /* same as base / Introduction */
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+
+/* Every paragraph: comfortable spacing, no size variation */
+.about-content p {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+/* <strong> / <b>: slightly brighter, NOT bold-heavy */
+.about-content strong,
+.about-content b {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* Visual separator replacing ------- text */
+.about-content hr.about-divider,
+hr.about-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.75rem 0;
+  opacity: 0.5;
+}
+
+/* Lists look tidy */
+.about-content ul,
+.about-content ol {
+  padding-inline-start: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.about-content li {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  color: var(--muted-foreground);
+}

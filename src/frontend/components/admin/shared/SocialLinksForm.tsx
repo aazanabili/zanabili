@@ -12,6 +12,7 @@ export function SocialLinksForm() {
     const [links, setLinks] = useState({
         github: "",
         linkedin: "",
+        whatsapp: "",
         email: ""
     });
 
@@ -77,6 +78,16 @@ export function SocialLinksForm() {
                             value={links.linkedin}
                             onChange={(e) => handleChange("linkedin", e.target.value)}
                         />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="whatsapp">WhatsApp Number</Label>
+                        <Input
+                            id="whatsapp"
+                            placeholder="4916397308884 (international digits only)"
+                            value={links.whatsapp}
+                            onChange={(e) => handleChange("whatsapp", e.target.value)}
+                        />
+                        <p className="text-xs text-muted-foreground">Digits only, e.g. 4916397308884</p>
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="email">Email Address</Label>

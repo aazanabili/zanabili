@@ -8,6 +8,7 @@
     "title": "About Me",
     "description": "Developer, Designer, and Creator",
     "intro": "I'm a passionate Full Stack Developer with a knack for building robust and scalable web applications.",
+    "intro_title": "Introduction",
     "philosophy": "Philosophy",
     "philosophyContent": "I believe in writing clean, maintainable code and solving real-world problems through technology.",
     "experience": "Experience",
@@ -37,5 +38,34 @@
       "messageSent": "Message sent successfully!",
       "readMore": "Read More"
     }
+  },
+  "ContactInfo": {
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "businessHours": "Business Hours",
+    "openNow": "Open Now",
+    "closedNow": "Closed Now",
+    "closed": "Closed",
+    "chatOnWhatsApp": "Chat on WhatsApp",
+    "callUs": "Call Us",
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    }
+  },
+  "ServicesPage": {
+    "title": "Services & Pricing",
+    "subtitle": "IT Services & Software Development",
+    "viewCatalog": "View Full Pricing",
+    "terms": "Terms & Conditions",
+    "serviceCol": "Service",
+    "detailsCol": "Details",
+    "priceCol": "Expected Price",
+    "noServices": "No services configured yet."
   }
 }

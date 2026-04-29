@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Code } from "lucide-react";
+import { Github, Linkedin, Mail, Code, MessageCircle } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
 import Link from "next/link";
 import { getSiteConfig } from "@/backend/actions/site-config";
@@ -7,13 +7,15 @@ export async function Footer() {
     const locale = await getLocale();
     const t = await getTranslations('Navigation');
     const tCommon = await getTranslations('Common');
-    const socialConfig = await getSiteConfig("social");
-    const globalConfig = await getSiteConfig("global");
+    const socialConfig  = await getSiteConfig("social");
+    const globalConfig  = await getSiteConfig("global");
 
-    const links = socialConfig?.content || {};
+    const links    = socialConfig?.content || {};
     const siteTitle = globalConfig?.content?.siteTitle?.[locale] ||
         globalConfig?.content?.siteTitle?.['en'] ||
         "Zanabili.dev";
+    const waRaw = (links.whatsapp || "").replace(/\D/g, "");
+    const waUrl = waRaw ? `https://wa.me/${waRaw}` : null;
 
     return (
         <footer className="w-full border-t border-border/40 py-8 md:py-12 bg-background/80 backdrop-blur-md">
@@ -49,6 +51,11 @@ export async function Footer() {
                     {links.email && (
                         <a href={`mailto:${links.email}`} className="hover:text-primary transition-colors">
                             <Mail className="h-5 w-5" />
+                        </a>
+                    )}
+                    {waUrl && (
+                        <a href={waUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors" aria-label="WhatsApp">
+                            <MessageCircle className="h-5 w-5" />
                         </a>
                     )}
                 </div>
