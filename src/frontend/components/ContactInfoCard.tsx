@@ -184,7 +184,7 @@ export async function ContactInfoCard() {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.98] transition-all duration-150 text-white font-semibold py-3 text-sm shadow-md shadow-[#25D366]/20"
+                    className="flex items-center justify-center gap-2 w-full rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.98] transition-all duration-150 text-black font-semibold py-3 text-sm shadow-md shadow-[#25D366]/20"
                 >
                     <MessageCircle className="h-4 w-4" />
                     {t("chatOnWhatsApp")}

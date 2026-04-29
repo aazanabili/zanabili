@@ -88,6 +88,7 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
                     <button
                         className="text-foreground dark:text-white hover:text-primary transition-colors focus:outline-none"
                         onClick={() => setIsOpen(!isOpen)}
+                        aria-label="Toggle menu"
                     >
                         {isOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
                     </button>

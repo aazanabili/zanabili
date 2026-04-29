@@ -39,17 +39,17 @@ export async function Footer() {
 
                 <div className="flex gap-4 text-foreground/70">
                     {links.github && (
-                        <a href={links.github} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
+                        <a href={links.github} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" aria-label="GitHub">
                             <Github className="h-5 w-5" />
                         </a>
                     )}
                     {links.linkedin && (
-                        <a href={links.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
+                        <a href={links.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors" aria-label="LinkedIn">
                             <Linkedin className="h-5 w-5" />
                         </a>
                     )}
                     {links.email && (
-                        <a href={`mailto:${links.email}`} className="hover:text-primary transition-colors">
+                        <a href={`mailto:${links.email}`} className="hover:text-primary transition-colors" aria-label="Email">
                             <Mail className="h-5 w-5" />
                         </a>
                     )}
