@@ -82,7 +82,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <SpotlightCard key={skill._id} className="p-3 flex flex-col items-center justify-center text-center w-32 md:w-36 bg-white/40 dark:bg-neutral-900/40 backdrop-blur-md border-neutral-200 dark:border-neutral-800 hover:border-indigo-500/50 transition-all duration-300">
                   <div className="relative mx-auto w-12 h-12 flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mb-3 shadow-md group-hover:scale-110 transition-transform duration-300 ring-2 ring-neutral-200 dark:ring-neutral-700/50">
                     {skill.image ? (
-                      <img src={skill.image} alt={skillName} className="w-full h-full object-cover" />
+                      <Image src={skill.image} alt={skillName} width={64} height={64} className="w-full h-full object-cover" />
                     ) : (
                       <div className="text-xl font-bold text-neutral-500">{skillName.substring(0, 2)}</div>
                     )}
