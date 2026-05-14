@@ -19,7 +19,8 @@ const cairo = Cairo({
 export async function generateMetadata() {
   const config = await getSiteConfig("global");
   const favicon = config?.content?.favicon || "/favicon.ico";
-  const ogImage = config?.content?.ogImage || favicon; // Fallback to favicon if no specific OG image
+  const ogImageUrl = config?.content?.ogImage
+    || `https://my.zanabili.dev/api/og?title=Zanabili.dev&subtitle=Senior+Full+Stack+Engineer&type=default`;
 
   return {
     metadataBase: new URL("https://my.zanabili.dev"),
@@ -38,7 +39,7 @@ export async function generateMetadata() {
       description: "Building modern web applications with cutting-edge technology.",
       images: [
         {
-          url: ogImage,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: "Zanabili Portfolio Preview",
@@ -52,7 +53,7 @@ export async function generateMetadata() {
       card: "summary_large_image",
       title: "Zanabili.dev",
       description: "Senior Full Stack Engineer Portfolio",
-      images: [ogImage],
+      images: [ogImageUrl],
     },
     verification: {
       google: "x4COlTr196LwDB80eRYRkzfmtwAC8scjEk62yt2E5zg",

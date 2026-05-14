@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { SpotlightCard } from "@/frontend/components/SpotlightCard";
-import { Github, ExternalLink } from "lucide-react";
+import { ProjectCTA } from "@/frontend/components/ProjectCTA";
+import { Github, ExternalLink, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -14,12 +15,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { locale } = await params;
     const tCommon = await getTranslations({ locale, namespace: "Navigation" });
+    const descriptions: Record<string, string> = {
+        en: "Explore my portfolio of full-stack web applications, APIs, and software solutions. Built with modern technologies.",
+        ar: "استعرض مشاريعي في تطوير تطبيقات الويب، واجهات برمجية، وحلول برمجية متكاملة.",
+        de: "Entdecken Sie mein Portfolio mit Full-Stack-Webanwendungen, APIs und Softwarelösungen.",
+    };
     return {
         title: tCommon("projects"),
-        description: tCommon("projects"),
+        description: descriptions[locale] || descriptions.en,
         alternates: {
             canonical: `/${locale}/projects`,
             languages: { en: "/en/projects", ar: "/ar/projects", de: "/de/projects" },
+        },
+        openGraph: {
+            title: tCommon("projects") + " | Zanabili.dev",
+            description: descriptions[locale] || descriptions.en,
+            type: "website",
         },
     };
 }
@@ -113,7 +124,7 @@ export default async function ProjectsPage({
                                                 </span>
                                             ))}
                                         </div>
-                                        <div className="flex gap-4 mt-auto">
+                                        <div className="flex gap-4 mt-auto flex-wrap">
                                             {project.repo_url && (
                                                 <a
                                                     href={project.repo_url}
@@ -134,6 +145,14 @@ export default async function ProjectsPage({
                                                     <ExternalLink size={16} /> Live
                                                 </a>
                                             )}
+                                            <Link
+                                                href={`/${locale}/#contact`}
+                                                className="ms-auto flex items-center gap-1 text-xs font-semibold text-primary/70 hover:text-primary transition-colors"
+                                                id={`project-similar-${project._id}`}
+                                            >
+                                                {locale === 'ar' ? 'أريد مشروعاً مشابهاً' : locale === 'de' ? 'Ähnliches Projekt' : 'Similar project?'}
+                                                <ArrowRight size={12} />
+                                            </Link>
                                         </div>
                                     </div>
                                 </SpotlightCard>
@@ -141,6 +160,7 @@ export default async function ProjectsPage({
                         })
                     )}
                 </div>
+                <ProjectCTA locale={locale} />
             </section>
 
             <Footer />

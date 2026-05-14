@@ -24,6 +24,7 @@ import { ThemeToggle } from "@/frontend/components/ThemeToggle";
 import { ChangePasswordForm } from "@/frontend/components/admin/security/ChangePasswordForm";
 import { BackupManager } from "@/frontend/components/admin/settings/BackupManager";
 import { ContactInfoForm } from "@/frontend/components/admin/settings/ContactInfoForm";
+import { TestimonialsManager } from "@/frontend/components/admin/testimonials/TestimonialsManager";
 import { DeleteConfirmDialog } from "@/frontend/components/admin/shared/DeleteConfirmDialog";
 
 interface AdminDashboardClientProps {
@@ -35,6 +36,7 @@ interface AdminDashboardClientProps {
     initialAboutConfig: any;
     initialCatalog: any;
     initialCatalogMeta: any;
+    initialTestimonials: any[];
 }
 
 export function AdminDashboardClient({
@@ -46,6 +48,7 @@ export function AdminDashboardClient({
     initialAboutConfig,
     initialCatalog,
     initialCatalogMeta,
+    initialTestimonials,
 }: AdminDashboardClientProps) {
     const router = useRouter();
     const [messages, setMessages] = useState(initialMessages);
@@ -148,6 +151,7 @@ export function AdminDashboardClient({
                     <TabsTrigger value="services">Services</TabsTrigger>
                     <TabsTrigger value="catalog">Catalog</TabsTrigger>
                     <TabsTrigger value="blog">Blog</TabsTrigger>
+                    <TabsTrigger value="testimonials">Testimonials</TabsTrigger>
                     <TabsTrigger value="about">About Page</TabsTrigger>
                     <TabsTrigger value="settings">Settings</TabsTrigger>
                 </TabsList>
@@ -185,6 +189,10 @@ export function AdminDashboardClient({
 
                 <TabsContent value="blog" className="space-y-4">
                     <BlogManager posts={posts} />
+                </TabsContent>
+
+                <TabsContent value="testimonials" className="space-y-4">
+                    <TestimonialsManager initialTestimonials={initialTestimonials} />
                 </TabsContent>
 
                 <TabsContent value="about">

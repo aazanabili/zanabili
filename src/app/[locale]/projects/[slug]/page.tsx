@@ -8,10 +8,55 @@ import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { ImageZoomWrapper } from "@/frontend/components/ui/ImageZoomWrapper";
 
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://my.zanabili.dev';
+
 interface Props {
     params: Promise<{ locale: string; slug: string }>;
 }
-//...
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale, slug } = await params;
+    const project = await getProjectBySlug(slug);
+
+    if (!project) return {};
+
+    const lang = locale as 'en' | 'ar' | 'de';
+    const title = project.title[lang] || project.title.en;
+    const rawDesc = project.description[lang] || project.description.en;
+    // Strip HTML tags for meta description
+    const description = rawDesc.replace(/<[^>]+>/g, '').slice(0, 160);
+    const techList = (project.tech_stack || []).join(', ');
+    const ogImage = project.image
+        || `${BASE_URL}/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(techList)}&type=project`;
+
+    return {
+        title: `${title} | Zanabili.dev`,
+        description: description,
+        keywords: project.tech_stack || [],
+        alternates: {
+            canonical: `${BASE_URL}/${locale}/projects/${slug}`,
+            languages: {
+                en: `${BASE_URL}/en/projects/${slug}`,
+                ar: `${BASE_URL}/ar/projects/${slug}`,
+                de: `${BASE_URL}/de/projects/${slug}`,
+            },
+        },
+        openGraph: {
+            title: `${title} | Zanabili.dev`,
+            description: description,
+            type: 'article',
+            url: `${BASE_URL}/${locale}/projects/${slug}`,
+            images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+            siteName: 'Zanabili.dev',
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: `${title} | Zanabili.dev`,
+            description: description,
+            images: [ogImage],
+        },
+    };
+}
 export default async function ProjectDetailPage({ params }: Props) {
     const resolvedParams = await params;
     const { locale, slug } = resolvedParams;
@@ -24,12 +69,33 @@ export default async function ProjectDetailPage({ params }: Props) {
     const lang = locale as 'en' | 'ar' | 'de';
     const title = project.title[lang] || project.title.en;
     const description = project.description[lang] || project.description.en;
-
     const isRtl = locale === 'ar';
+
+    // JSON-LD: CreativeWork schema for this project
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": title,
+        "description": description.replace(/<[^>]+>/g, '').slice(0, 300),
+        "url": `${BASE_URL}/${locale}/projects/${slug}`,
+        "image": project.image || undefined,
+        "creator": {
+            "@type": "Person",
+            "name": "Zanabili",
+            "url": BASE_URL,
+        },
+        "keywords": (project.tech_stack || []).join(', '),
+        ...(project.live_url ? { "mainEntityOfPage": project.live_url } : {}),
+        ...(project.createdAt ? { "dateCreated": new Date(project.createdAt).toISOString() } : {}),
+    };
 
     return (
         <div className="flex min-h-screen flex-col">
             <NavbarContainer />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <main className="flex-grow">
                 <article className="container mx-auto py-12 px-4 md:px-6 max-w-5xl">
                     {/* Back Button */}

@@ -5,6 +5,7 @@ import { getSiteConfig } from "@/backend/actions/site-config";
 import { getMessages } from "@/backend/actions/messages";
 import { getPosts } from "@/backend/actions/blog";
 import { getServiceCatalog, getCatalogMeta } from "@/backend/actions/service-catalog";
+import { getTestimonials } from "@/backend/actions/testimonials";
 import { AdminDashboardClient } from "@/frontend/components/admin/AdminDashboardClient";
 
 export const dynamic = 'force-dynamic';
@@ -18,6 +19,7 @@ export default async function AdminDashboard() {
     const aboutConfig = await getSiteConfig('about');
     const catalog = await getServiceCatalog();
     const catalogMeta = await getCatalogMeta();
+    const testimonials = await getTestimonials().catch(() => []);
 
     return (
         <AdminDashboardClient
@@ -29,6 +31,7 @@ export default async function AdminDashboard() {
             initialAboutConfig={aboutConfig}
             initialCatalog={catalog}
             initialCatalogMeta={catalogMeta}
+            initialTestimonials={testimonials}
         />
     );
 }

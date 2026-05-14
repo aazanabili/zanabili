@@ -5,16 +5,16 @@ import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { SpotlightCard } from "@/frontend/components/SpotlightCard";
 import { CookieConsent } from "@/frontend/components/CookieConsent";
-import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { Button } from "@/frontend/components/ui/button";
-import { ArrowRight, Github, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { Hero3DContainer } from "@/frontend/components/3d/Hero3DContainer";
 import { HeroHeader } from "@/frontend/components/HeroHeader";
 import { ContactInfoCard } from "@/frontend/components/ContactInfoCard";
+
+import { SocialProof } from "@/frontend/components/SocialProof";
+import { TestimonialsSection } from "@/frontend/components/TestimonialsSection";
+import { getTestimonials } from "@/backend/actions/testimonials";
 // const HeroGeometry = dynamic(() => import("@/frontend/components/3d/HeroGeometry").then(mod => mod.HeroGeometry), { ssr: false });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -28,8 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const { skills, projects } = await getPublicData(locale);
+  const { skills } = await getPublicData(locale);
   const heroConfig = await getSiteConfig('hero');
+  const socialProofConfig = await getSiteConfig('social_proof');
+  const testimonials = await getTestimonials({ publishedOnly: true }).catch(() => []);
 
   const t = await getTranslations({ locale, namespace: 'HomePage' });
   const tCommon = await getTranslations({ locale, namespace: 'Navigation' });
@@ -37,6 +39,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Fallback precedence: DB (localized) -> DB (en) -> i18n file
   const heroTitle = heroConfig?.content?.title?.[locale] || heroConfig?.content?.title?.['en'] || t('title');
   const heroSubtitle = heroConfig?.content?.subtitle?.[locale] || heroConfig?.content?.subtitle?.['en'] || t('description');
+  const availabilityStatus = (heroConfig?.content?.availabilityStatus as 'available' | 'busy' | 'limited') || 'available';
+
+  // Social Proof stats — configurable from admin via SiteConfig('social_proof'), with sensible defaults
+  const spContent = socialProofConfig?.content || {};
+  const socialProofStats = [
+    {
+      value: Number(spContent.yearsExperience ?? 5),
+      suffix: "+",
+      label: locale === 'ar' ? 'سنوات خبرة' : locale === 'de' ? 'Jahre Erfahrung' : 'Years of Experience',
+    },
+    {
+      value: Number(spContent.projectsCompleted ?? 30),
+      suffix: "+",
+      label: locale === 'ar' ? 'مشروع مكتمل' : locale === 'de' ? 'Projekte abgeschlossen' : 'Projects Completed',
+    },
+    {
+      value: Number(spContent.clientSatisfaction ?? 98),
+      suffix: "%",
+      label: locale === 'ar' ? 'رضا العملاء' : locale === 'de' ? 'Kundenzufriedenheit' : 'Client Satisfaction',
+    },
+  ];
 
   return (
     <main className="flex min-h-screen flex-col items-center">
@@ -44,8 +67,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* Hero Section */}
       <section id="about" className="w-full relative min-h-[80vh] flex flex-col justify-center items-center overflow-hidden pt-24 md:pt-32">
-        {/* Global Background Handles 3D */}
-
         {/* Abstract Light Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-primary/20 blur-[120px] rounded-full -z-10 opacity-30 animate-pulse"></div>
 
@@ -53,6 +74,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <HeroHeader
             title={heroTitle}
             subtitle={heroSubtitle}
+            availabilityStatus={availabilityStatus}
           />
         </div>
 
@@ -62,7 +84,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-
+      {/* Social Proof Section */}
+      <SocialProof stats={socialProofStats} />
 
       {/* Skills Section */}
       <section id="skills" className="w-full py-12 md:py-24 px-4 bg-neutral-100/50 dark:bg-neutral-950/50">
@@ -106,6 +129,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
       </section>
+
+
+
+      {/* Testimonials Section */}
+      {testimonials.length > 0 && (
+        <TestimonialsSection testimonials={testimonials} locale={locale} />
+      )}
 
       {/* Contact Section */}
       <section id="contact" className="w-full py-12 md:py-24 px-4">

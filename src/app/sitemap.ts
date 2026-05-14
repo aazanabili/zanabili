@@ -37,8 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 sitemapEntries.push({
                     url: `${baseUrl}/${locale}${route}`,
                     lastModified: new Date(),
-                    changeFrequency: 'weekly',
-                    priority: route === '' ? 1.0 : 0.8,
+                    changeFrequency: route === '' ? 'daily' : 'weekly',
+                    priority: route === '' ? 1.0 : 0.75,
                     alternates: buildAlternates(route),
                 });
             });
@@ -55,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                     url: `${baseUrl}/${locale}${projectPath}`,
                     lastModified: new Date(project.updatedAt || project.createdAt || new Date()),
                     changeFrequency: 'monthly',
-                    priority: 0.7,
+                    priority: 0.9, // Projects are high-value conversion pages
                     alternates: buildAlternates(projectPath),
                 });
             });

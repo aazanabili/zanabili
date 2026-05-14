@@ -1,15 +1,40 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { useLocale } from "next-intl";
 
 interface HeroHeaderProps {
     title: string;
     subtitle: string;
+    availabilityStatus?: "available" | "busy" | "limited";
 }
 
-export function HeroHeader({ title, subtitle }: HeroHeaderProps) {
+const availabilityConfig = {
+    available: {
+        dot: "bg-green-400",
+        badge: "bg-green-500/10 border-green-500/30 text-green-400",
+        label: { en: "Available for new projects", ar: "متاح لمشاريع جديدة", de: "Verfügbar für neue Projekte" },
+    },
+    limited: {
+        dot: "bg-yellow-400",
+        badge: "bg-yellow-500/10 border-yellow-500/30 text-yellow-400",
+        label: { en: "Limited availability", ar: "توفر محدود", de: "Begrenzte Verfügbarkeit" },
+    },
+    busy: {
+        dot: "bg-red-400",
+        badge: "bg-red-500/10 border-red-500/30 text-red-400",
+        label: { en: "Currently busy", ar: "مشغول حالياً", de: "Derzeit beschäftigt" },
+    },
+};
+
+export function HeroHeader({ title, subtitle, availabilityStatus = "available" }: HeroHeaderProps) {
+    const locale = useLocale() as "en" | "ar" | "de";
     const titleWords = title.split(" ");
     const subtitleWords = subtitle.split(" ");
+
+    const config = availabilityConfig[availabilityStatus];
 
     const container = {
         hidden: { opacity: 0 },
@@ -37,8 +62,31 @@ export function HeroHeader({ title, subtitle }: HeroHeaderProps) {
         },
     };
 
+    const ctaFadeIn = {
+        hidden: { opacity: 0, y: 30 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: { type: "spring" as const, damping: 18, stiffness: 80, delay: 1.0 },
+        },
+    };
+
+    const viewProjectsLabel = { en: "View My Work", ar: "شاهد أعمالي", de: "Meine Arbeiten" };
+    const contactLabel = { en: "Let's Talk", ar: "تواصل معي", de: "Kontakt" };
+
     return (
         <div className="relative z-10 space-y-8 flex flex-col items-center select-none">
+            {/* Availability Badge */}
+            <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-sm font-semibold ${config.badge}`}
+            >
+                <span className={`w-2 h-2 rounded-full animate-pulse ${config.dot}`} />
+                {config.label[locale]}
+            </motion.div>
+
             {/* Main Title */}
             <motion.h1
                 variants={container}
@@ -84,6 +132,31 @@ export function HeroHeader({ title, subtitle }: HeroHeaderProps) {
                         {word}
                     </motion.span>
                 ))}
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div
+                variants={ctaFadeIn}
+                initial="hidden"
+                animate="visible"
+                className="flex flex-wrap items-center justify-center gap-4 pt-2"
+            >
+                <Link
+                    href={`/${locale}/projects`}
+                    id="hero-cta-projects"
+                    className="group inline-flex items-center gap-2 bg-primary text-black font-bold px-7 py-3.5 rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-105 active:scale-95 transition-all duration-300"
+                >
+                    {viewProjectsLabel[locale]}
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                    href={`/${locale}/#contact`}
+                    id="hero-cta-contact"
+                    className="inline-flex items-center gap-2 bg-white/5 border border-border hover:border-primary/50 hover:bg-primary/5 text-foreground font-bold px-7 py-3.5 rounded-full backdrop-blur-sm hover:scale-105 active:scale-95 transition-all duration-300"
+                >
+                    <MessageCircle className="w-4 h-4" />
+                    {contactLabel[locale]}
+                </Link>
             </motion.div>
 
             {/* Decorative Glow */}
