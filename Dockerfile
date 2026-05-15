@@ -82,7 +82,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/messages ./messages
 RUN mkdir -p /app/uploads && chown nextjs:nodejs /app/uploads
 
 # Switch to non-root user
-USER nextjs
+# USER nextjs # Commented out to fix EACCES permission denied on bind-mounted ./uploads volume
 
 # Expose the application port
 EXPOSE 80
