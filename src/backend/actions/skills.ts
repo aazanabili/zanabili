@@ -30,8 +30,13 @@ export async function addSkill(data: any) {
             }
         }
 
-        if (data.name) await translateLocalizedField(data.name);
-        if (data.description) await translateLocalizedField(data.description);
+        // Translation is best-effort — don't block saving
+        try {
+            if (data.name) await translateLocalizedField(data.name);
+            if (data.description) await translateLocalizedField(data.description);
+        } catch (translationError) {
+            console.warn("Translation failed, saving without translations:", translationError);
+        }
 
         await Skill.create(data);
         revalidatePath("/");
@@ -83,8 +88,13 @@ export async function updateSkill(id: string, data: any) {
             delete data.image;
         }
 
-        if (data.name) await translateLocalizedField(data.name);
-        if (data.description) await translateLocalizedField(data.description);
+        // Translation is best-effort — don't block saving
+        try {
+            if (data.name) await translateLocalizedField(data.name);
+            if (data.description) await translateLocalizedField(data.description);
+        } catch (translationError) {
+            console.warn("Translation failed, saving without translations:", translationError);
+        }
 
         await Skill.findByIdAndUpdate(id, data);
         revalidatePath("/");

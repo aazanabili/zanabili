@@ -7,7 +7,8 @@ import { SpotlightCard } from "@/frontend/components/SpotlightCard";
 import { CookieConsent } from "@/frontend/components/CookieConsent";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import Link from "next/link";
 
 import { HeroHeader } from "@/frontend/components/HeroHeader";
 import { ContactInfoCard } from "@/frontend/components/ContactInfoCard";
@@ -45,14 +46,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const spContent = socialProofConfig?.content || {};
   const socialProofStats = [
     {
-      value: Number(spContent.yearsExperience ?? 5),
+      value: Number(spContent.yearsExperience ?? 14),
       suffix: "+",
       label: locale === 'ar' ? 'سنوات خبرة' : locale === 'de' ? 'Jahre Erfahrung' : 'Years of Experience',
-    },
-    {
-      value: Number(spContent.projectsCompleted ?? 30),
-      suffix: "+",
-      label: locale === 'ar' ? 'مشروع مكتمل' : locale === 'de' ? 'Projekte abgeschlossen' : 'Projects Completed',
     },
     {
       value: Number(spContent.clientSatisfaction ?? 98),
@@ -130,7 +126,45 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      {/* Services Teaser */}
+      <section className="w-full py-16 md:py-20 px-4">
+        <div className="container mx-auto max-w-2xl">
+          <Link
+            href={`/${locale}/services`}
+            id="home-services-teaser"
+            className="group relative flex flex-col items-center text-center rounded-3xl border border-border/30 bg-gradient-to-b from-card/80 to-card/40 backdrop-blur-lg p-10 md:p-14 hover:border-primary/40 transition-all duration-700 overflow-hidden"
+          >
+            {/* Background glows */}
+            <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-primary/8 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+            <div className="pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full bg-secondary/8 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+            <div className="absolute -inset-px rounded-3xl bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
+            {/* Icon */}
+            <div className="relative mb-6">
+              <span className="flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 text-primary group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/20 transition-all duration-500">
+                <Sparkles className="w-8 h-8" />
+              </span>
+              <div className="absolute inset-0 rounded-2xl bg-primary/20 blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500" />
+            </div>
+
+            {/* Title */}
+            <h3 className="relative text-2xl md:text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70 group-hover:from-primary group-hover:to-cyan-300 transition-all duration-500 mb-3">
+              {locale === 'ar' ? 'الخدمات والأسعار' : locale === 'de' ? 'Dienstleistungen & Preise' : 'Services & Pricing'}
+            </h3>
+
+            {/* Description */}
+            <p className="relative text-muted-foreground text-base max-w-md mb-8 leading-relaxed">
+              {locale === 'ar' ? 'اكتشف خدماتي في تطوير الويب، تصميم الواجهات، والاستشارات التقنية' : locale === 'de' ? 'Webentwicklung, UI-Design und technische Beratung entdecken' : 'Web development, UI design, and technical consulting — tailored for your needs'}
+            </p>
+
+            {/* CTA pill */}
+            <span className="relative inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-semibold group-hover:bg-primary group-hover:text-black group-hover:shadow-lg group-hover:shadow-primary/30 transition-all duration-500">
+              {locale === 'ar' ? 'استعرض الخدمات' : locale === 'de' ? 'Dienste ansehen' : 'Explore Services'}
+              <ArrowRight className={`w-4 h-4 group-hover:translate-x-1 transition-transform duration-300 ${locale === 'ar' ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
+            </span>
+          </Link>
+        </div>
+      </section>
 
       {/* Testimonials Section */}
       {testimonials.length > 0 && (

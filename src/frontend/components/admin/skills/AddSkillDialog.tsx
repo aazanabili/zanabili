@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/frontend/components/ui/button";
 import {
     Dialog,
@@ -14,11 +15,13 @@ import { SkillForm } from "@/frontend/components/admin/skills/SkillForm";
 
 export function AddSkillDialog() {
     const [open, setOpen] = useState(false);
+    const router = useRouter();
 
     async function handleSubmit(data: any) {
         const result = await addSkill(data);
         if (result?.success) {
             setOpen(false);
+            router.refresh();
         } else {
             alert(result?.error || "Failed to add skill");
         }

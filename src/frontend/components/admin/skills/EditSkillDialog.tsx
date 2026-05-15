@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/frontend/components/ui/button";
 import {
     Dialog,
@@ -38,9 +39,16 @@ export function EditSkillDialog({ skill }: { skill: any }) {
         image: skill.image
     };
 
+    const router = useRouter();
+
     async function handleSubmit(data: any) {
-        await updateSkill(skill._id, data);
-        setOpen(false);
+        const result = await updateSkill(skill._id, data);
+        if (result?.success) {
+            setOpen(false);
+            router.refresh();
+        } else {
+            alert(result?.error || "Failed to update skill");
+        }
     }
 
     return (

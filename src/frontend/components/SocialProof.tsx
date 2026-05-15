@@ -53,7 +53,7 @@ export function SocialProof({ stats }: SocialProofProps) {
             className="w-full py-16 md:py-20 px-4 border-y border-border/30"
         >
             <div className="container mx-auto">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-12 md:gap-20">
                     {stats.map((stat, i) => (
                         <motion.div
                             key={stat.label}
