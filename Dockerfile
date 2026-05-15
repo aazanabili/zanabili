@@ -23,7 +23,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 # Install ALL dependencies (including devDependencies for the build)
-RUN npm ci
+# Using npm install instead of npm ci to prevent cross-platform lockfile errors 
+# (Windows lockfile vs Alpine Linux container, e.g., missing @swc/helpers)
+RUN npm install
 
 
 # ----- Stage 3: Build the application -----

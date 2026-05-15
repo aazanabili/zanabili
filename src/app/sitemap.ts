@@ -79,8 +79,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         });
 
         return sitemapEntries;
-    } catch (error) {
-        console.error('Sitemap generation error:', error);
+    } catch (error: any) {
+        if (error.name === 'MongooseServerSelectionError' || error.message?.includes('ECONNREFUSED')) {
+            console.warn('[Build Info] MongoDB not available during build phase. Generating static sitemap routes only.');
+        } else {
+            console.error('Sitemap generation error:', error);
+        }
         // Fallback: static routes only, no DB dependency
         return staticRoutes.flatMap((route) =>
             locales.map((locale) => ({

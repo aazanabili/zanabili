@@ -7,7 +7,7 @@ import os from 'os';
 
 const apiKey = process.env.GEMINI_API_KEY;
 
-if (!apiKey) {
+if (!apiKey && process.env.npm_lifecycle_event !== 'build') {
     console.warn("GEMINI_API_KEY is not set in environment variables.");
 }
 
@@ -15,7 +15,7 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "DUMMY_KEY");
 
 function getModel() {
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
+    if (!apiKey && process.env.npm_lifecycle_event !== 'build') {
         console.warn("GEMINI_API_KEY is not set.");
     }
     const ai = new GoogleGenerativeAI(apiKey || "DUMMY_KEY");
