@@ -1,7 +1,7 @@
 import { getPublicData } from "@/backend/actions/home";
 import { getSiteConfig } from "@/backend/actions/site-config";
-import { ContactForm } from "@/frontend/components/ContactForm";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
+import { ContactFormContainer } from "@/frontend/components/ContactFormContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { SpotlightCard } from "@/frontend/components/SpotlightCard";
 import { CookieConsent } from "@/frontend/components/CookieConsent";
@@ -183,7 +183,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h2 className="text-3xl font-bold mb-12 text-center">{tCommon('contact')}</h2>
           <div className="flex flex-col md:flex-row gap-8 justify-center items-start">
             <ContactInfoCard />
-            <ContactForm />
+            <ContactFormContainer />
           </div>
         </div>
       </section>

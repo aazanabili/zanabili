@@ -49,7 +49,6 @@ export function HeroHeader({ title, subtitle, availabilityStatus = "available", 
         visible: {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
             transition: {
                 type: "spring" as const,
                 damping: 12,
@@ -59,7 +58,6 @@ export function HeroHeader({ title, subtitle, availabilityStatus = "available", 
         hidden: {
             opacity: 0,
             y: 20,
-            filter: "blur(10px)",
         },
     };
 
