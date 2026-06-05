@@ -154,7 +154,6 @@ export async function ContactInfoCard() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-3 hover:text-[#25D366] transition-colors"
-                    aria-label={`${t("chatOnWhatsApp")} – ${phone}`}
                 >
                     {/* Icon stack: phone + tiny wa badge */}
                     <span className="relative shrink-0">

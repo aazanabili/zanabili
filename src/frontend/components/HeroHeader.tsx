@@ -9,6 +9,7 @@ interface HeroHeaderProps {
     title: string;
     subtitle: string;
     availabilityStatus?: "available" | "busy" | "limited";
+    whatsappUrl?: string | null;
 }
 
 const availabilityConfig = {
@@ -29,7 +30,7 @@ const availabilityConfig = {
     },
 };
 
-export function HeroHeader({ title, subtitle, availabilityStatus = "available" }: HeroHeaderProps) {
+export function HeroHeader({ title, subtitle, availabilityStatus = "available", whatsappUrl }: HeroHeaderProps) {
     const locale = useLocale() as "en" | "ar" | "de";
     const titleWords = title.split(" ");
     const subtitleWords = subtitle.split(" ");
@@ -150,7 +151,9 @@ export function HeroHeader({ title, subtitle, availabilityStatus = "available" }
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
-                    href={`/${locale}/#contact`}
+                    href={whatsappUrl || `/${locale}/#contact`}
+                    target={whatsappUrl ? "_blank" : undefined}
+                    rel={whatsappUrl ? "noopener noreferrer" : undefined}
                     id="hero-cta-contact"
                     className="inline-flex items-center gap-2 bg-white/5 border border-border hover:border-primary/50 hover:bg-primary/5 text-foreground font-bold px-7 py-3.5 rounded-full backdrop-blur-sm hover:scale-105 active:scale-95 transition-all duration-300"
                 >

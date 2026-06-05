@@ -32,7 +32,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { skills } = await getPublicData(locale);
   const heroConfig = await getSiteConfig('hero');
   const socialProofConfig = await getSiteConfig('social_proof');
+  const socialConfig = await getSiteConfig('social');
   const testimonials = await getTestimonials({ publishedOnly: true }).catch(() => []);
+
+  const links = socialConfig?.content || {};
+  const waRaw = (links.whatsapp || "").replace(/\D/g, "");
+  const waUrl = waRaw ? `https://wa.me/${waRaw}` : null;
 
   const t = await getTranslations({ locale, namespace: 'HomePage' });
   const tCommon = await getTranslations({ locale, namespace: 'Navigation' });
@@ -71,6 +76,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             title={heroTitle}
             subtitle={heroSubtitle}
             availabilityStatus={availabilityStatus}
+            whatsappUrl={waUrl}
           />
         </div>
 
