@@ -4,6 +4,9 @@ const withNextIntl = createNextIntlPlugin('./src/localization/request.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    compiler: {
+        removeConsole: process.env.NODE_ENV === 'production',
+    },
     // Standalone output: produces a self-contained build for Docker deployment
     // This copies only the necessary files (including node_modules) to .next/standalone
     output: 'standalone' as const,
