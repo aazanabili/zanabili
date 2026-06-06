@@ -3,7 +3,14 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './localization/routing';
 import { decrypt } from './backend/lib/session';
 
-const intlMiddleware = createMiddleware(routing);
+const intlMiddleware = createMiddleware({
+    ...routing,
+    localeCookie: {
+        secure: true,
+        sameSite: 'lax',
+        path: '/'
+    }
+});
 
 export default async function proxy(request: NextRequest) {
     const pathname = request.nextUrl.pathname;
