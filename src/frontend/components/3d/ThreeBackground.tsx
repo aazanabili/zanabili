@@ -144,9 +144,19 @@ function Scene() {
 
 export default function ThreeBackground() {
     const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
+    const [isMobile, setIsMobile] = useState(false);
 
-    if (!mounted) return null;
+    useEffect(() => {
+        setMounted(true);
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        checkMobile();
+        window.addEventListener("resize", checkMobile);
+        return () => window.removeEventListener("resize", checkMobile);
+    }, []);
+
+    if (!mounted || isMobile) return null;
 
     return (
         <div className="fixed inset-0 z-[-1] pointer-events-none opacity-60 transition-colors duration-500">
