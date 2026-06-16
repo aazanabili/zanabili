@@ -30,7 +30,7 @@ export async function translateFieldAction(text: string, sourceLang: string, isH
         for (const target of targetLangs) {
             const targetName = target === 'en' ? 'English' : target === 'ar' ? 'Arabic' : 'German';
             results[target] = isHtml ? await translateHtml(text, targetName) : await translateText(text, targetName);
-            console.log(`Translated [${sourceLang} -> ${target}]: "${results[target].substring(0, 50)}..."`);
+            console.log(`Translated [${sourceLang} -> ${target}]: ${results[target].length} chars`);
         }
 
         return { success: true, translations: results };

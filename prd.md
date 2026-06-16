@@ -2,8 +2,8 @@
 
 ## Zanabili Portfolio & Blog
 
-**Version:** 0.1.0
-**Last Updated:** 2026-04-03
+**Version:** 0.2.0
+**Last Updated:** 2026-06-16
 **Domain:** my.zanabili.dev
 **Status:** Production
 
@@ -99,10 +99,11 @@ Browser --> Middleware (auth + i18n) --> Next.js App Router
 ### 3.3 Authentication Flow
 
 1. Admin visits `/admin/login`, enters password (no username).
-2. Password verified against hashed value in DB (`SiteConfig.security`) or fallback env var.
-3. JWT token (HS256, 1-day expiry) stored in HTTP-only cookie `admin_session`.
-4. Middleware validates JWT on every `/admin/*` request (except `/admin/login`).
-5. Session freshness check: token must be issued after last password reset.
+2. Password verified against hashed value in DB (`SiteConfig.security`) or env var `ADMIN_PASSWORD`. No hardcoded fallback — login is disabled if neither is configured.
+3. JWT token (HS256, 1-day expiry) stored in HTTP-only `SameSite=Strict` cookie `admin_session`.
+4. Middleware (`src/proxy.ts`) validates JWT on every `/admin/*` request (except `/admin/login`).
+5. Every admin server action independently calls `requireAuth()` for defense-in-depth.
+6. Session freshness check: token must be issued after last password reset.
 
 ---
 
@@ -316,18 +317,34 @@ npm run start          # or use PM2: pm2 start npm --name "portfolio" -- run sta
 ## 9. Security
 
 - Password hashing with bcryptjs
-- JWT (HS256) with 1-day expiry in HTTP-only cookies
-- Rate limiting on login (5 attempts / 15 minutes)
-- In-memory rate limiting on contact form
-- Input sanitization with DOMPurify
-- Security headers: HSTS, X-XSS-Protection, X-Frame-Options, X-Content-Type-Options, CSP, Referrer-Policy
+- JWT (HS256) with 1-day expiry in HTTP-only `SameSite=Strict` cookies
+- Defense-in-depth: middleware JWT check + `requireAuth()` in every admin server action
+- Rate limiting on login (5 attempts / 15 min) and contact form (3 submissions / 15 min)
+- Input validation with Zod schemas on all CRUD actions
+- HTML sanitization with DOMPurify (isomorphic-dompurify) before storage and at render time
+- CSP: `script-src 'self' 'unsafe-inline'` (no `unsafe-eval`), restricted connect-src and img-src
+- Security headers: HSTS, X-Content-Type-Options, X-Frame-Options, CSP, Referrer-Policy, Permissions-Policy
 - `poweredByHeader: false` (hides Next.js version)
-- robots.txt blocks `/admin` and `/api`
+- Backup restore wrapped in MongoDB transactions (atomic), validated with Zod
+- robots.txt blocks `/admin` and `/api`; admin layout has `robots: { index: false, follow: false }`
 - Admin routes protected by middleware JWT validation
+
+## 10. Input Validation
+
+All server actions that accept user data validate with Zod schemas before processing:
+
+- **Blog posts:** title (max 100K chars), content (max 100K chars), slug (max 200), tags (max 20 tags, 50 chars each)
+- **Projects:** title/description (max 50K chars), slug (max 200), tech_stack (max 30 items), URLs validated with `z.string().url()`
+- **Skills:** name (max 100K chars), description (max 100K), proficiency (0–100), category (max 100)
+- **Services:** title (max 100K), description (max 100K), icon (max 100)
+- **Testimonials:** clientName (max 100K), content (max 100K), rating (1–5)
+- **Site config:** Global (siteTitle max 100), About (name/title/introduction validated), Hero, Contact — all sections validated
+- **Contact form:** name (2–100 chars), email (max 254, valid format), message (10–5000 chars)
+- **Backup restore:** JSON structure validated with Zod before processing
 
 ---
 
-## 10. Localization
+## 11. Localization
 
 | Language | Code | Direction | Status |
 |---|---|---|---|
@@ -343,7 +360,7 @@ npm run start          # or use PM2: pm2 start npm --name "portfolio" -- run sta
 
 ---
 
-## 11. Fonts & Theming
+## 12. Fonts & Theming
 
 - **Public site:** Cairo (Google Fonts) - Arabic + Latin support
 - **Admin panel:** Geist + Geist Mono
@@ -355,7 +372,7 @@ npm run start          # or use PM2: pm2 start npm --name "portfolio" -- run sta
 
 ---
 
-## 12. Port Configuration
+## 13. Port Configuration
 
 | Service | Port | Purpose |
 |---|---|---|

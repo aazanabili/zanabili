@@ -17,7 +17,7 @@ A modern, full-stack multilingual Portfolio and Blog application built with **Ne
   - **Settings**: Global config, backup/restore, password change.
 - **AI Translation**: Auto-translate content between languages via Google Gemini.
 - **3D Visuals**: Interactive Three.js backgrounds and hero sections.
-- **Security**: JWT auth, rate limiting, security headers, input sanitization.
+- **Security**: JWT auth (httpOnly + SameSite=Strict), rate limiting (login + contact), Zod input validation on all CRUD, DOMPurify XSS sanitization, CSP headers.
 - **Docker**: Full containerization with Docker Compose (app + MongoDB).
 - **Deploy Script**: One-command deployment and updates via `deploy.sh`.
 
@@ -223,7 +223,7 @@ portfolio/
 |---|---|---|
 | `MONGO_USERNAME` | Yes | MongoDB root username |
 | `MONGO_PASSWORD` | Yes | MongoDB root password |
-| `ADMIN_SECRET` | Yes | JWT signing secret (min 32 chars) |
+| `ADMIN_SECRET` | Yes | JWT signing secret (min 32 chars, HS256) |
 | `ADMIN_PASSWORD` | Yes | Fallback admin password |
 | `ADMIN_EMAIL` | Yes | Admin notification email |
 | `NEXT_PUBLIC_BASE_URL` | Yes | Public URL (for SEO, sitemap) |

@@ -6,6 +6,24 @@ import { revalidatePath } from "next/cache";
 import { saveUploadedFile, deleteFile } from "@/backend/lib/upload";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
 import { requireAuth } from "@/backend/lib/auth";
+import { z } from "zod";
+
+const LocalizedString = z.object({
+    en: z.string().max(50000),
+    ar: z.string().max(50000).optional().default(""),
+    de: z.string().max(50000).optional().default(""),
+});
+
+const ProjectSchema = z.object({
+    title: LocalizedString.refine(d => d.en.length > 0, { message: "English title is required" }),
+    description: LocalizedString.refine(d => d.en.length > 0, { message: "English description is required" }),
+    slug: z.string().max(200).optional().default(""),
+    tech_stack: z.array(z.string().max(50)).max(30).optional().default([]),
+    live_url: z.string().url().max(500).optional().or(z.literal("")),
+    repo_url: z.string().url().max(500).optional().or(z.literal("")),
+    order: z.number().optional().default(0),
+    isPinned: z.boolean().optional().default(false),
+});
 
 // Helper to generate slug from title
 function generateSlug(title: string): string {
@@ -44,24 +62,28 @@ export async function addProject(formData: FormData) {
     try {
         // Construct data object manually from FormData, checking for nulls
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const data: any = {
+        const rawData = {
             title: {
-                en: formData.get("title[en]") as string,
-                ar: formData.get("title[ar]") as string,
-                de: formData.get("title[de]") as string,
+                en: (formData.get("title[en]") as string) || "",
+                ar: (formData.get("title[ar]") as string) || "",
+                de: (formData.get("title[de]") as string) || "",
             },
             description: {
-                en: formData.get("description[en]") as string,
-                ar: formData.get("description[ar]") as string,
-                de: formData.get("description[de]") as string,
+                en: (formData.get("description[en]") as string) || "",
+                ar: (formData.get("description[ar]") as string) || "",
+                de: (formData.get("description[de]") as string) || "",
             },
-            slug: formData.get("slug") as string,
+            slug: (formData.get("slug") as string) || "",
             tech_stack: (formData.get("tech_stack") as string)?.split(",").map(t => t.trim()).filter(Boolean) || [],
-            live_url: formData.get("live_url") as string,
-            repo_url: formData.get("repo_url") as string,
-            order: 0, // Default
-            isPinned: false
+            live_url: (formData.get("live_url") as string) || "",
+            repo_url: (formData.get("repo_url") as string) || "",
+            order: 0,
+            isPinned: false,
         };
+
+        const validated = ProjectSchema.parse(rawData);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const data: any = { ...validated };
 
         const imageFile = formData.get("image");
         if (imageFile instanceof File && imageFile.size > 0) {
@@ -117,22 +139,28 @@ export async function updateProject(id: string, formData: FormData) {
         const oldProject = await Project.findById(id);
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const data: any = {
+        const rawData = {
             title: {
-                en: formData.get("title[en]") as string,
-                ar: formData.get("title[ar]") as string,
-                de: formData.get("title[de]") as string,
+                en: (formData.get("title[en]") as string) || "",
+                ar: (formData.get("title[ar]") as string) || "",
+                de: (formData.get("title[de]") as string) || "",
             },
             description: {
-                en: formData.get("description[en]") as string,
-                ar: formData.get("description[ar]") as string,
-                de: formData.get("description[de]") as string,
+                en: (formData.get("description[en]") as string) || "",
+                ar: (formData.get("description[ar]") as string) || "",
+                de: (formData.get("description[de]") as string) || "",
             },
-            slug: formData.get("slug") as string,
+            slug: (formData.get("slug") as string) || "",
             tech_stack: (formData.get("tech_stack") as string)?.split(",").map(t => t.trim()).filter(Boolean) || [],
-            live_url: formData.get("live_url") as string,
-            repo_url: formData.get("repo_url") as string,
+            live_url: (formData.get("live_url") as string) || "",
+            repo_url: (formData.get("repo_url") as string) || "",
+            order: 0,
+            isPinned: false,
         };
+
+        const validated = ProjectSchema.parse(rawData);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const data: any = { ...validated };
 
         const imageFile = formData.get("image");
         if (imageFile instanceof File && imageFile.size > 0) {

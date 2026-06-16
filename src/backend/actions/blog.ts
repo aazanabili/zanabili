@@ -6,6 +6,21 @@ import connectToDatabase from "@/backend/lib/db";
 import BlogPost, { IBlogPost } from "@/backend/models/BlogPost";
 import { revalidatePath } from "next/cache";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
+import { z } from "zod";
+
+const localizedString = z.object({
+    en: z.string().max(100000),
+    ar: z.string().max(100000).optional().default(""),
+    de: z.string().max(100000).optional().default(""),
+});
+
+const BlogPostSchema = z.object({
+    title: localizedString.refine(d => d.en.length > 0, { message: "English title is required" }),
+    content: localizedString.refine(d => d.en.length > 0, { message: "English content is required" }),
+    slug: z.string().max(200).optional().default(""),
+    tags: z.array(z.string().max(50)).max(20).optional().default([]),
+    published: z.boolean().optional().default(false),
+});
 
 // Helper to generate slug from title
 function generateSlug(title: string): string {
@@ -50,29 +65,32 @@ export async function createPost(formData: FormData) {
     try {
         await connectToDatabase();
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const data: any = {
+        const rawData = {
             title: {
-                en: formData.get("title[en]") as string,
-                ar: formData.get("title[ar]") as string,
-                de: formData.get("title[de]") as string,
+                en: (formData.get("title[en]") as string) || "",
+                ar: (formData.get("title[ar]") as string) || "",
+                de: (formData.get("title[de]") as string) || "",
             },
             content: {
-                en: formData.get("content[en]") as string,
-                ar: formData.get("content[ar]") as string,
-                de: formData.get("content[de]") as string,
+                en: (formData.get("content[en]") as string) || "",
+                ar: (formData.get("content[ar]") as string) || "",
+                de: (formData.get("content[de]") as string) || "",
             },
-            slug: formData.get("slug") as string,
+            slug: (formData.get("slug") as string) || "",
             tags: (formData.get("tags") as string)?.split(",").map(t => t.trim()).filter(Boolean) || [],
             published: formData.get("published") === "true",
         };
 
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const data: any = BlogPostSchema.parse(rawData);
+
         // Auto-translate if needed
-        await translateLocalizedField(data.title);
-        await translateLocalizedField(data.content, true);
+        await translateLocalizedField(data.title as { en: string; ar?: string; de?: string });
+        await translateLocalizedField(data.content as { en: string; ar?: string; de?: string }, true);
 
         // Auto-generate slug from English title if not provided
-        const slug = data.slug || generateSlug(data.title.en);
+        const titleData = data.title as { en: string; ar?: string; de?: string };
+        const slug = ((data.slug as string) || generateSlug(titleData.en)) as string;
 
         // Check for unique slug
         let uniqueSlug = slug;
@@ -107,26 +125,28 @@ export async function updatePost(id: string, formData: FormData) {
     try {
         await connectToDatabase();
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const data: any = {
+        const rawData = {
             title: {
-                en: formData.get("title[en]") as string,
-                ar: formData.get("title[ar]") as string,
-                de: formData.get("title[de]") as string,
+                en: (formData.get("title[en]") as string) || "",
+                ar: (formData.get("title[ar]") as string) || "",
+                de: (formData.get("title[de]") as string) || "",
             },
             content: {
-                en: formData.get("content[en]") as string,
-                ar: formData.get("content[ar]") as string,
-                de: formData.get("content[de]") as string,
+                en: (formData.get("content[en]") as string) || "",
+                ar: (formData.get("content[ar]") as string) || "",
+                de: (formData.get("content[de]") as string) || "",
             },
-            slug: formData.get("slug") as string,
+            slug: (formData.get("slug") as string) || "",
             tags: (formData.get("tags") as string)?.split(",").map(t => t.trim()).filter(Boolean) || [],
             published: formData.get("published") === "true",
         };
 
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const data: any = BlogPostSchema.parse(rawData);
+
         // Auto-translate if needed
-        await translateLocalizedField(data.title);
-        await translateLocalizedField(data.content, true);
+        await translateLocalizedField(data.title as { en: string; ar?: string; de?: string });
+        await translateLocalizedField(data.content as { en: string; ar?: string; de?: string }, true);
 
         const oldPost = await BlogPost.findById(id);
 

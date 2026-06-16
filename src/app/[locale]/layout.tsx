@@ -16,11 +16,23 @@ const cairo = Cairo({
   weight: ["300", "400", "700", "900"],
 });
 
-export async function generateMetadata() {
+const OG_LOCALE_MAP: Record<string, string> = {
+  en: "en_US",
+  ar: "ar_SA",
+  de: "de_DE",
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   const config = await getSiteConfig("global");
   const favicon = config?.content?.favicon || "/favicon.ico";
   const ogImageUrl = config?.content?.ogImage
     || `https://my.zanabili.dev/api/og?title=Zanabili.dev&subtitle=Senior+Full+Stack+Engineer&type=default`;
+
+  const ogLocale = OG_LOCALE_MAP[locale] || "en_US";
+  const alternateLocales = Object.entries(OG_LOCALE_MAP)
+    .filter(([key]) => key !== locale)
+    .map(([, value]) => value);
 
   return {
     metadataBase: new URL("https://my.zanabili.dev"),
@@ -46,7 +58,8 @@ export async function generateMetadata() {
         }
       ],
       type: "website",
-      locale: "en_US",
+      locale: ogLocale,
+      alternateLocale: alternateLocales,
       siteName: "Zanabili.dev",
     },
     twitter: {

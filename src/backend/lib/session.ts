@@ -1,7 +1,15 @@
 import { SignJWT, jwtVerify } from 'jose';
 
-const SECRET_KEY = process.env.ADMIN_SECRET || 'your-fallback-secret-key-change-this';
-const key = new TextEncoder().encode(SECRET_KEY);
+function getSecretKey(): Uint8Array {
+    const secret = process.env.ADMIN_SECRET;
+    if (!secret) {
+        throw new Error('ADMIN_SECRET environment variable is not set. JWT signing requires a secure secret.');
+    }
+    if (secret.length < 32) {
+        throw new Error('ADMIN_SECRET must be at least 32 characters for HS256 security.');
+    }
+    return new TextEncoder().encode(secret);
+}
 
 export interface SessionPayload {
     role: 'admin';
@@ -15,12 +23,12 @@ export async function encrypt(payload: SessionPayload) {
         .setProtectedHeader({ alg: 'HS256' })
         .setIssuedAt()
         .setExpirationTime('1 day')
-        .sign(key);
+        .sign(getSecretKey());
 }
 
 export async function decrypt(input: string): Promise<SessionPayload | null> {
     try {
-        const { payload } = await jwtVerify(input, key, {
+        const { payload } = await jwtVerify(input, getSecretKey(), {
             algorithms: ['HS256'],
         });
         return payload as SessionPayload;

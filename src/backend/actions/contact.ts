@@ -4,6 +4,8 @@ import { contactFormSchema, ContactFormValues } from "@/frontend/lib/validations
 import dbConnect from "@/backend/lib/db";
 import { ContactLog } from "@/backend/models/ContactLog";
 import { z } from "zod";
+import { rateLimit } from "@/backend/lib/rate-limit";
+import { headers } from "next/headers";
 
 export async function sendContactEmail(data: ContactFormValues) {
     const result = contactFormSchema.safeParse(data);
@@ -18,6 +20,14 @@ export async function sendContactEmail(data: ContactFormValues) {
     const { name, email, message } = result.data;
 
     try {
+        // Rate limit: 3 submissions per IP per 15 minutes
+        const ip = (await headers()).get("x-forwarded-for") || "unknown";
+        try {
+            await rateLimit(`contact:${ip}`);
+        } catch {
+            return { success: false, error: "Too many submissions. Please try again later." };
+        }
+
         await dbConnect();
 
         // 1. Save to DB (This is now the only action)
@@ -25,6 +35,7 @@ export async function sendContactEmail(data: ContactFormValues) {
             name,
             email,
             message,
+            ip_address: ip,
         });
 
         return { success: true };

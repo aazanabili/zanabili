@@ -121,12 +121,46 @@ export default async function BlogPostPage({ params }: Props) {
         "inLanguage": locale,
     };
 
+    const breadcrumbLabels: Record<string, [string, string]> = {
+        en: ["Home", "Blog"],
+        ar: ["الرئيسية", "المدونة"],
+        de: ["Startseite", "Blog"],
+    };
+    const [homeLabel, blogLabel] = breadcrumbLabels[locale] || breadcrumbLabels.en;
+    const breadcrumbLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": homeLabel,
+                "item": `${BASE_URL}/${locale}`,
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": blogLabel,
+                "item": `${BASE_URL}/${locale}/blog`,
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": title,
+            },
+        ],
+    };
+
     return (
         <div className="flex min-h-screen flex-col">
             <NavbarContainer />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
             />
             <article className="container mx-auto py-12 px-2 md:px-4 max-w-[98vw]" dir={isRtl ? 'rtl' : 'ltr'}>
                 <div className="mb-8">

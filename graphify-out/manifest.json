@@ -1,0 +1,992 @@
+{
+  "H:\\projects\\portfolio\\.impeccable\\design.json": {
+    "mtime": 1781617080.7101352,
+    "ast_hash": "0a802fed677c97d6626bc02df6f8540c",
+    "semantic_hash": "0a802fed677c97d6626bc02df6f8540c"
+  },
+  "H:\\projects\\portfolio\\.impeccable\\live\\config.json": {
+    "mtime": 1781617199.307441,
+    "ast_hash": "3f0620ef1e75955fe35dbb1039f56aef",
+    "semantic_hash": "3f0620ef1e75955fe35dbb1039f56aef"
+  },
+  "H:\\projects\\portfolio\\components.json": {
+    "mtime": 1776473610.6539676,
+    "ast_hash": "112e4afdb9839f04270bff1452f1c891",
+    "semantic_hash": "112e4afdb9839f04270bff1452f1c891"
+  },
+  "H:\\projects\\portfolio\\deploy.sh": {
+    "mtime": 1780692246.6439798,
+    "ast_hash": "278b2c8d31f8c9626436358e8d3d5aca",
+    "semantic_hash": "278b2c8d31f8c9626436358e8d3d5aca"
+  },
+  "H:\\projects\\portfolio\\eslint.config.mjs": {
+    "mtime": 1776473610.6554718,
+    "ast_hash": "b0ba26cd96505df7a2fcf4a6459e48d4",
+    "semantic_hash": "b0ba26cd96505df7a2fcf4a6459e48d4"
+  },
+  "H:\\projects\\portfolio\\messages\\ar.json": {
+    "mtime": 1777481258.0374215,
+    "ast_hash": "ddfd901531031bb0162e30390a587536",
+    "semantic_hash": "ddfd901531031bb0162e30390a587536"
+  },
+  "H:\\projects\\portfolio\\messages\\de.json": {
+    "mtime": 1777481272.256377,
+    "ast_hash": "77890058dd846562ab8ca36c87e4875b",
+    "semantic_hash": "77890058dd846562ab8ca36c87e4875b"
+  },
+  "H:\\projects\\portfolio\\messages\\en.json": {
+    "mtime": 1777481234.2452326,
+    "ast_hash": "f434a0ff9108f6756d6d67ed539292b1",
+    "semantic_hash": "f434a0ff9108f6756d6d67ed539292b1"
+  },
+  "H:\\projects\\portfolio\\next.config.ts": {
+    "mtime": 1781617195.6103938,
+    "ast_hash": "96f6ec4450779872d4c7db3fbd88130c",
+    "semantic_hash": "96f6ec4450779872d4c7db3fbd88130c"
+  },
+  "H:\\projects\\portfolio\\package.json": {
+    "mtime": 1778805048.5924208,
+    "ast_hash": "62e27b341fd8bde07b0bd3294fcf2c97",
+    "semantic_hash": "62e27b341fd8bde07b0bd3294fcf2c97"
+  },
+  "H:\\projects\\portfolio\\postcss.config.mjs": {
+    "mtime": 1776473610.6579826,
+    "ast_hash": "481fac0fdecd70e1821cc30b86030c1a",
+    "semantic_hash": "481fac0fdecd70e1821cc30b86030c1a"
+  },
+  "H:\\projects\\portfolio\\scripts\\check-slugs.ts": {
+    "mtime": 1776473610.6770062,
+    "ast_hash": "3b40edcce235f9a6dee93a5fec44f914",
+    "semantic_hash": "3b40edcce235f9a6dee93a5fec44f914"
+  },
+  "H:\\projects\\portfolio\\scripts\\fix-slugs.ts": {
+    "mtime": 1776473610.6770062,
+    "ast_hash": "8e228888a66c53d141f219f029ea1ea2",
+    "semantic_hash": "8e228888a66c53d141f219f029ea1ea2"
+  },
+  "H:\\projects\\portfolio\\scripts\\translate-messages.ts": {
+    "mtime": 1776473610.6770062,
+    "ast_hash": "e4562f9a5d8ae7981989a46e249e4a47",
+    "semantic_hash": "e4562f9a5d8ae7981989a46e249e4a47"
+  },
+  "H:\\projects\\portfolio\\seo_analyzer_v2.py": {
+    "mtime": 1780691004.2494953,
+    "ast_hash": "0586f04497dab93fd751259fc78a3b05",
+    "semantic_hash": "0586f04497dab93fd751259fc78a3b05"
+  },
+  "H:\\projects\\portfolio\\src\\app\\[locale]\\about\\page.tsx": {
+    "mtime": 1777477128.0292945,
+    "ast_hash": "b9f8beef8b7c1bb16d9ba55fc8382388",
+    "semantic_hash": "b9f8beef8b7c1bb16d9ba55fc8382388"
+  },
+  "H:\\projects\\portfolio\\src\\app\\[locale]\\blog\\[slug]\\page.tsx": {
+    "mtime": 1778801926.4916408,
+    "ast_hash": "4599cde61829ef4707420251b72ae57c",
+    "semantic_hash": "4599cde61829ef4707420251b72ae57c"
+  },
+  "H:\\projects\\portfolio\\src\\app\\[locale]\\blog\\page.tsx": {
+    "mtime": 1776473610.679006,
+    "ast_hash": "5fdf77e232fd51802ea28891799f057d",
+    "semantic_hash": "5fdf77e232fd51802ea28891799f057d"
+  },
+  "H:\\projects\\portfolio\\src\\app\\[locale]\\layout.tsx": {
+    "mtime": 1778802070.7586462,
+    "ast_hash": "31e2db33e9571a5da6141db213e65a67",
+    "semantic_hash": "31e2db33e9571a5da6141db213e65a67"
+  },
+  "H:\\projects\\portfolio\\src\\app\\[locale]\\page.tsx": {
+    "mtime": 1780694400.0160913,
+    "ast_hash": "fb13753d8384929171cab0a59d10473b",
+    "semantic_hash": "fb13753d8384929171cab0a59d10473b"
+  },
+  "H:\\projects\\portfolio\\src\\app\\[locale]\\projects\\[slug]\\page.tsx": {
+    "mtime": 1778802091.2751403,
+    "ast_hash": "bd694daf05846902737b88a808ca0369",
+    "semantic_hash": "bd694daf05846902737b88a808ca0369"
+  },
+  "H:\\projects\\portfolio\\src\\app\\[locale]\\projects\\page.tsx": {
+    "mtime": 1778801861.2203553,
+    "ast_hash": "2a21128d24151149a2c4bd7cf4d4eb99",
+    "semantic_hash": "2a21128d24151149a2c4bd7cf4d4eb99"
+  },
+  "H:\\projects\\portfolio\\src\\app\\[locale]\\services\\page.tsx": {
+    "mtime": 1777483522.3885071,
+    "ast_hash": "d5747c5ee6d8562b080b28d70a878734",
+    "semantic_hash": "d5747c5ee6d8562b080b28d70a878734"
+  },
+  "H:\\projects\\portfolio\\src\\app\\admin\\layout.tsx": {
+    "mtime": 1776473610.6795099,
+    "ast_hash": "a41452b5cca6968c07517991c5f23a05",
+    "semantic_hash": "a41452b5cca6968c07517991c5f23a05"
+  },
+  "H:\\projects\\portfolio\\src\\app\\admin\\login\\page.tsx": {
+    "mtime": 1776473610.6805139,
+    "ast_hash": "79985cc3ac2586eeffe2351c3be430b7",
+    "semantic_hash": "79985cc3ac2586eeffe2351c3be430b7"
+  },
+  "H:\\projects\\portfolio\\src\\app\\admin\\page.tsx": {
+    "mtime": 1778802189.7200713,
+    "ast_hash": "4f755a8abeccabe30471b7d8432196e8",
+    "semantic_hash": "4f755a8abeccabe30471b7d8432196e8"
+  },
+  "H:\\projects\\portfolio\\src\\app\\api\\og\\route.tsx": {
+    "mtime": 1778802052.4403148,
+    "ast_hash": "ca192ea9d4ab00f8fd797ab905791b0b",
+    "semantic_hash": "ca192ea9d4ab00f8fd797ab905791b0b"
+  },
+  "H:\\projects\\portfolio\\src\\app\\api\\uploads\\[filename]\\route.ts": {
+    "mtime": 1776473610.6805139,
+    "ast_hash": "98c9be7a3e5754fcabadd80aea9737ac",
+    "semantic_hash": "98c9be7a3e5754fcabadd80aea9737ac"
+  },
+  "H:\\projects\\portfolio\\src\\app\\robots.ts": {
+    "mtime": 1777486330.4298503,
+    "ast_hash": "d4dc47e7a5338734ba94274817c3078f",
+    "semantic_hash": "d4dc47e7a5338734ba94274817c3078f"
+  },
+  "H:\\projects\\portfolio\\src\\app\\sitemap.ts": {
+    "mtime": 1778805242.5961065,
+    "ast_hash": "89f4a2691b192fa407e0b19075dc8b9d",
+    "semantic_hash": "89f4a2691b192fa407e0b19075dc8b9d"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\ai.ts": {
+    "mtime": 1776473610.683514,
+    "ast_hash": "c8d526a4b8fdd5d4e68b8e1d96da307e",
+    "semantic_hash": "c8d526a4b8fdd5d4e68b8e1d96da307e"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\auth.ts": {
+    "mtime": 1776473610.683514,
+    "ast_hash": "6b459effba97090145318a4aac595768",
+    "semantic_hash": "6b459effba97090145318a4aac595768"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\backup.ts": {
+    "mtime": 1776473610.683514,
+    "ast_hash": "470a108337045672fa7b806b23e8491b",
+    "semantic_hash": "470a108337045672fa7b806b23e8491b"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\blog.ts": {
+    "mtime": 1776473610.683514,
+    "ast_hash": "02f626c0d4925529ff01c4351b7f2a3a",
+    "semantic_hash": "02f626c0d4925529ff01c4351b7f2a3a"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\contact.ts": {
+    "mtime": 1776473610.683514,
+    "ast_hash": "d770ca7d58a6d9c6d1efce46916e4e3f",
+    "semantic_hash": "d770ca7d58a6d9c6d1efce46916e4e3f"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\home.ts": {
+    "mtime": 1776473610.6850176,
+    "ast_hash": "b6110c518fa0318b471b97a3e82a88fa",
+    "semantic_hash": "b6110c518fa0318b471b97a3e82a88fa"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\media.ts": {
+    "mtime": 1776473610.6850176,
+    "ast_hash": "05abe3cf3f101ce14fd984527fa81b15",
+    "semantic_hash": "05abe3cf3f101ce14fd984527fa81b15"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\messages.ts": {
+    "mtime": 1776473610.6860218,
+    "ast_hash": "8b2eff08666e49bf6f257f926c47a1e6",
+    "semantic_hash": "8b2eff08666e49bf6f257f926c47a1e6"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\projects.ts": {
+    "mtime": 1776473610.6860218,
+    "ast_hash": "46071fd189bd22f92d316441ba917d4d",
+    "semantic_hash": "46071fd189bd22f92d316441ba917d4d"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\service-catalog.ts": {
+    "mtime": 1777481160.629363,
+    "ast_hash": "f6660f195bddd0d88846463c6f0b020a",
+    "semantic_hash": "f6660f195bddd0d88846463c6f0b020a"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\services.ts": {
+    "mtime": 1776473610.6860218,
+    "ast_hash": "1b2771ccc60e10198205263f015f2d1a",
+    "semantic_hash": "1b2771ccc60e10198205263f015f2d1a"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\site-config.ts": {
+    "mtime": 1776473610.6860218,
+    "ast_hash": "a883b880638496d866bbfbaf8dd43514",
+    "semantic_hash": "a883b880638496d866bbfbaf8dd43514"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\skills.ts": {
+    "mtime": 1778804612.527593,
+    "ast_hash": "aa7a62290cbc812e42653930e20bd778",
+    "semantic_hash": "aa7a62290cbc812e42653930e20bd778"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\actions\\testimonials.ts": {
+    "mtime": 1778801963.9218345,
+    "ast_hash": "1d21b90e4c62b07509b09c917f36553f",
+    "semantic_hash": "1d21b90e4c62b07509b09c917f36553f"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\lib\\auth.ts": {
+    "mtime": 1776473610.6870222,
+    "ast_hash": "0bcdd0b016b3e20e17a1052df7ae34ed",
+    "semantic_hash": "0bcdd0b016b3e20e17a1052df7ae34ed"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\lib\\db.ts": {
+    "mtime": 1776473610.6870222,
+    "ast_hash": "c61ea2ff64c82dfd7ab26d207c04ee6b",
+    "semantic_hash": "c61ea2ff64c82dfd7ab26d207c04ee6b"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\lib\\rate-limit.ts": {
+    "mtime": 1776473610.6870222,
+    "ast_hash": "454adde4cc52a20575928d57794e5b8d",
+    "semantic_hash": "454adde4cc52a20575928d57794e5b8d"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\lib\\session.ts": {
+    "mtime": 1776473610.6870222,
+    "ast_hash": "5431cdca02338c073af8234e0d107bb5",
+    "semantic_hash": "5431cdca02338c073af8234e0d107bb5"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\lib\\translation-service.ts": {
+    "mtime": 1778805250.028991,
+    "ast_hash": "1c87691354179fbfcb8474eac62352de",
+    "semantic_hash": "1c87691354179fbfcb8474eac62352de"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\lib\\upload.ts": {
+    "mtime": 1776473610.688026,
+    "ast_hash": "87cfa755d3c3b0c941c8d6138bf6e986",
+    "semantic_hash": "87cfa755d3c3b0c941c8d6138bf6e986"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\models\\BlogPost.ts": {
+    "mtime": 1776473610.688026,
+    "ast_hash": "597f18d51fc2dcba2ff3c65c3b5c7e40",
+    "semantic_hash": "597f18d51fc2dcba2ff3c65c3b5c7e40"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\models\\ContactLog.ts": {
+    "mtime": 1776473610.689026,
+    "ast_hash": "4392d346ec271e6fbdfdfbe8c9ec9c8f",
+    "semantic_hash": "4392d346ec271e6fbdfdfbe8c9ec9c8f"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\models\\Project.ts": {
+    "mtime": 1776473610.689026,
+    "ast_hash": "047d54cd92577d2c2743b12f2633c9f2",
+    "semantic_hash": "047d54cd92577d2c2743b12f2633c9f2"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\models\\Service.ts": {
+    "mtime": 1776473610.689026,
+    "ast_hash": "65944e09604c8ce207ffa2759fe8a4ba",
+    "semantic_hash": "65944e09604c8ce207ffa2759fe8a4ba"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\models\\ServiceCatalog.ts": {
+    "mtime": 1777481141.4118521,
+    "ast_hash": "e2ee1821e036e061c0f9c848639c2cbb",
+    "semantic_hash": "e2ee1821e036e061c0f9c848639c2cbb"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\models\\SiteConfig.ts": {
+    "mtime": 1776473610.689026,
+    "ast_hash": "56b6c69d5258e1453cb7d0445e735cbd",
+    "semantic_hash": "56b6c69d5258e1453cb7d0445e735cbd"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\models\\Skill.ts": {
+    "mtime": 1776473610.689026,
+    "ast_hash": "f3a3c307321f58699b441f7666901ccb",
+    "semantic_hash": "f3a3c307321f58699b441f7666901ccb"
+  },
+  "H:\\projects\\portfolio\\src\\backend\\models\\Testimonial.ts": {
+    "mtime": 1778801940.6902797,
+    "ast_hash": "8217aef5ae1819b25b67c2e66e850996",
+    "semantic_hash": "8217aef5ae1819b25b67c2e66e850996"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\DynamicThreeBackground.tsx": {
+    "mtime": 1777488158.4246352,
+    "ast_hash": "4e37cefb20217d8ea35ace3e0a442a15",
+    "semantic_hash": "4e37cefb20217d8ea35ace3e0a442a15"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\Hero3DContainer.tsx": {
+    "mtime": 1776473610.6900258,
+    "ast_hash": "8c6c8e9aba6b1b422a68a5915997d436",
+    "semantic_hash": "8c6c8e9aba6b1b422a68a5915997d436"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\HeroGeometry.tsx": {
+    "mtime": 1776473610.6900258,
+    "ast_hash": "cf9cf374823d26bf90190108e811debc",
+    "semantic_hash": "cf9cf374823d26bf90190108e811debc"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\InteractiveBackground.tsx": {
+    "mtime": 1776473610.6900258,
+    "ast_hash": "57412cc896d8e4381d96fff47a8b8816",
+    "semantic_hash": "57412cc896d8e4381d96fff47a8b8816"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\Philosophy3D.tsx": {
+    "mtime": 1776473610.6900258,
+    "ast_hash": "1b3f27de77aa7ddea1c9555ff0f1d0f1",
+    "semantic_hash": "1b3f27de77aa7ddea1c9555ff0f1d0f1"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\Philosophy3DContainer.tsx": {
+    "mtime": 1776473610.6910257,
+    "ast_hash": "9d088e1810b11e8a1e1d3b66cd25875b",
+    "semantic_hash": "9d088e1810b11e8a1e1d3b66cd25875b"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\TechStack3D.tsx": {
+    "mtime": 1776473610.6919248,
+    "ast_hash": "e9ac85b71f4a16cbada43aade92f9468",
+    "semantic_hash": "e9ac85b71f4a16cbada43aade92f9468"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\TechStack3DContainer.tsx": {
+    "mtime": 1776473610.6919248,
+    "ast_hash": "3a9586e633ae2639c7f504f8dd13294b",
+    "semantic_hash": "3a9586e633ae2639c7f504f8dd13294b"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\3d\\ThreeBackground.tsx": {
+    "mtime": 1780770501.9880219,
+    "ast_hash": "a877ede16346f2a974077177e22f35af",
+    "semantic_hash": "a877ede16346f2a974077177e22f35af"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\AnimatedBackground.tsx": {
+    "mtime": 1776473610.6919248,
+    "ast_hash": "8ffc3338d58b7fe8462b9adde042ea9b",
+    "semantic_hash": "8ffc3338d58b7fe8462b9adde042ea9b"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ContactForm.tsx": {
+    "mtime": 1776473610.6919248,
+    "ast_hash": "03230dd2f990d775eb06e6b124d612f1",
+    "semantic_hash": "03230dd2f990d775eb06e6b124d612f1"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ContactFormContainer.tsx": {
+    "mtime": 1780694393.2097332,
+    "ast_hash": "331a482e425cc40781a88a1844ee929d",
+    "semantic_hash": "331a482e425cc40781a88a1844ee929d"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ContactInfoCard.tsx": {
+    "mtime": 1780691219.5799818,
+    "ast_hash": "3d5c7a98cc90bd2c12901f30a02fbbbb",
+    "semantic_hash": "3d5c7a98cc90bd2c12901f30a02fbbbb"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\CookieConsent.tsx": {
+    "mtime": 1776473610.6929288,
+    "ast_hash": "b34f6fff22d061be527e062b5a5c969d",
+    "semantic_hash": "b34f6fff22d061be527e062b5a5c969d"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\Footer.tsx": {
+    "mtime": 1777488363.3523405,
+    "ast_hash": "819513770a8f3daa93e19c335549cf5e",
+    "semantic_hash": "819513770a8f3daa93e19c335549cf5e"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\GlobalBackground.tsx": {
+    "mtime": 1776473610.6939278,
+    "ast_hash": "e234710daaf516df47cc8e5e7ce4c919",
+    "semantic_hash": "e234710daaf516df47cc8e5e7ce4c919"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\HeroHeader.tsx": {
+    "mtime": 1780772640.677907,
+    "ast_hash": "25dca51deb3e2e6adcbc3ac5e090efb4",
+    "semantic_hash": "25dca51deb3e2e6adcbc3ac5e090efb4"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\LocaleSwitcher.tsx": {
+    "mtime": 1776473610.6939278,
+    "ast_hash": "060771fb078425ef6434ed8b29389355",
+    "semantic_hash": "060771fb078425ef6434ed8b29389355"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\Navbar.tsx": {
+    "mtime": 1777488361.162241,
+    "ast_hash": "a4c1f4f7a0600bf12971ce9487f0138e",
+    "semantic_hash": "a4c1f4f7a0600bf12971ce9487f0138e"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\NavbarContainer.tsx": {
+    "mtime": 1776473610.6939278,
+    "ast_hash": "8c6fc0efc1ebe489075ebe1f955b7c90",
+    "semantic_hash": "8c6fc0efc1ebe489075ebe1f955b7c90"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ProjectCTA.tsx": {
+    "mtime": 1778801712.685281,
+    "ast_hash": "a0c33deb06923505cfa71485aed0d670",
+    "semantic_hash": "a0c33deb06923505cfa71485aed0d670"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ScrollToTop.tsx": {
+    "mtime": 1776473610.6939278,
+    "ast_hash": "e19e38ef328f29a444fcadcbffa5d1db",
+    "semantic_hash": "e19e38ef328f29a444fcadcbffa5d1db"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ServicesSection.tsx": {
+    "mtime": 1778802759.0219758,
+    "ast_hash": "ec6058c4bce9e72fe5b915c03c415ce2",
+    "semantic_hash": "ec6058c4bce9e72fe5b915c03c415ce2"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\SocialProof.tsx": {
+    "mtime": 1778803881.6468005,
+    "ast_hash": "2b210cd65635c4643407dcb14660e430",
+    "semantic_hash": "2b210cd65635c4643407dcb14660e430"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\SpotlightCard.tsx": {
+    "mtime": 1776473610.695431,
+    "ast_hash": "82c9e69cb09505145ed7a5e102db1f2f",
+    "semantic_hash": "82c9e69cb09505145ed7a5e102db1f2f"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\TestimonialsSection.tsx": {
+    "mtime": 1778801990.673765,
+    "ast_hash": "fa104d10e701f9537eef14282baf9a74",
+    "semantic_hash": "fa104d10e701f9537eef14282baf9a74"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ThemeToggle.tsx": {
+    "mtime": 1776473610.695431,
+    "ast_hash": "17e1895a422d11c11624047b11c17953",
+    "semantic_hash": "17e1895a422d11c11624047b11c17953"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\about\\ExperienceTimeline.tsx": {
+    "mtime": 1776473610.695431,
+    "ast_hash": "dddfb62a1efcd1c02a6ad90a1ca09154",
+    "semantic_hash": "dddfb62a1efcd1c02a6ad90a1ca09154"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\about\\PersonalDetails.tsx": {
+    "mtime": 1776473610.695431,
+    "ast_hash": "afc70f47ce56237558a857d1f9c530c3",
+    "semantic_hash": "afc70f47ce56237558a857d1f9c530c3"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\about\\ProfileHero.tsx": {
+    "mtime": 1776473610.6964357,
+    "ast_hash": "93a27df100acee3424933d6937e62552",
+    "semantic_hash": "93a27df100acee3424933d6937e62552"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\about\\SectionWrapper.tsx": {
+    "mtime": 1776473610.6964357,
+    "ast_hash": "81512a74607f0c4c841583562a24441b",
+    "semantic_hash": "81512a74607f0c4c841583562a24441b"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\AdminDashboardClient.tsx": {
+    "mtime": 1778802175.5273685,
+    "ast_hash": "ce8f7b10f92496e448d57b1568743576",
+    "semantic_hash": "ce8f7b10f92496e448d57b1568743576"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\about\\AboutManager.tsx": {
+    "mtime": 1776473610.6964357,
+    "ast_hash": "5a35862e5175b977158054fcac2dbddb",
+    "semantic_hash": "5a35862e5175b977158054fcac2dbddb"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\blog\\BlogManager.tsx": {
+    "mtime": 1776473610.6974351,
+    "ast_hash": "3e381c974602a0daaf03b79fed453afd",
+    "semantic_hash": "3e381c974602a0daaf03b79fed453afd"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\blog\\PostEditorDialog.tsx": {
+    "mtime": 1776473610.6974351,
+    "ast_hash": "8bb80d94611493349a4e991866f0a984",
+    "semantic_hash": "8bb80d94611493349a4e991866f0a984"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\messages\\MessagesList.tsx": {
+    "mtime": 1776473610.6974351,
+    "ast_hash": "b7d4199cc5dc67529aca0a4b0f0d3fbe",
+    "semantic_hash": "b7d4199cc5dc67529aca0a4b0f0d3fbe"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\projects\\AddProjectDialog.tsx": {
+    "mtime": 1776473610.6984384,
+    "ast_hash": "6ce26390fb33c7b56b142ff13b66b9b8",
+    "semantic_hash": "6ce26390fb33c7b56b142ff13b66b9b8"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\projects\\EditProjectDialog.tsx": {
+    "mtime": 1776473610.6984384,
+    "ast_hash": "d41fd0cf875f379701a80414be474f95",
+    "semantic_hash": "d41fd0cf875f379701a80414be474f95"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\projects\\ProjectForm.tsx": {
+    "mtime": 1776473610.6984384,
+    "ast_hash": "da770c7b27283db2681b44e7d408305b",
+    "semantic_hash": "da770c7b27283db2681b44e7d408305b"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\projects\\ProjectsManager.tsx": {
+    "mtime": 1776473610.6984384,
+    "ast_hash": "737aa678eabf47a334556dd17e607d64",
+    "semantic_hash": "737aa678eabf47a334556dd17e607d64"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\security\\ChangePasswordForm.tsx": {
+    "mtime": 1776473610.6994386,
+    "ast_hash": "5e4a704a44c46026c46ae71e46cff543",
+    "semantic_hash": "5e4a704a44c46026c46ae71e46cff543"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\services\\AddServiceDialog.tsx": {
+    "mtime": 1776473610.7004387,
+    "ast_hash": "714aab1680c63d7fa1de7cf3f6b3e77a",
+    "semantic_hash": "714aab1680c63d7fa1de7cf3f6b3e77a"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\services\\CatalogMetaForm.tsx": {
+    "mtime": 1777481361.7269037,
+    "ast_hash": "8914c9c462d9f2201608944afe174a31",
+    "semantic_hash": "8914c9c462d9f2201608944afe174a31"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\services\\EditServiceDialog.tsx": {
+    "mtime": 1776473610.7004387,
+    "ast_hash": "90ba0aefb9fb335df2468b35710e7c8f",
+    "semantic_hash": "90ba0aefb9fb335df2468b35710e7c8f"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\services\\IconPicker.tsx": {
+    "mtime": 1776473610.7004387,
+    "ast_hash": "6c58ef8eee41db9438586047dca2ecd4",
+    "semantic_hash": "6c58ef8eee41db9438586047dca2ecd4"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\services\\ServiceCatalogManager.tsx": {
+    "mtime": 1777481469.577505,
+    "ast_hash": "49d887dbc969b286e0ab271e6b852ea8",
+    "semantic_hash": "49d887dbc969b286e0ab271e6b852ea8"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\services\\ServiceForm.tsx": {
+    "mtime": 1776473610.7004387,
+    "ast_hash": "2e12da100ea55f63e0593b18708f8283",
+    "semantic_hash": "2e12da100ea55f63e0593b18708f8283"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\services\\ServicesManager.tsx": {
+    "mtime": 1776473610.7014384,
+    "ast_hash": "0d76aa0d5a49e936ea07b6e9550398d9",
+    "semantic_hash": "0d76aa0d5a49e936ea07b6e9550398d9"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\settings\\BackupManager.tsx": {
+    "mtime": 1776473610.7014384,
+    "ast_hash": "d915762cc0afc901863e0f59a1f1de20",
+    "semantic_hash": "d915762cc0afc901863e0f59a1f1de20"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\settings\\ContactInfoForm.tsx": {
+    "mtime": 1777475446.8733182,
+    "ast_hash": "ce4a864c5d27b4ea33aa12da2efb3e08",
+    "semantic_hash": "ce4a864c5d27b4ea33aa12da2efb3e08"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\settings\\GlobalConfigForm.tsx": {
+    "mtime": 1776473610.7014384,
+    "ast_hash": "345988c3deb7f3bc4a62e11fdc7429ed",
+    "semantic_hash": "345988c3deb7f3bc4a62e11fdc7429ed"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\DeleteConfirmDialog.tsx": {
+    "mtime": 1776473610.702438,
+    "ast_hash": "e49b6712447ba4134cdeaaafb852bf6b",
+    "semantic_hash": "e49b6712447ba4134cdeaaafb852bf6b"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\ImageUpload.tsx": {
+    "mtime": 1776473610.702438,
+    "ast_hash": "724e710019c3cf8a9e75ea303412324a",
+    "semantic_hash": "724e710019c3cf8a9e75ea303412324a"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\RichTextEditor.tsx": {
+    "mtime": 1776473610.702438,
+    "ast_hash": "5629fa9a3d0a7b338d29136211d73391",
+    "semantic_hash": "5629fa9a3d0a7b338d29136211d73391"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\SiteConfigForm.tsx": {
+    "mtime": 1776473610.702438,
+    "ast_hash": "6cdd565236498abf511091329d6b5dfa",
+    "semantic_hash": "6cdd565236498abf511091329d6b5dfa"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\SocialLinksForm.tsx": {
+    "mtime": 1777476515.9958496,
+    "ast_hash": "1a75480044dd8808eec27c2e7f5fdcac",
+    "semantic_hash": "1a75480044dd8808eec27c2e7f5fdcac"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\SortableItem.tsx": {
+    "mtime": 1776473610.704072,
+    "ast_hash": "bb317620652b23b5f34c797e3520accd",
+    "semantic_hash": "bb317620652b23b5f34c797e3520accd"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\extensions\\ResizableImageComponent.tsx": {
+    "mtime": 1776473610.704072,
+    "ast_hash": "a82b19b984f984805319fa900a780276",
+    "semantic_hash": "a82b19b984f984805319fa900a780276"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\extensions\\ResizableYoutubeComponent.tsx": {
+    "mtime": 1776473610.704072,
+    "ast_hash": "4be4415a3e94a7876347f8b6f01258e1",
+    "semantic_hash": "4be4415a3e94a7876347f8b6f01258e1"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\shared\\extensions\\simple-font-size.ts": {
+    "mtime": 1776473610.704072,
+    "ast_hash": "d211e6e149e490030e9f2509460765d8",
+    "semantic_hash": "d211e6e149e490030e9f2509460765d8"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\skills\\AddSkillDialog.tsx": {
+    "mtime": 1778804642.4875739,
+    "ast_hash": "2ee76a8946d86aec9478d92cbfb8870d",
+    "semantic_hash": "2ee76a8946d86aec9478d92cbfb8870d"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\skills\\EditSkillDialog.tsx": {
+    "mtime": 1778804631.6506424,
+    "ast_hash": "4fb9789686eebd49ca3287b401692199",
+    "semantic_hash": "4fb9789686eebd49ca3287b401692199"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\skills\\SkillForm.tsx": {
+    "mtime": 1776473610.7050748,
+    "ast_hash": "90a106d7f76dd4d628a071da9c71dfb5",
+    "semantic_hash": "90a106d7f76dd4d628a071da9c71dfb5"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\skills\\SkillsManager.tsx": {
+    "mtime": 1776473610.7050748,
+    "ast_hash": "c4feb2471f00ecdb28c31e6b1de4725c",
+    "semantic_hash": "c4feb2471f00ecdb28c31e6b1de4725c"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\admin\\testimonials\\TestimonialsManager.tsx": {
+    "mtime": 1778802253.2515464,
+    "ast_hash": "d10a960af4a27167a5946068a15d16b8",
+    "semantic_hash": "d10a960af4a27167a5946068a15d16b8"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\blog\\BlogCard.tsx": {
+    "mtime": 1777488878.2916815,
+    "ast_hash": "3ad99c4f303bca58fd8f5526af7f4b70",
+    "semantic_hash": "3ad99c4f303bca58fd8f5526af7f4b70"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\blog\\BlogList.tsx": {
+    "mtime": 1776473610.7060792,
+    "ast_hash": "bdc6cc4d3c2892a6426d408c00b16f74",
+    "semantic_hash": "bdc6cc4d3c2892a6426d408c00b16f74"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\services\\CatalogSection.tsx": {
+    "mtime": 1777483533.5291803,
+    "ast_hash": "7b1125ac1f44f6850ce9ca267b1a81ec",
+    "semantic_hash": "7b1125ac1f44f6850ce9ca267b1a81ec"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\services\\TermsAccordion.tsx": {
+    "mtime": 1777481173.0005972,
+    "ast_hash": "00af247d8e99efffd29b0532c9d526e6",
+    "semantic_hash": "00af247d8e99efffd29b0532c9d526e6"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\theme-provider.tsx": {
+    "mtime": 1776473610.7060792,
+    "ast_hash": "173821ee3e199a9f34900afc44f3f8cb",
+    "semantic_hash": "173821ee3e199a9f34900afc44f3f8cb"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\ImageZoomWrapper.tsx": {
+    "mtime": 1776473610.7060792,
+    "ast_hash": "33b31dff2fab56c761eb34e030bd3ce9",
+    "semantic_hash": "33b31dff2fab56c761eb34e030bd3ce9"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\Lightbox.tsx": {
+    "mtime": 1776473610.707079,
+    "ast_hash": "4452fee4a4799c4e385c84902f98710a",
+    "semantic_hash": "4452fee4a4799c4e385c84902f98710a"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\alert-dialog.tsx": {
+    "mtime": 1776473610.707079,
+    "ast_hash": "31ff7ebea9dd9ebb0815de3dcaf1460a",
+    "semantic_hash": "31ff7ebea9dd9ebb0815de3dcaf1460a"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\badge.tsx": {
+    "mtime": 1776473610.707079,
+    "ast_hash": "028d9350c0862b7d8c85e833f15387f8",
+    "semantic_hash": "028d9350c0862b7d8c85e833f15387f8"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\button.tsx": {
+    "mtime": 1776473610.707079,
+    "ast_hash": "71e2f5c166ca40fcc53a7eea911aa689",
+    "semantic_hash": "71e2f5c166ca40fcc53a7eea911aa689"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\card.tsx": {
+    "mtime": 1776473610.7080793,
+    "ast_hash": "5f5b2f9a1a9320e102ce805e764debbb",
+    "semantic_hash": "5f5b2f9a1a9320e102ce805e764debbb"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\checkbox.tsx": {
+    "mtime": 1776473610.7080793,
+    "ast_hash": "a0f4c7dbec92981e943965e81b40663d",
+    "semantic_hash": "a0f4c7dbec92981e943965e81b40663d"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\dialog.tsx": {
+    "mtime": 1776473610.7080793,
+    "ast_hash": "cbdd0899febfc60b815a9d2e3ff6df2c",
+    "semantic_hash": "cbdd0899febfc60b815a9d2e3ff6df2c"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\dropdown-menu.tsx": {
+    "mtime": 1776473610.7080793,
+    "ast_hash": "ec1679989ddfb60e9b521cd30641f5ba",
+    "semantic_hash": "ec1679989ddfb60e9b521cd30641f5ba"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\error-boundary.tsx": {
+    "mtime": 1776473610.7080793,
+    "ast_hash": "3abd3d5441fd9ce998bb4558994eb77c",
+    "semantic_hash": "3abd3d5441fd9ce998bb4558994eb77c"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\form.tsx": {
+    "mtime": 1776473610.7095826,
+    "ast_hash": "06d92acddbec52d56c0c1e82d2c5ab08",
+    "semantic_hash": "06d92acddbec52d56c0c1e82d2c5ab08"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\input.tsx": {
+    "mtime": 1776473610.7095826,
+    "ast_hash": "87262e82231edcd648c0a0ea0b96964d",
+    "semantic_hash": "87262e82231edcd648c0a0ea0b96964d"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\label.tsx": {
+    "mtime": 1776473610.7095826,
+    "ast_hash": "b62e8109311906b1bf11ad0cb5cec1be",
+    "semantic_hash": "b62e8109311906b1bf11ad0cb5cec1be"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\popover.tsx": {
+    "mtime": 1776473610.7095826,
+    "ast_hash": "1138bb7a170deb7e9e818ab0cc759cab",
+    "semantic_hash": "1138bb7a170deb7e9e818ab0cc759cab"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\scroll-area.tsx": {
+    "mtime": 1776473610.7095826,
+    "ast_hash": "979e456bac463b8114e751778a413a15",
+    "semantic_hash": "979e456bac463b8114e751778a413a15"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\tabs.tsx": {
+    "mtime": 1776473610.7105865,
+    "ast_hash": "beb8f6bac79e06d7ca762c9872e323e5",
+    "semantic_hash": "beb8f6bac79e06d7ca762c9872e323e5"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\components\\ui\\textarea.tsx": {
+    "mtime": 1776473610.7105865,
+    "ast_hash": "61795718edf8d0baac10f124662a6e99",
+    "semantic_hash": "61795718edf8d0baac10f124662a6e99"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\constants\\icons.ts": {
+    "mtime": 1776473610.7105865,
+    "ast_hash": "7e5b0fd7ad54782045f12cc78f0c46e1",
+    "semantic_hash": "7e5b0fd7ad54782045f12cc78f0c46e1"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\lib\\sanitize.ts": {
+    "mtime": 1776473610.7105865,
+    "ast_hash": "436bf09c7b34e906694b527c54cec35f",
+    "semantic_hash": "436bf09c7b34e906694b527c54cec35f"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\lib\\utils.ts": {
+    "mtime": 1776473610.7115867,
+    "ast_hash": "1d8011eb18769078bf77502b220daa5e",
+    "semantic_hash": "1d8011eb18769078bf77502b220daa5e"
+  },
+  "H:\\projects\\portfolio\\src\\frontend\\lib\\validations\\contact.ts": {
+    "mtime": 1776473610.7115867,
+    "ast_hash": "dc1b2d4caff865a6967984a15620acea",
+    "semantic_hash": "dc1b2d4caff865a6967984a15620acea"
+  },
+  "H:\\projects\\portfolio\\src\\localization\\navigation.ts": {
+    "mtime": 1776473610.7115867,
+    "ast_hash": "d0d75e487f5ad97a86da8e942c44cd10",
+    "semantic_hash": "d0d75e487f5ad97a86da8e942c44cd10"
+  },
+  "H:\\projects\\portfolio\\src\\localization\\request.ts": {
+    "mtime": 1776473610.7115867,
+    "ast_hash": "c76f119d98531bca84a00000a020c493",
+    "semantic_hash": "c76f119d98531bca84a00000a020c493"
+  },
+  "H:\\projects\\portfolio\\src\\localization\\routing.ts": {
+    "mtime": 1780691194.3311098,
+    "ast_hash": "1a00f18f5594ec477f484c6223553a55",
+    "semantic_hash": "1a00f18f5594ec477f484c6223553a55"
+  },
+  "H:\\projects\\portfolio\\src\\proxy.ts": {
+    "mtime": 1780773703.2990944,
+    "ast_hash": "6c6a82b35cdbbeea11b98062ed015cbd",
+    "semantic_hash": "6c6a82b35cdbbeea11b98062ed015cbd"
+  },
+  "H:\\projects\\portfolio\\tsconfig.json": {
+    "mtime": 1780770507.738944,
+    "ast_hash": "ab3e2e71109ced7b5309bd59f46ba0f0",
+    "semantic_hash": "ab3e2e71109ced7b5309bd59f46ba0f0"
+  },
+  "H:\\projects\\portfolio\\AGENTS.md": {
+    "mtime": 1776473610.6519678,
+    "ast_hash": "04fe0d18e3e76694099f93edf197748b",
+    "semantic_hash": "04fe0d18e3e76694099f93edf197748b"
+  },
+  "H:\\projects\\portfolio\\DESIGN.md": {
+    "mtime": 1781617016.0407586,
+    "ast_hash": "7c370cbaea1a80cf8f3961e97d2eb955",
+    "semantic_hash": "7c370cbaea1a80cf8f3961e97d2eb955"
+  },
+  "H:\\projects\\portfolio\\PRODUCT.md": {
+    "mtime": 1781616718.5605469,
+    "ast_hash": "9f0d1638bc6f156f31c56a1017b07caa",
+    "semantic_hash": "9f0d1638bc6f156f31c56a1017b07caa"
+  },
+  "H:\\projects\\portfolio\\README.md": {
+    "mtime": 1776473610.6539676,
+    "ast_hash": "f3e5dc993ef0b3f94614eb216c4dcea6",
+    "semantic_hash": "f3e5dc993ef0b3f94614eb216c4dcea6"
+  },
+  "H:\\projects\\portfolio\\docker-compose.yml": {
+    "mtime": 1776473610.6539676,
+    "ast_hash": "2ca7906c756033ffe093f48080348b17",
+    "semantic_hash": "2ca7906c756033ffe093f48080348b17"
+  },
+  "H:\\projects\\portfolio\\prd.md": {
+    "mtime": 1776473610.6579826,
+    "ast_hash": "a6b88f6a14cb002b9de16732434e65c6",
+    "semantic_hash": "a6b88f6a14cb002b9de16732434e65c6"
+  },
+  "H:\\projects\\portfolio\\public\\google0b0f0526349744b0.html": {
+    "mtime": 1776473610.6589878,
+    "ast_hash": "8c3c5e456d2734bb97080e19a2046ae7",
+    "semantic_hash": "8c3c5e456d2734bb97080e19a2046ae7"
+  },
+  "H:\\projects\\portfolio\\public\\llms.txt": {
+    "mtime": 1780691199.6466355,
+    "ast_hash": "c717644ea880dbddc13d600917978940",
+    "semantic_hash": "c717644ea880dbddc13d600917978940"
+  },
+  "H:\\projects\\portfolio\\zanabili.dev_20260606_145852_report.md": {
+    "mtime": 1780772560.0804634,
+    "ast_hash": "5b160a6c401430ffe63df411bc7e7e4f",
+    "semantic_hash": "5b160a6c401430ffe63df411bc7e7e4f"
+  },
+  "H:\\projects\\portfolio\\public\\file.svg": {
+    "mtime": 1776473610.6589878,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71"
+  },
+  "H:\\projects\\portfolio\\public\\globe.svg": {
+    "mtime": 1776473610.6589878,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": "2aaafa6a49b6563925fe440891e32717"
+  },
+  "H:\\projects\\portfolio\\public\\next.svg": {
+    "mtime": 1776473610.6589878,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": "8e061864f388b47f33a1c3780831193e"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237060185-OIP.webp": {
+    "mtime": 1776473610.6599894,
+    "ast_hash": "fb336623a553b7759f72342067f880b2",
+    "semantic_hash": "fb336623a553b7759f72342067f880b2"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237249623-OIP.webp": {
+    "mtime": 1776473610.6599894,
+    "ast_hash": "b4b0d0385cf655c437ebd380e7896686",
+    "semantic_hash": "b4b0d0385cf655c437ebd380e7896686"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237291932-javascript-icon-png-favpng-ruDBDhxzVxWHgXXtH2Hi1XzJf.jpg": {
+    "mtime": 1776473610.6599894,
+    "ast_hash": "970ea0c9d5d94816a50710bbc417e145",
+    "semantic_hash": "970ea0c9d5d94816a50710bbc417e145"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237342861-OIP.webp": {
+    "mtime": 1776473610.6599894,
+    "ast_hash": "0284359ce9ed16a07990e1b53d73c951",
+    "semantic_hash": "0284359ce9ed16a07990e1b53d73c951"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237394307-OIP.webp": {
+    "mtime": 1776473610.661986,
+    "ast_hash": "f8bce7dfbd7399bbce93514414307ef7",
+    "semantic_hash": "f8bce7dfbd7399bbce93514414307ef7"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237438523-OIP.webp": {
+    "mtime": 1776473610.661986,
+    "ast_hash": "814b6bfb0b0a4bcc705a000387e2e675",
+    "semantic_hash": "814b6bfb0b0a4bcc705a000387e2e675"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237477295-png-transparent-redis-original-wordmark-logo-icon.png": {
+    "mtime": 1776473610.662987,
+    "ast_hash": "354eb52e07da5b91c53ab4532b662c8d",
+    "semantic_hash": "354eb52e07da5b91c53ab4532b662c8d"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237524854-OIP.webp": {
+    "mtime": 1776473610.662987,
+    "ast_hash": "37e983436aec8066f08f09f56b58fdcb",
+    "semantic_hash": "37e983436aec8066f08f09f56b58fdcb"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237525155-OIP.webp": {
+    "mtime": 1776473610.662987,
+    "ast_hash": "37e983436aec8066f08f09f56b58fdcb",
+    "semantic_hash": "37e983436aec8066f08f09f56b58fdcb"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237581469-OIP.webp": {
+    "mtime": 1776473610.662987,
+    "ast_hash": "eaafd085db7c25087e8d90b32f5d077d",
+    "semantic_hash": "eaafd085db7c25087e8d90b32f5d077d"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237667732-OIP.webp": {
+    "mtime": 1776473610.662987,
+    "ast_hash": "7757c60d3641da6f3b489845b0a0a525",
+    "semantic_hash": "7757c60d3641da6f3b489845b0a0a525"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237717644-OIP.webp": {
+    "mtime": 1776473610.6639864,
+    "ast_hash": "455ac878a39a5b17e2091795e038ed20",
+    "semantic_hash": "455ac878a39a5b17e2091795e038ed20"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237753654-OIP.webp": {
+    "mtime": 1776473610.6639864,
+    "ast_hash": "e36aa6dbbc19095d10c01b24f3bb82ec",
+    "semantic_hash": "e36aa6dbbc19095d10c01b24f3bb82ec"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237784903-OIP.webp": {
+    "mtime": 1776473610.6639864,
+    "ast_hash": "01292e5aa28175d9d3552138495952d8",
+    "semantic_hash": "01292e5aa28175d9d3552138495952d8"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237834068-OIP.webp": {
+    "mtime": 1776473610.6639864,
+    "ast_hash": "d1673f4ac6e7e1e7f0e6dd5dcc3a01ea",
+    "semantic_hash": "d1673f4ac6e7e1e7f0e6dd5dcc3a01ea"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237874410-OIP.webp": {
+    "mtime": 1776473610.6639864,
+    "ast_hash": "b73273fda4a5040c500ba1048dcf9e45",
+    "semantic_hash": "b73273fda4a5040c500ba1048dcf9e45"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237915191-OIP.webp": {
+    "mtime": 1776473610.6639864,
+    "ast_hash": "d88618a111d1f703a98e2c6ff81a8eb7",
+    "semantic_hash": "d88618a111d1f703a98e2c6ff81a8eb7"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237948724-OIP.webp": {
+    "mtime": 1776473610.6639864,
+    "ast_hash": "cb85de5d64ebd04945df6a7af357e362",
+    "semantic_hash": "cb85de5d64ebd04945df6a7af357e362"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766237978547-OIP.webp": {
+    "mtime": 1776473610.6654902,
+    "ast_hash": "dcec759ca469f8524112e31f3085abbe",
+    "semantic_hash": "dcec759ca469f8524112e31f3085abbe"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766238024330-OIP.webp": {
+    "mtime": 1776473610.6654902,
+    "ast_hash": "112f834a63b774ef3527c21eb4c6f130",
+    "semantic_hash": "112f834a63b774ef3527c21eb4c6f130"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766238080553-OIP.webp": {
+    "mtime": 1776473610.6654902,
+    "ast_hash": "745247e1bf2851f22634f3fa9725f178",
+    "semantic_hash": "745247e1bf2851f22634f3fa9725f178"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766242276319-OIP.webp": {
+    "mtime": 1776473610.6654902,
+    "ast_hash": "effeb1b56e9f7149ac9a1dbd4856520c",
+    "semantic_hash": "effeb1b56e9f7149ac9a1dbd4856520c"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766243986542-Screenshot2025-12-20160626.png": {
+    "mtime": 1776473610.6664941,
+    "ast_hash": "318a4998b2e12a8f9108f463a0cdc9a6",
+    "semantic_hash": "318a4998b2e12a8f9108f463a0cdc9a6"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766245180848-unnamed.jpg": {
+    "mtime": 1776473610.6674948,
+    "ast_hash": "7e75799169742b2dc620b3f27971038d",
+    "semantic_hash": "7e75799169742b2dc620b3f27971038d"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766296523899-unnamed.jpg": {
+    "mtime": 1776473610.6684985,
+    "ast_hash": "acd0f164045af07134ef5fe80839d0a1",
+    "semantic_hash": "acd0f164045af07134ef5fe80839d0a1"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766296545516-unnamed.jpg": {
+    "mtime": 1776473610.6684985,
+    "ast_hash": "acd0f164045af07134ef5fe80839d0a1",
+    "semantic_hash": "acd0f164045af07134ef5fe80839d0a1"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766296609274-unnamed.jpg": {
+    "mtime": 1776473610.6694984,
+    "ast_hash": "acd0f164045af07134ef5fe80839d0a1",
+    "semantic_hash": "acd0f164045af07134ef5fe80839d0a1"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766376590715-unnamed.jpg": {
+    "mtime": 1776473610.6694984,
+    "ast_hash": "f2fd3605eea05229cbe8c5e12fd8f104",
+    "semantic_hash": "f2fd3605eea05229cbe8c5e12fd8f104"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766376806705-dd.jpg": {
+    "mtime": 1776473610.6734972,
+    "ast_hash": "2eff432131c38bafa177c6764f1f5704",
+    "semantic_hash": "2eff432131c38bafa177c6764f1f5704"
+  },
+  "H:\\projects\\portfolio\\public\\uploads\\1766378398336-unnamed.jpg": {
+    "mtime": 1776473610.6744988,
+    "ast_hash": "f2fd3605eea05229cbe8c5e12fd8f104",
+    "semantic_hash": "f2fd3605eea05229cbe8c5e12fd8f104"
+  },
+  "H:\\projects\\portfolio\\public\\vercel.svg": {
+    "mtime": 1776473610.6754978,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": "c0af2f507b369b085b35ef4bbe3bcf1e"
+  },
+  "H:\\projects\\portfolio\\public\\window.svg": {
+    "mtime": 1776473610.6760018,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": "a2760511c65806022ad20adf74370ff3"
+  }
+}

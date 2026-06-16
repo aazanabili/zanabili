@@ -9,7 +9,7 @@ const rateLimiter = new RateLimiterMemory({
 export async function rateLimit(key: string) {
     try {
         await rateLimiter.consume(key);
-    } catch (rejRes) {
+    } catch (_rejRes) {
         throw new Error("Too many requests. Please try again later.");
     }
 }

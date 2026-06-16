@@ -89,12 +89,46 @@ export default async function ProjectDetailPage({ params }: Props) {
         ...(project.createdAt ? { "dateCreated": new Date(project.createdAt).toISOString() } : {}),
     };
 
+    const breadcrumbLabels: Record<string, [string, string]> = {
+        en: ["Home", "Projects"],
+        ar: ["الرئيسية", "المشاريع"],
+        de: ["Startseite", "Projekte"],
+    };
+    const [homeLabel, projectsLabel] = breadcrumbLabels[locale] || breadcrumbLabels.en;
+    const breadcrumbLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": homeLabel,
+                "item": `${BASE_URL}/${locale}`,
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": projectsLabel,
+                "item": `${BASE_URL}/${locale}/projects`,
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": title,
+            },
+        ],
+    };
+
     return (
         <div className="flex min-h-screen flex-col">
             <NavbarContainer />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
             />
             <main className="flex-grow">
                 <article className="container mx-auto py-12 px-4 md:px-6 max-w-5xl">

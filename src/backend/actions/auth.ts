@@ -30,7 +30,10 @@ export async function loginAdmin(formData: FormData) {
         isPasswordCorrect = await verifyPassword(password, securityConfig.content.adminPasswordHash);
     } else {
         // Fallback to environment variable if no password in database
-        const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+        const adminPassword = process.env.ADMIN_PASSWORD;
+        if (!adminPassword) {
+            return { error: "Authentication is not configured. Contact the administrator." };
+        }
         isPasswordCorrect = password === adminPassword;
     }
 
@@ -41,6 +44,7 @@ export async function loginAdmin(formData: FormData) {
         (await cookies()).set("admin_session", token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
+            sameSite: "strict" as const,
             path: "/",
             maxAge: 60 * 60 * 24, // 1 day
         });
@@ -76,7 +80,10 @@ export async function changeAdminPassword(formData: FormData) {
     if (securityConfig && securityConfig.content?.adminPasswordHash) {
         isOldPasswordCorrect = await verifyPassword(oldPassword, securityConfig.content.adminPasswordHash);
     } else {
-        const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+        const adminPassword = process.env.ADMIN_PASSWORD;
+        if (!adminPassword) {
+            return { error: "Authentication is not configured." };
+        }
         isOldPasswordCorrect = oldPassword === adminPassword;
     }
 

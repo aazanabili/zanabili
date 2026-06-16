@@ -6,6 +6,22 @@ import { revalidatePath } from "next/cache";
 import { saveUploadedFile, deleteFile } from "@/backend/lib/upload";
 import { translateLocalizedField } from "@/backend/lib/translation-service";
 import { requireAuth } from "@/backend/lib/auth";
+import { z } from "zod";
+
+const LocalizedString = z.object({
+    en: z.string().max(100000),
+    ar: z.string().max(100000).optional().default(""),
+    de: z.string().max(100000).optional().default(""),
+});
+
+const SkillSchema = z.object({
+    name: LocalizedString.refine(d => d.en.length > 0, { message: "English name is required" }).optional(),
+    description: LocalizedString.optional(),
+    category: z.string().max(100).optional(),
+    proficiency: z.number().min(0).max(100).optional(),
+    icon: z.string().max(500).optional(),
+    image: z.any().optional(),
+});
 
 // --- Skills ---
 export async function getSkills() {
@@ -14,35 +30,36 @@ export async function getSkills() {
     return JSON.parse(JSON.stringify(skills));
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function addSkill(data: any) {
     await requireAuth();
     await dbConnect();
 
     try {
+        const validated = SkillSchema.parse(data);
         // Check if image is a File and save it
         if (data.image instanceof File) {
             const imageUrl = await saveUploadedFile(data.image);
             if (imageUrl) {
-                data.image = imageUrl;
-            } else {
-                delete data.image; // failed or empty
+                (validated as Record<string, unknown>).image = imageUrl;
             }
         }
 
         // Translation is best-effort — don't block saving
         try {
-            if (data.name) await translateLocalizedField(data.name);
-            if (data.description) await translateLocalizedField(data.description);
+            if (validated.name) await translateLocalizedField(validated.name);
+            if (validated.description) await translateLocalizedField(validated.description);
         } catch (translationError) {
             console.warn("Translation failed, saving without translations:", translationError);
         }
 
-        await Skill.create(data);
+        await Skill.create(validated);
         revalidatePath("/");
         revalidatePath("/admin");
         return { success: true };
     } catch (error: any) {
+        if (error instanceof z.ZodError) {
+            return { success: false, error: error.issues.map(e => e.message).join(", ") };
+        }
         console.error("Failed to add skill:", error);
         return { success: false, error: error.message || "Failed to add skill" };
     }
@@ -66,12 +83,13 @@ export async function deleteSkill(id: string) {
     }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function updateSkill(id: string, data: any) {
     await requireAuth();
     await dbConnect();
 
     try {
+        const validated = SkillSchema.parse(data);
+        const merged: Record<string, unknown> = { ...validated };
         const oldSkill = await Skill.findById(id);
 
         // Check if image is a File and save it
@@ -81,26 +99,26 @@ export async function updateSkill(id: string, data: any) {
                 if (oldSkill && oldSkill.image) {
                     await deleteFile(oldSkill.image);
                 }
-                data.image = imageUrl;
+                merged.image = imageUrl;
             }
-        } else {
-            // If not a new file, don't overwrite with "undefined" or empty object
-            delete data.image;
         }
 
         // Translation is best-effort — don't block saving
         try {
-            if (data.name) await translateLocalizedField(data.name);
-            if (data.description) await translateLocalizedField(data.description);
+            if (validated.name) await translateLocalizedField(validated.name);
+            if (validated.description) await translateLocalizedField(validated.description);
         } catch (translationError) {
             console.warn("Translation failed, saving without translations:", translationError);
         }
 
-        await Skill.findByIdAndUpdate(id, data);
+        await Skill.findByIdAndUpdate(id, merged);
         revalidatePath("/");
         revalidatePath("/admin");
         return { success: true };
     } catch (error: any) {
+        if (error instanceof z.ZodError) {
+            return { success: false, error: error.issues.map(e => e.message).join(", ") };
+        }
         console.error("Failed to update skill:", error);
         return { success: false, error: error.message || "Failed to update skill" };
     }

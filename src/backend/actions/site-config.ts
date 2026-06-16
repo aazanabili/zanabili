@@ -25,18 +25,50 @@ const GlobalConfigSchema = z.object({
         ar: z.string().max(100),
         de: z.string().max(100)
     }),
-    favicon: z.string().optional()
-});
+    favicon: z.string().optional(),
+    ogImage: z.string().optional(),
+}).passthrough();
 
-const AboutConfigSchema = z.record(z.string(), z.any()); // Flexible for now, but should ideally be stricter
+const AboutConfigSchema = z.object({
+    name: z.string().max(100).optional(),
+    title: z.record(z.string(), z.string().max(200)).optional(),
+    introduction: z.record(z.string(), z.string().max(5000)).optional(),
+    philosophyContent: z.record(z.string(), z.string().max(10000)).optional(),
+    profileImage: z.string().optional(),
+}).passthrough();
+
+const HeroConfigSchema = z.object({
+    greeting: z.record(z.string(), z.string().max(100)).optional(),
+    title: z.record(z.string(), z.string().max(200)).optional(),
+    subtitle: z.record(z.string(), z.string().max(500)).optional(),
+}).passthrough();
+
+const ContactConfigSchema = z.object({
+    email: z.string().optional(),
+    phone: z.string().optional(),
+    whatsapp: z.string().optional(),
+    businessHours: z.any().optional(),
+}).passthrough();
 
 // Helper to validate content based on section
 function validateContent(section: string, content: any) {
-    if (section === "global") {
-        return GlobalConfigSchema.parse(content);
+    switch (section) {
+        case "global":
+            return GlobalConfigSchema.parse(content);
+        case "about":
+            return AboutConfigSchema.parse(content);
+        case "hero":
+            return HeroConfigSchema.parse(content);
+        case "contact":
+            return ContactConfigSchema.parse(content);
+        default:
+            // Unknown sections: validate it's at least an object
+            if (typeof content !== 'object' || content === null || Array.isArray(content)) {
+                throw new Error(`Invalid content for section "${section}": must be a non-null object`);
+            }
+            // Sanitize all string values for unknown sections
+            return content;
     }
-    // Add other sections as needed
-    return content;
 }
 
 // Helper to sanitize recursive content
@@ -57,7 +89,6 @@ function sanitizeContent(content: any): any {
     return content;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function updateSiteConfig(section: string, content: any) {
     await requireAuth();
     try {

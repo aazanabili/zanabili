@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-16T15:35:00.000Z",
+  "title": "Design System: Zanabili.dev Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "neon-cyan": {
+        "role": "primary",
+        "displayName": "Neon Cyan",
+        "canonical": "oklch(0.86 0.18 195)",
+        "hex": "#00f2ea",
+        "tonalRamp": [
+          "oklch(0.20 0.18 195)",
+          "oklch(0.30 0.18 195)",
+          "oklch(0.40 0.18 195)",
+          "oklch(0.55 0.18 195)",
+          "oklch(0.70 0.18 195)",
+          "oklch(0.86 0.18 195)",
+          "oklch(0.93 0.10 195)",
+          "oklch(0.97 0.04 195)"
+        ]
+      },
+      "neon-magenta": {
+        "role": "secondary",
+        "displayName": "Neon Magenta",
+        "canonical": "oklch(0.59 0.28 16)",
+        "hex": "#ff0050",
+        "tonalRamp": [
+          "oklch(0.15 0.28 16)",
+          "oklch(0.25 0.28 16)",
+          "oklch(0.38 0.28 16)",
+          "oklch(0.50 0.28 16)",
+          "oklch(0.59 0.28 16)",
+          "oklch(0.72 0.20 16)",
+          "oklch(0.85 0.10 16)",
+          "oklch(0.95 0.03 16)"
+        ]
+      },
+      "near-black": {
+        "role": "neutral",
+        "displayName": "Near-Black",
+        "canonical": "oklch(0.03 0 0)",
+        "hex": "#050505",
+        "tonalRamp": [
+          "oklch(0.03 0 0)",
+          "oklch(0.08 0 0)",
+          "oklch(0.13 0 0)",
+          "oklch(0.20 0 0)",
+          "oklch(0.30 0 0)",
+          "oklch(0.45 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.85 0 0)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(1 0 0)",
+        "hex": "#ffffff",
+        "tonalRamp": [
+          "oklch(1 0 0)",
+          "oklch(0.98 0 0)",
+          "oklch(0.95 0 0)",
+          "oklch(0.90 0 0)",
+          "oklch(0.80 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.45 0 0)",
+          "oklch(0.30 0 0)"
+        ]
+      },
+      "glass-card": {
+        "role": "neutral",
+        "displayName": "Glass Card",
+        "canonical": "rgba(255,255,255,0.03)",
+        "hex": "rgba(255,255,255,0.03)",
+        "tonalRamp": []
+      },
+      "glass-strong": {
+        "role": "neutral",
+        "displayName": "Glass Strong",
+        "canonical": "rgba(255,255,255,0.05)",
+        "hex": "rgba(255,255,255,0.05)",
+        "tonalRamp": []
+      },
+      "accent-glass": {
+        "role": "neutral",
+        "displayName": "Accent Glass",
+        "canonical": "rgba(255,255,255,0.1)",
+        "hex": "rgba(255,255,255,0.1)",
+        "tonalRamp": []
+      },
+      "border-glass": {
+        "role": "neutral",
+        "displayName": "Border Glass",
+        "canonical": "rgba(255,255,255,0.1)",
+        "hex": "rgba(255,255,255,0.1)",
+        "tonalRamp": []
+      },
+      "muted-gray": {
+        "role": "neutral",
+        "displayName": "Muted Gray",
+        "canonical": "oklch(0.68 0.005 280)",
+        "hex": "#a1a1aa",
+        "tonalRamp": [
+          "oklch(0.20 0.005 280)",
+          "oklch(0.30 0.005 280)",
+          "oklch(0.40 0.005 280)",
+          "oklch(0.50 0.005 280)",
+          "oklch(0.60 0.005 280)",
+          "oklch(0.68 0.005 280)",
+          "oklch(0.80 0.005 280)",
+          "oklch(0.92 0.005 280)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface Dark",
+        "canonical": "oklch(0.15 0 0)",
+        "hex": "#1a1a1a",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.20 0 0)",
+          "oklch(0.28 0 0)",
+          "oklch(0.35 0 0)",
+          "oklch(0.42 0 0)",
+          "oklch(0.55 0 0)",
+          "oklch(0.70 0 0)",
+          "oklch(0.88 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headlines and page titles. One per page maximum. 900 weight, tight tracking."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings. 700 weight. Balanced wrapping."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, list headings, sub-section labels. The most frequent heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text. Max width 65ch on prose pages. 400 weight, 1.75 line-height."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges, chips, form labels, metadata. 600 weight, no uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cta-rest",
+        "value": "0 0 15px rgba(0,242,234,0.5)",
+        "purpose": "Primary CTA button glow at rest."
+      },
+      {
+        "name": "cta-hover",
+        "value": "0 0 25px rgba(0,242,234,0.8)",
+        "purpose": "Primary CTA button glow on hover — expands radius and opacity."
+      },
+      {
+        "name": "active-tab",
+        "value": "0 0 10px rgba(0,242,234,0.8)",
+        "purpose": "Active nav tab underline glow."
+      },
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px rgba(0,0,0,0.05)",
+        "purpose": "Minimal ambient shadow on cards at rest."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 4px 6px rgba(0,0,0,0.1)",
+        "purpose": "Slight lift shadow on card hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-color",
+        "value": "200ms ease-out",
+        "purpose": "Default easing for color, opacity, and background transitions."
+      },
+      {
+        "name": "spring-layout",
+        "value": "spring, stiffness: 380, damping: 30",
+        "purpose": "Layout ID transitions (active tab indicator, shared element animations)."
+      },
+      {
+        "name": "spring-entrance",
+        "value": "spring, stiffness: 100, damping: 20",
+        "purpose": "Element entrance animations (staggered list items, card reveals)."
+      },
+      {
+        "name": "duration-card",
+        "value": "300ms",
+        "purpose": "Card hover transition (border + shadow shift)."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (CTA)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The primary call-to-action button. Neon cyan background, black text, glow shadow. Used in nav and hero.",
+      "html": "<button class=\"ds-btn-primary\">Get in Touch</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border-radius: 9999px; border: none; font-family: Cairo, system-ui, sans-serif; font-size: 14px; font-weight: 700; padding: 10px 24px; background-color: #00f2ea; color: #000000; box-shadow: 0 0 15px rgba(0,242,234,0.5); cursor: pointer; transition: all 200ms ease-out; } .ds-btn-primary:hover { background-color: #ffffff; box-shadow: 0 0 25px rgba(0,242,234,0.8); transform: scale(1.05); } .ds-btn-primary:active { transform: scale(0.95); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0,242,234,0.5), 0 0 25px rgba(0,242,234,0.8); }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Standard primary button. Rounded-md (6px), neon cyan fill, black text. Used in forms and cards.",
+      "html": "<button class=\"ds-btn-default\">Save Changes</button>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border-radius: 6px; border: none; font-family: Cairo, system-ui, sans-serif; font-size: 14px; font-weight: 500; padding: 8px 16px; height: 36px; background-color: #00f2ea; color: #000000; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; transition: all 200ms ease-out; } .ds-btn-default:hover { background-color: rgba(0,242,234,0.9); box-shadow: 0 4px 6px rgba(0,0,0,0.15); } .ds-btn-default:active { transform: scale(0.95); } .ds-btn-default:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0,242,234,0.5); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Transparent button with hover accent. Used for secondary actions and icon buttons.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg> Action</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border-radius: 6px; border: none; font-family: Cairo, system-ui, sans-serif; font-size: 14px; font-weight: 500; padding: 8px 16px; height: 36px; background-color: transparent; color: #ffffff; cursor: pointer; transition: all 200ms ease-out; } .ds-btn-ghost:hover { background-color: rgba(255,255,255,0.1); color: #ffffff; } .ds-btn-ghost:active { transform: scale(0.95); } .ds-btn-ghost:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0,242,234,0.5); }"
+    },
+    {
+      "name": "Chip / Badge (Primary)",
+      "kind": "chip",
+      "refersTo": "chip-default",
+      "description": "Neon cyan chip for technology tags and skill labels. Rounded-full, small and dense.",
+      "html": "<span class=\"ds-chip\">React</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid transparent; padding: 2.5px 10px; font-family: Cairo, system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 1; background-color: #00f2ea; color: #000000; transition: background-color 200ms ease-out; } .ds-chip:hover { background-color: rgba(0,242,234,0.8); }"
+    },
+    {
+      "name": "Chip / Badge (Secondary)",
+      "kind": "chip",
+      "refersTo": "chip-secondary",
+      "description": "Neon magenta chip for status indicators and category markers.",
+      "html": "<span class=\"ds-chip-secondary\">Featured</span>",
+      "css": ".ds-chip-secondary { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid transparent; padding: 2.5px 10px; font-family: Cairo, system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 1; background-color: #ff0050; color: #ffffff; transition: background-color 200ms ease-out; } .ds-chip-secondary:hover { background-color: rgba(255,0,80,0.8); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Glass card with backdrop-blur, rounded-xl, subtle shadow and border. Hover lifts via border + shadow shift.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-content\"><h3 class=\"ds-card-title\">Project Name</h3><p class=\"ds-card-desc\">A brief description of the project goes here.</p></div></div>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); background-color: rgba(255,255,255,0.03); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 24px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: all 300ms ease-out; } .ds-card:hover { border-color: rgba(255,255,255,0.08); box-shadow: 0 4px 6px rgba(0,0,0,0.1); } .ds-card-content { padding: 0 24px; } .ds-card-title { font-family: Cairo, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.4; color: #ffffff; margin: 0; } .ds-card-desc { font-family: Cairo, system-ui, sans-serif; font-size: 14px; font-weight: 400; line-height: 1.75; color: #a1a1aa; margin: 8px 0 0 0; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Rounded-md text input with transparent background, glass border, and neon cyan focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Your name\" />",
+      "css": ".ds-input { display: block; width: 100%; min-width: 0; height: 40px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background-color: rgba(255,255,255,0.03); padding: 4px 12px; font-family: Cairo, system-ui, sans-serif; font-size: 14px; font-weight: 400; color: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05); outline: none; transition: all 200ms ease-out; } .ds-input::placeholder { color: #a1a1aa; } .ds-input::selection { background-color: #00f2ea; color: #000000; } .ds-input:hover { border-color: rgba(255,255,255,0.2); } .ds-input:focus-visible { border-color: #00f2ea; box-shadow: 0 0 0 3px rgba(0,242,234,0.5); } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Navbar",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Fixed top navigation bar with glass background, monospace logo, and animated active tab indicator.",
+      "html": "<nav class=\"ds-nav\"><div class=\"ds-nav-inner\"><a class=\"ds-nav-logo\" href=\"/\"><span class=\"ds-nav-bracket\">&lt;</span>Logo<span class=\"ds-nav-bracket\"> /&gt;</span></a><div class=\"ds-nav-links\"><a class=\"ds-nav-link ds-nav-link-active\" href=\"/\">Home<span class=\"ds-nav-indicator\"></span></a><a class=\"ds-nav-link\" href=\"/about\">About</a><a class=\"ds-nav-link\" href=\"/projects\">Projects</a></div><button class=\"ds-btn-primary\">Contact</button></div></nav>",
+      "css": ".ds-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; border-bottom: 1px solid rgba(255,255,255,0.04); background-color: rgba(5,5,5,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); } .ds-nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 16px; max-width: 1280px; margin: 0 auto; } .ds-nav-logo { font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: -0.05em; color: #ffffff; text-decoration: none; transition: color 200ms ease-out; } .ds-nav-logo:hover { color: #00f2ea; } .ds-nav-bracket { color: #00f2ea; } .ds-nav-logo:hover .ds-nav-bracket { color: #ffffff; } .ds-nav-links { display: flex; gap: 32px; } .ds-nav-link { position: relative; font-family: Cairo, system-ui, sans-serif; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7); text-decoration: none; padding: 8px 0; transition: color 200ms ease-out; } .ds-nav-link:hover { color: #00f2ea; } .ds-nav-link-active { color: #00f2ea; } .ds-nav-indicator { position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background-color: #00f2ea; box-shadow: 0 0 10px rgba(0,242,234,0.8); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Spec Sheet",
+    "overview": "A beautifully typeset engineering document brought to screen. The near-black background recalls a terminal or spec viewer; the single neon cyan accent cuts through like a cursor, never decorative. Typography carries the authority — Cairo's geometric precision at display weights, its warmth at reading sizes. Every pixel of spacing, every animation curve, every contrast decision signals the same thing: this person engineers at the level of craft where details aren't optional.\n\nThe system rejects the portfolio clichés: no gradient text, no glassmorphism as default wallpaper, no hero-metric SaaS grids, no bouncy emoji-laden playfulness. It is confident because it doesn't shout. The cyan accent appears on ≤10% of any screen — its rarity is the entire point. Cards float on atmospheric blur, not structural shadows; depth is felt, not diagrammed. The grid is as precise as a spec table, the rhythm as considered as code formatting.",
+    "keyCharacteristics": [
+      "Typography-first: Cairo drives personality at every size; the font, not color, is the differentiator",
+      "One-accent discipline: neon cyan is used sparingly against near-black and glass surfaces",
+      "Atmospheric depth: cards float on subtle backdrop-blur over a near-black ground",
+      "Engineering in every detail: animation durations, easing curves, letter-spacing — all intentional",
+      "Scannable surface, deep on click: the homepage says everything at a glance; every section invites a deeper page"
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Neon cyan occupies ≤10% of any screen. It earns attention by being rare. If you find yourself reaching for it to make something pop, the layout or hierarchy is wrong — fix that instead.", "section": "colors" },
+      { "name": "The Glass-Only Depth Rule", "body": "Depth is created through backdrop-blur and transparency, never through structural box-shadow on cards. The ground is near-black; every surface above it is glass at increasing opacity. Shadows are reserved for state response (hover glow, focus ring, CTA elevation).", "section": "colors" },
+      { "name": "The One-Family Rule", "body": "All public-facing type is Cairo. No second sans-serif. No serif body. The variation within one family (300 → 900) provides more typographic range than a two-family pairing would, and the coherence is stronger for it.", "section": "typography" },
+      { "name": "The Weight-Hierarchy Rule", "body": "Hierarchy is expressed through weight and size, never through color alone. If a heading needs more presence, increase the weight; do not tint it cyan or gradient it.", "section": "typography" },
+      { "name": "The Signal-Only Shadow Rule", "body": "Shadows signal state, not structure. A card at rest has no meaningful shadow — its glass surface distinguishes it from the ground. Shadows appear only as responses: hover, focus, active, elevated.", "section": "elevation" }
+    ],
+    "dos": [
+      "Lead with typography. Cairo's weight range (300–900) is the primary differentiator. Rely on it before reaching for color.",
+      "Use neon cyan (#00f2ea) on ≤10% of any screen. CTAs, active states, focus rings, the 3D wireframe. Its rarity is its power.",
+      "Use backdrop-blur and glass transparency for cards and surfaces. Depth is atmospheric, not shadowed.",
+      "Maintain 4.5:1 contrast for body text, 3:1 for large text. White (#ffffff) on near-black (#050505) gives 21:1 headroom.",
+      "Use rounded-full for CTAs and badges. rounded-md for form elements. rounded-xl for cards. These three radii define the shape language.",
+      "Animate with spring physics (stiffness 100–380, damping 12–30) for layout transitions. Use 200ms ease-out for color/opacity changes.",
+      "Provide @media (prefers-reduced-motion: reduce) alternatives — instant transitions instead of spring animations, crossfade instead of scroll-driven reveals.",
+      "Put the most important information in the first 300px of every page. Depth is for the click-through, not the landing."
+    ],
+    "donts": [
+      "Don't use gradient text (background-clip: text with gradient). Use weight, size, or the single solid accent color for emphasis.",
+      "Don't apply glassmorphism as wallpaper. Glass surfaces serve specific UI roles (cards, nav, popovers). The ground is near-black, not blurred glass over near-black.",
+      "Don't use border-left or border-right >1px as a colored accent stripe. Use full borders, background tints, or leading indicators.",
+      "Don't deploy the hero-metric template (big number + small label + gradient accent). The Spec Sheet doesn't do SaaS clichés.",
+      "Don't use identical card grids (icon + heading + text, repeated). Vary card content, shape, and density. A portfolio is not a pricing page.",
+      "Don't add tiny uppercase tracked eyebrows above every section. One deliberate brand kicker is voice; an eyebrow on every section is AI grammar.",
+      "Don't use numbered section markers (01 / 02 / 03) unless the section IS a real sequence.",
+      "Don't use the neon magenta (#ff0050) as a second brand voice. It is signage — error states, particle accents, destructive actions. Its frequency should be ~5% of cyan's."
+    ]
+  }
+}

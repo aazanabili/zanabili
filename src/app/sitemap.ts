@@ -36,9 +36,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             locales.forEach((locale) => {
                 sitemapEntries.push({
                     url: `${baseUrl}/${locale}${route}`,
-                    lastModified: new Date(),
-                    changeFrequency: route === '' ? 'daily' : 'weekly',
-                    priority: route === '' ? 1.0 : 0.75,
                     alternates: buildAlternates(route),
                 });
             });
@@ -54,8 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 sitemapEntries.push({
                     url: `${baseUrl}/${locale}${projectPath}`,
                     lastModified: new Date(project.updatedAt || project.createdAt || new Date()),
-                    changeFrequency: 'monthly',
-                    priority: 0.9, // Projects are high-value conversion pages
                     alternates: buildAlternates(projectPath),
                 });
             });
@@ -71,8 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 sitemapEntries.push({
                     url: `${baseUrl}/${locale}${postPath}`,
                     lastModified: new Date(post.updatedAt || post.createdAt || new Date()),
-                    changeFrequency: 'weekly',
-                    priority: 0.9,
                     alternates: buildAlternates(postPath),
                 });
             });
@@ -89,9 +82,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         return staticRoutes.flatMap((route) =>
             locales.map((locale) => ({
                 url: `${baseUrl}/${locale}${route}`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly' as const,
-                priority: route === '' ? 1.0 : 0.8,
                 alternates: buildAlternates(route),
             }))
         );

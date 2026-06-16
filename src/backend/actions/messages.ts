@@ -1,16 +1,19 @@
 "use server";
 
+import { requireAuth } from "@/backend/lib/auth";
 import dbConnect from "@/backend/lib/db";
 import { ContactLog } from "@/backend/models/ContactLog";
 import { revalidatePath } from "next/cache";
 
 export async function getMessages() {
+    await requireAuth();
     await dbConnect();
     const messages = await ContactLog.find({}).sort({ isRead: 1, date: -1 }).lean();
     return JSON.parse(JSON.stringify(messages));
 }
 
 export async function toggleReadStatus(id: string, currentStatus: boolean) {
+    await requireAuth();
     try {
         await dbConnect();
         console.log(`[Server] Toggling read status for ID: ${id}, Current: ${currentStatus} -> New: ${!currentStatus}`);
@@ -36,6 +39,7 @@ export async function toggleReadStatus(id: string, currentStatus: boolean) {
 }
 
 export async function deleteMessage(id: string) {
+    await requireAuth();
     try {
         await dbConnect();
         await ContactLog.findByIdAndDelete(id);
