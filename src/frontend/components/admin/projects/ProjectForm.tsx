@@ -145,7 +145,7 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
 
                             // Extract title from content if missing in frontmatter
                             let extractedTitle = data.title;
-                            let processedContent = content;
+                            const processedContent = content;
 
                             if (!extractedTitle) {
                                 // Try to find first H1

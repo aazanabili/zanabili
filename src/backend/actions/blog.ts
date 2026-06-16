@@ -81,7 +81,7 @@ export async function createPost(formData: FormData) {
             published: formData.get("published") === "true",
         };
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         const data: any = BlogPostSchema.parse(rawData);
 
         // Auto-translate if needed
@@ -141,7 +141,7 @@ export async function updatePost(id: string, formData: FormData) {
             published: formData.get("published") === "true",
         };
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         const data: any = BlogPostSchema.parse(rawData);
 
         // Auto-translate if needed

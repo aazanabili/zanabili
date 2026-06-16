@@ -45,8 +45,8 @@ export async function translateText(text: string, targetLanguage: string): Promi
     if (!text || !text.trim()) return "";
 
     // 1. Chunking
-    let parts = text.split('\n\n');
-    let chunks: string[] = [];
+    const parts = text.split('\n\n');
+    const chunks: string[] = [];
     let currentChunk = "";
 
     // Force strict chunking

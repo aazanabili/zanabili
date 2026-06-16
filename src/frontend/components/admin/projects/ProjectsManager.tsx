@@ -46,6 +46,7 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
 
     useEffect(() => {
         setProjects(initialProjects || []);
+         
     }, [initialProjects]);
 
     const sensors = useSensors(

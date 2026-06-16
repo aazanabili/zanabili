@@ -54,14 +54,14 @@ export async function getProjectBySlug(slug: string) {
     return JSON.parse(JSON.stringify(project));
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export async function addProject(formData: FormData) {
     await requireAuth();
     await dbConnect();
 
     try {
         // Construct data object manually from FormData, checking for nulls
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         const rawData = {
             title: {
                 en: (formData.get("title[en]") as string) || "",
@@ -82,7 +82,7 @@ export async function addProject(formData: FormData) {
         };
 
         const validated = ProjectSchema.parse(rawData);
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         const data: any = { ...validated };
 
         const imageFile = formData.get("image");
@@ -131,14 +131,14 @@ export async function addProject(formData: FormData) {
     }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export async function updateProject(id: string, formData: FormData) {
     await requireAuth();
 
     try {
         const oldProject = await Project.findById(id);
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         const rawData = {
             title: {
                 en: (formData.get("title[en]") as string) || "",
@@ -159,7 +159,7 @@ export async function updateProject(id: string, formData: FormData) {
         };
 
         const validated = ProjectSchema.parse(rawData);
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         const data: any = { ...validated };
 
         const imageFile = formData.get("image");
@@ -196,7 +196,7 @@ export async function updateProject(id: string, formData: FormData) {
 
         // Slug logic for update
         if (data.title?.en && (!oldProject?.slug || data.slug !== oldProject?.slug)) {
-            let slug = data.slug || generateSlug(data.title.en);
+            const slug = data.slug || generateSlug(data.title.en);
             let uniqueSlug = slug;
             let counter = 1;
             while (await Project.findOne({ slug: uniqueSlug, _id: { $ne: id } })) {

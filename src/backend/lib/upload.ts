@@ -73,7 +73,7 @@ export async function deleteFile(url: string | undefined): Promise<void> {
         await unlink(filepath);
     } catch (e) {
         // Silent fail if file doesn't exist (ENOENT)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         if ((e as any).code === "ENOENT") {
             return;
         }

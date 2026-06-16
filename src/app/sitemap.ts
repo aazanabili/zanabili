@@ -42,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         });
 
         // 2. Projects
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         projects.forEach((project: any) => {
             if (!project.slug) return;
             const encodedSlug = encodeURIComponent(project.slug);
@@ -57,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         });
 
         // 3. Blog Posts
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+         
         posts.forEach((post: any) => {
             if (!post.slug) return;
             const encodedSlug = encodeURIComponent(post.slug);

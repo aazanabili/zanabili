@@ -6,7 +6,7 @@ export function ThemeProvider({
     children,
     ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
-    let safeProps = { ...props };
+    const safeProps = { ...props };
 
     // Check if localStorage is available to prevent SecurityError
     // This check must happen safely

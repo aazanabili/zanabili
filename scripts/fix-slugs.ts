@@ -21,7 +21,7 @@ async function migrate() {
 
     for (const project of projects) {
         const titleEn = project.title?.en || "Project";
-        let baseSlug = generateSlug(titleEn);
+        const baseSlug = generateSlug(titleEn);
         let slug = baseSlug;
         let counter = 1;
 

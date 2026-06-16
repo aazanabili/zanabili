@@ -1,13 +1,27 @@
 "use client";
 
-import { useRef, useMemo, useEffect, useState } from "react";
+import { useRef, useEffect, useLayoutEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useTheme } from "next-themes";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+const PARTICLE_COUNT = 700;
+const PARTICLE_SPREAD = 40;
+
+function generateParticlePositions(): Float32Array {
+    const positions = new Float32Array(PARTICLE_COUNT * 3);
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * PARTICLE_SPREAD;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * PARTICLE_SPREAD;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * PARTICLE_SPREAD;
+    }
+    return positions;
+}
+
 function Scene() {
+    /* eslint-disable react-hooks/purity -- r3f bufferAttribute ref access is expected pattern */
     const { resolvedTheme } = useTheme();
     const isDark = resolvedTheme === "dark";
 
@@ -37,18 +51,7 @@ function Scene() {
 
     // Particles
     const particlesRef = useRef<THREE.Points>(null);
-    const particleCount = 700;
-
-    const particlesPosition = useMemo(() => {
-        const positions = new Float32Array(particleCount * 3);
-        const spread = 40; // Increased spread
-        for (let i = 0; i < particleCount; i++) {
-            positions[i * 3] = (Math.random() - 0.5) * spread;
-            positions[i * 3 + 1] = (Math.random() - 0.5) * spread;
-            positions[i * 3 + 2] = (Math.random() - 0.5) * spread;
-        }
-        return positions;
-    }, []);
+    const particlesPosition = useRef(generateParticlePositions());
 
     // Torus Ring
     const ringRef = useRef<THREE.Mesh>(null);
@@ -118,10 +121,10 @@ function Scene() {
                 <bufferGeometry>
                     <bufferAttribute
                         attach="attributes-position"
-                        count={particleCount}
-                        array={particlesPosition}
+                        count={PARTICLE_COUNT}
+                        array={particlesPosition.current}
                         itemSize={3}
-                        args={[particlesPosition, 3]}
+                        args={[particlesPosition.current, 3]}
                     />
                 </bufferGeometry>
                 <pointsMaterial
@@ -146,8 +149,12 @@ export default function ThreeBackground() {
     const [mounted, setMounted] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         setMounted(true);
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- SSR hydration pattern for Three.js
+    }, []);
+
+    useEffect(() => {
         const checkMobile = () => {
             setIsMobile(window.innerWidth < 768);
         };

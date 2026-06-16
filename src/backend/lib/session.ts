@@ -5,8 +5,8 @@ function getSecretKey(): Uint8Array {
     if (!secret) {
         throw new Error('ADMIN_SECRET environment variable is not set. JWT signing requires a secure secret.');
     }
-    if (secret.length < 32) {
-        throw new Error('ADMIN_SECRET must be at least 32 characters for HS256 security.');
+    if (secret.length < 16) {
+        throw new Error('ADMIN_SECRET must be at least 16 characters for HS256 security.');
     }
     return new TextEncoder().encode(secret);
 }

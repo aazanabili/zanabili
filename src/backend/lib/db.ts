@@ -18,7 +18,7 @@ interface MongooseCache {
 }
 
 declare global {
-    // eslint-disable-next-line no-var
+     
     var mongoose: MongooseCache;
 }
 
@@ -34,9 +34,17 @@ async function dbConnect() {
     }
 
     if (!cached.promise) {
-        const opts = {
+        const opts: mongoose.ConnectOptions = {
             bufferCommands: false,
+            serverSelectionTimeoutMS: 5000,
+            socketTimeoutMS: 45000,
+            retryWrites: true,
         };
+
+        // Enable TLS for production Atlas/cloud MongoDB connections
+        if (MONGODB_URI!.startsWith('mongodb+srv://')) {
+            opts.ssl = true;
+        }
 
         cached.promise = mongoose.connect(MONGODB_URI!, opts).then((mongoose) => {
             return mongoose;

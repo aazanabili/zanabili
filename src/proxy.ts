@@ -31,7 +31,7 @@ export default async function proxy(request: NextRequest) {
             const session = await decrypt(authCookie.value);
             // Strict RBAC: Must be present, valid, and have 'admin' role
             if (!session || session.role !== 'admin') {
-                /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+                 
                 console.warn(`[Security] Unauthorized access attempt to ${pathname} from IP ${(request as any).ip || 'unknown'}`);
                 return NextResponse.redirect(new URL('/admin/login', request.url));
             }

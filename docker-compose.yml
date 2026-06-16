@@ -30,11 +30,11 @@ services:
       - "${APP_PORT:-3004}:80"
     environment:
       # Database: uses the 'mongodb' service name as hostname (Docker internal DNS)
-      - MONGODB_URI=mongodb://${MONGO_USERNAME:-admin}:${MONGO_PASSWORD:-changeme}@mongodb:27017/portfolio?authSource=admin
-      # Auth
-      - ADMIN_SECRET=${ADMIN_SECRET:-change_this_jwt_secret}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-changeme}
-      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
+      - MONGODB_URI=mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongodb:27017/portfolio?authSource=admin
+      # Auth — these MUST be set in .env (no defaults, login disabled without them)
+      - ADMIN_SECRET=${ADMIN_SECRET}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
       # Public URL
       - NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL:-http://localhost}
       # Email (optional)
@@ -57,10 +57,10 @@ services:
     image: mongo:7
     container_name: portfolio-mongodb
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME:-admin}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-changeme}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
     volumes:
       # Persistent database storage
       - mongodb_data:/data/db

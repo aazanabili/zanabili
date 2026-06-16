@@ -20,6 +20,7 @@ export function Lightbox({ src, alt, isOpen, onClose }: LightboxProps) {
         if (isOpen) {
             setScale(1);
         }
+         
     }, [isOpen]);
 
     const zoomIn = (e?: React.MouseEvent) => {

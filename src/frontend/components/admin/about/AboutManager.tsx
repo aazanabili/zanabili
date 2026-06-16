@@ -146,7 +146,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
 
     const translateAllMissingFields = async (currentData: any) => {
         const fieldKeys = ["userName", "userDescription", "intro", "philosophy", "philosophyContent", "experience", "experienceContent"];
-        let updatedData = { ...currentData };
+        const updatedData = { ...currentData };
         let anyChanges = false;
 
         for (const key of fieldKeys) {

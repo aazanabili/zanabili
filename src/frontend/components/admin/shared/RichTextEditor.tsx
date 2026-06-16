@@ -47,15 +47,15 @@ interface RichTextEditorProps {
 }
 
 const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUpload: () => void }) => {
-    if (!editor) return null;
-
-    // Link Input State
+    // Link Input State — hoisted above early return to satisfy hooks rules
     const [linkUrl, setLinkUrl] = useState('');
     const [isLinkOpen, setIsLinkOpen] = useState(false);
 
     // YouTube Input State
     const [youtubeUrl, setYoutubeUrl] = useState('');
     const [isYoutubeOpen, setIsYoutubeOpen] = useState(false);
+
+    if (!editor) return null;
 
     const setLink = () => {
         if (linkUrl === '') {
@@ -462,7 +462,7 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
             }
         };
         input.click();
-    }, [editor]); // editor dep is fine here as it triggers external click, but file upload logic is separate now
+    }, [handleFileUpload]);
 
     return (
         <div className="rounded-md border bg-background overflow-hidden flex flex-col w-full">
