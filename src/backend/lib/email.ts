@@ -1,7 +1,12 @@
 import { Resend } from "resend";
 
-const FROM_ADDRESS = "noreply@zanabili.dev";
-const TO_ADDRESS = "info@zanabili.dev";
+function getFromAddress(): string {
+    return process.env.EMAIL_FROM || "noreply@zanabili.dev";
+}
+
+function getToAddress(): string {
+    return process.env.ADMIN_EMAIL || "info@zanabili.dev";
+}
 
 function getResend(): Resend | null {
     const apiKey = process.env.RESEND_API_KEY;
@@ -24,8 +29,8 @@ export async function sendContactNotification(
 
     try {
         await resend.emails.send({
-            from: `Portfolio Contact <${FROM_ADDRESS}>`,
-            to: [TO_ADDRESS],
+            from: `Portfolio Contact <${getFromAddress()}>`,
+            to: [getToAddress()],
             replyTo: email,
             subject: `New message from ${name}`,
             html: `
