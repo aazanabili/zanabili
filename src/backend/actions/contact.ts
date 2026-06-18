@@ -5,6 +5,7 @@ import dbConnect from "@/backend/lib/db";
 import { ContactLog } from "@/backend/models/ContactLog";
 import { z } from "zod";
 import { rateLimit } from "@/backend/lib/rate-limit";
+import { sendContactNotification } from "@/backend/lib/email";
 import { headers } from "next/headers";
 
 export async function sendContactEmail(data: ContactFormValues) {
@@ -30,13 +31,18 @@ export async function sendContactEmail(data: ContactFormValues) {
 
         await dbConnect();
 
-        // 1. Save to DB (This is now the only action)
+        // 1. Save to DB
         await ContactLog.create({
             name,
             email,
             message,
             ip_address: ip,
         });
+
+        // 2. Send email notification (non-blocking)
+        sendContactNotification(name, email, message).catch((err) =>
+            console.error("Email notification failed:", err)
+        );
 
         return { success: true };
     } catch (error: any) {
