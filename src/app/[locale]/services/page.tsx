@@ -169,7 +169,7 @@ export default async function ServicesPage({
                     <div className="container mx-auto px-4">
                         <Reveal>
                             <SectionHeader
-                                eyebrow={tHome("portfolio")}
+                                eyebrow={t("offeringsEyebrow")}
                                 title={t("offerings")}
                                 align="center"
                             />
@@ -210,17 +210,26 @@ export default async function ServicesPage({
                 <section className="w-full py-20 md:py-28">
                     <div className="container mx-auto px-4">
                         <Reveal>
-                            <SectionHeader
-                                eyebrow={t("legalEyebrow")}
-                                title={t("terms")}
-                                align="center"
-                            />
+                            {/* Same markup/classes as SectionHeader (align="center"),
+                                with an id so the accordion can reference it. */}
+                            <div className="mx-auto max-w-3xl text-center">
+                                <p className="text-accent text-[0.8125rem] font-semibold uppercase tracking-[0.08em]">
+                                    {t("legalEyebrow")}
+                                </p>
+                                <h2
+                                    id="services-terms-heading"
+                                    className="mt-3 text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-[-0.02em] text-ink leading-[1.1]"
+                                >
+                                    {t("terms")}
+                                </h2>
+                            </div>
                         </Reveal>
 
                         <div className="mt-12">
                             <TermsAccordion
                                 title={t("terms")}
                                 content={sanitize(termsContent)}
+                                labelId="services-terms-heading"
                             />
                         </div>
                     </div>
