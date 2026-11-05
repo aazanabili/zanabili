@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { Link } from "@/localization/navigation";
+import { languageAlternates, localizedUrl } from "@/localization/urls";
 import type { Metadata } from "next";
 
 // ── metadata ────────────────────────────────────────────────────────────────
@@ -16,8 +17,8 @@ export async function generateMetadata({
         title: t("title"),
         description: t("metaDescription"),
         alternates: {
-            canonical: `/${locale}/privacy`,
-            languages: { en: "/en/privacy", ar: "/ar/privacy", de: "/de/privacy" },
+            canonical: localizedUrl(locale, "/privacy"),
+            languages: languageAlternates("/privacy"),
         },
     };
 }

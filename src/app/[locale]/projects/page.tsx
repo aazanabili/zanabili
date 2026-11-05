@@ -6,6 +6,7 @@ import { ProjectCTA } from "@/frontend/components/ProjectCTA";
 import { SectionHeader } from "@/frontend/components/ui/SectionHeader";
 import { Reveal } from "@/frontend/components/motion/Reveal";
 import { ProjectCard } from "@/frontend/components/projects/ProjectCard";
+import { languageAlternates, localizedUrl } from "@/localization/urls";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -24,8 +25,8 @@ export async function generateMetadata({
         title: tCommon("projects"),
         description: descriptions[locale] || descriptions.en,
         alternates: {
-            canonical: `/${locale}/projects`,
-            languages: { en: "/en/projects", ar: "/ar/projects", de: "/de/projects" },
+            canonical: localizedUrl(locale, "/projects"),
+            languages: languageAlternates("/projects"),
         },
         openGraph: {
             title: tCommon("projects") + " | Zanabili.dev",

@@ -13,8 +13,7 @@ import { SectionHeader } from "@/frontend/components/ui/SectionHeader";
 import { Reveal } from "@/frontend/components/motion/Reveal";
 import { BlogCard } from "@/frontend/components/blog/BlogCard";
 import { sanitize } from "@/frontend/lib/sanitize";
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://my.zanabili.dev';
+import { SITE_URL, languageAlternates, localizedUrl } from "@/localization/urls";
 
 interface Props {
     params: Promise<{ locale: string; slug: string }>;
@@ -58,25 +57,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const title = post.title[lang] || post.title.en;
     const rawContent = post.content[lang] || post.content.en;
     const description = rawContent.replace(/<[^>]+>/g, '').slice(0, 160);
-    const ogImage = post.coverImage || `${BASE_URL}/og-default.png`;
+    const ogImage = post.coverImage || `${SITE_URL}/og-default.png`;
+
+    const postPath = `/blog/${slug}`;
 
     return {
         title: `${title} | Zanabili.dev Blog`,
         description,
         keywords: post.tags || [],
         alternates: {
-            canonical: `${BASE_URL}/${locale}/blog/${slug}`,
-            languages: {
-                en: `${BASE_URL}/en/blog/${slug}`,
-                ar: `${BASE_URL}/ar/blog/${slug}`,
-                de: `${BASE_URL}/de/blog/${slug}`,
-            },
+            canonical: localizedUrl(locale, postPath),
+            languages: languageAlternates(postPath),
         },
         openGraph: {
             title: `${title} | Zanabili.dev`,
             description,
             type: 'article',
-            url: `${BASE_URL}/${locale}/blog/${slug}`,
+            url: localizedUrl(locale, postPath),
             images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
             siteName: 'Zanabili.dev',
             publishedTime: new Date(post.createdAt).toISOString(),
@@ -113,19 +110,19 @@ export default async function BlogPostPage({ params }: Props) {
         "@type": "BlogPosting",
         "headline": title,
         "description": content.replace(/<[^>]+>/g, '').slice(0, 300),
-        "url": `${BASE_URL}/${locale}/blog/${slug}`,
+        "url": localizedUrl(locale, `/blog/${slug}`),
         "image": post.coverImage || undefined,
         "datePublished": new Date(post.createdAt).toISOString(),
         "dateModified": post.updatedAt ? new Date(post.updatedAt).toISOString() : new Date(post.createdAt).toISOString(),
         "author": {
             "@type": "Person",
             "name": "Zanabili",
-            "url": BASE_URL,
+            "url": SITE_URL,
         },
         "publisher": {
             "@type": "Person",
             "name": "Zanabili",
-            "url": BASE_URL,
+            "url": SITE_URL,
         },
         "keywords": (post.tags || []).join(', '),
         "inLanguage": locale,
@@ -145,13 +142,13 @@ export default async function BlogPostPage({ params }: Props) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": homeLabel,
-                "item": `${BASE_URL}/${locale}`,
+                "item": localizedUrl(locale),
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": blogLabel,
-                "item": `${BASE_URL}/${locale}/blog`,
+                "item": localizedUrl(locale, "/blog"),
             },
             {
                 "@type": "ListItem",

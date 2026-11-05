@@ -15,8 +15,7 @@ import { RichText } from "@/frontend/components/projects/RichText";
 import { parseNarrative } from "@/frontend/components/projects/parseNarrative";
 import { isLocalSrc, projectYear } from "@/frontend/components/projects/utils";
 import { sanitize } from "@/frontend/lib/sanitize";
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://my.zanabili.dev';
+import { SITE_URL, languageAlternates, localizedUrl } from "@/localization/urls";
 
 interface Props {
     params: Promise<{ locale: string; slug: string }>;
@@ -35,25 +34,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = rawDesc.replace(/<[^>]+>/g, '').slice(0, 160);
     const techList = (project.tech_stack || []).join(', ');
     const ogImage = project.image
-        || `${BASE_URL}/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(techList)}&type=project`;
+        || `${SITE_URL}/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(techList)}&type=project`;
+
+    const projectPath = `/projects/${slug}`;
 
     return {
         title: `${title} | Zanabili.dev`,
         description: description,
         keywords: project.tech_stack || [],
         alternates: {
-            canonical: `${BASE_URL}/${locale}/projects/${slug}`,
-            languages: {
-                en: `${BASE_URL}/en/projects/${slug}`,
-                ar: `${BASE_URL}/ar/projects/${slug}`,
-                de: `${BASE_URL}/de/projects/${slug}`,
-            },
+            canonical: localizedUrl(locale, projectPath),
+            languages: languageAlternates(projectPath),
         },
         openGraph: {
             title: `${title} | Zanabili.dev`,
             description: description,
             type: 'article',
-            url: `${BASE_URL}/${locale}/projects/${slug}`,
+            url: localizedUrl(locale, projectPath),
             images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
             siteName: 'Zanabili.dev',
         },
@@ -89,12 +86,12 @@ export default async function ProjectDetailPage({ params }: Props) {
         "@type": "CreativeWork",
         "name": title,
         "description": description.replace(/<[^>]+>/g, '').slice(0, 300),
-        "url": `${BASE_URL}/${locale}/projects/${slug}`,
+        "url": localizedUrl(locale, `/projects/${slug}`),
         "image": project.image || undefined,
         "creator": {
             "@type": "Person",
             "name": "Zanabili",
-            "url": BASE_URL,
+            "url": SITE_URL,
         },
         "keywords": (project.tech_stack || []).join(', '),
         ...(project.live_url ? { "mainEntityOfPage": project.live_url } : {}),
@@ -115,13 +112,13 @@ export default async function ProjectDetailPage({ params }: Props) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": homeLabel,
-                "item": `${BASE_URL}/${locale}`,
+                "item": localizedUrl(locale),
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": projectsLabel,
-                "item": `${BASE_URL}/${locale}/projects`,
+                "item": localizedUrl(locale, "/projects"),
             },
             {
                 "@type": "ListItem",

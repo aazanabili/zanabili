@@ -13,6 +13,7 @@ import {
     parseParagraphs,
     parseTimeline,
 } from "@/frontend/components/about/content";
+import { languageAlternates, localizedUrl } from "@/localization/urls";
 import type { Metadata } from "next";
 
 // ── helpers ────────────────────────────────────────────────────────────────
@@ -30,7 +31,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "AboutPage" });
-    return { title: t("title"), description: t("description") };
+    return {
+        title: t("title"),
+        description: t("description"),
+        alternates: {
+            canonical: localizedUrl(locale, "/about"),
+            languages: languageAlternates("/about"),
+        },
+    };
 }
 
 // ── page ───────────────────────────────────────────────────────────────────

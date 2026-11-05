@@ -13,6 +13,7 @@ import { Button } from "@/frontend/components/ui/button";
 import { SectionHeader } from "@/frontend/components/ui/SectionHeader";
 import { Reveal } from "@/frontend/components/motion/Reveal";
 import { Link } from "@/localization/navigation";
+import { languageAlternates, localizedUrl } from "@/localization/urls";
 
 // ── helpers ─────────────────────────────────────────────────────────────────
 function loc(field: any, locale: string, fallback = ""): string {
@@ -33,8 +34,8 @@ export async function generateMetadata({
         title: t("title"),
         description: t("subtitle"),
         alternates: {
-            canonical: `/${locale}/services`,
-            languages: { en: "/en/services", ar: "/ar/services", de: "/de/services" },
+            canonical: localizedUrl(locale, "/services"),
+            languages: languageAlternates("/services"),
         },
     };
 }

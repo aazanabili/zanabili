@@ -4,6 +4,24 @@ import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { SectionHeader } from "@/frontend/components/ui/SectionHeader";
 import { getTranslations } from "next-intl/server";
+import { languageAlternates, localizedUrl } from "@/localization/urls";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    // Title/description stay on the layout defaults; this only pins the
+    // canonical and hreflang cluster to the URL the page is actually served at.
+    return {
+        alternates: {
+            canonical: localizedUrl(locale, "/blog"),
+            languages: languageAlternates("/blog"),
+        },
+    };
+}
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
     // Safely handle params

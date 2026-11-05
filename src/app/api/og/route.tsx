@@ -10,12 +10,17 @@ export async function GET(request: NextRequest) {
     const subtitle = searchParams.get('subtitle') || 'Senior Full Stack Engineer';
     const type = searchParams.get('type') || 'default'; // project | blog | default
 
-    const accentColor = '#00f2ea'; // --primary neon cyan
+    // Image endpoint: CSS tokens are unavailable inside ImageResponse, so the
+    // design-token values are repeated here as literals.
+    const bgColor = '#F5F5F7'; // --bg (light)
+    const inkColor = '#1D1D1F'; // --ink
+    const mutedColor = '#6E6E73'; // --ink-muted
+    const accentColor = '#0071E3'; // --accent
 
     const badgeLabel: Record<string, string> = {
-        project: '🚀 Project',
-        blog: '✍️ Blog Post',
-        default: '💻 Portfolio',
+        project: 'Project',
+        blog: 'Blog Post',
+        default: 'Portfolio',
     };
 
     return new ImageResponse(
@@ -26,50 +31,24 @@ export async function GET(request: NextRequest) {
                     flexDirection: 'column',
                     width: '100%',
                     height: '100%',
-                    backgroundColor: '#09090b', // zinc-950
+                    backgroundColor: bgColor,
                     fontFamily: 'sans-serif',
                     position: 'relative',
                     overflow: 'hidden',
                 }}
             >
-                {/* Background grid pattern */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        inset: 0,
-                        backgroundImage: `
-                            linear-gradient(rgba(0,242,234,0.04) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(0,242,234,0.04) 1px, transparent 1px)
-                        `,
-                        backgroundSize: '60px 60px',
-                    }}
-                />
-                {/* Top glow */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: -100,
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        width: 600,
-                        height: 300,
-                        borderRadius: '50%',
-                        background: 'radial-gradient(ellipse, rgba(0,242,234,0.15) 0%, transparent 70%)',
-                    }}
-                />
-
                 {/* Content */}
                 <div
                     style={{
                         display: 'flex',
                         flexDirection: 'column',
                         flex: 1,
-                        padding: '60px 80px',
+                        padding: '64px 80px',
                         position: 'relative',
                         justifyContent: 'space-between',
                     }}
                 >
-                    {/* Top: site name */}
+                    {/* Top: wordmark */}
                     <div
                         style={{
                             display: 'flex',
@@ -79,66 +58,87 @@ export async function GET(request: NextRequest) {
                     >
                         <div
                             style={{
-                                width: 36,
-                                height: 36,
-                                borderRadius: 8,
+                                width: 34,
+                                height: 34,
+                                borderRadius: 9,
                                 background: accentColor,
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                fontSize: 20,
-                                color: '#000',
-                                fontWeight: 900,
+                                fontSize: 19,
+                                color: '#FFFFFF',
+                                fontWeight: 700,
                             }}
                         >
                             Z
                         </div>
-                        <span style={{ color: '#ffffff', fontSize: 22, fontWeight: 700, letterSpacing: -0.5 }}>
-                            zanabili.dev
-                        </span>
+                        <div style={{ display: 'flex', alignItems: 'baseline' }}>
+                            <span style={{ color: inkColor, fontSize: 23, fontWeight: 700, letterSpacing: -0.6 }}>
+                                Zanabili
+                            </span>
+                            <span style={{ color: mutedColor, fontSize: 23, fontWeight: 500, letterSpacing: -0.6 }}>
+                                .dev
+                            </span>
+                        </div>
                     </div>
 
                     {/* Middle: main content */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                        {/* Badge */}
-                        <div
-                            style={{
-                                display: 'flex',
-                                width: 'fit-content',
-                                padding: '6px 16px',
-                                borderRadius: 999,
-                                border: `1px solid ${accentColor}40`,
-                                background: `${accentColor}15`,
-                                color: accentColor,
-                                fontSize: 14,
-                                fontWeight: 600,
-                            }}
-                        >
-                            {badgeLabel[type] || badgeLabel.default}
+                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        {/* Badge — a row wrapper keeps the pill hugging its text
+                            (satori rejects `width: fit-content`) */}
+                        <div style={{ display: 'flex' }}>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    padding: '5px 14px',
+                                    borderRadius: 999,
+                                    background: 'rgba(0,113,227,0.10)',
+                                    color: accentColor,
+                                    fontSize: 15,
+                                    fontWeight: 600,
+                                    letterSpacing: 0.2,
+                                }}
+                            >
+                                {badgeLabel[type] || badgeLabel.default}
+                            </div>
                         </div>
 
                         {/* Title */}
                         <div
                             style={{
-                                fontSize: title.length > 40 ? 44 : 56,
-                                fontWeight: 900,
-                                color: '#ffffff',
-                                lineHeight: 1.1,
-                                letterSpacing: -2,
-                                maxWidth: 860,
+                                marginTop: 26,
+                                fontSize: title.length > 40 ? 46 : 58,
+                                fontWeight: 700,
+                                color: inkColor,
+                                lineHeight: 1.08,
+                                letterSpacing: -2.6,
+                                maxWidth: 880,
                             }}
                         >
                             {title}
                         </div>
 
+                        {/* Accent rule */}
+                        <div
+                            style={{
+                                marginTop: 30,
+                                width: 56,
+                                height: 4,
+                                borderRadius: 2,
+                                background: accentColor,
+                            }}
+                        />
+
                         {/* Subtitle */}
                         <div
                             style={{
-                                fontSize: 22,
-                                color: `${accentColor}cc`,
-                                fontWeight: 500,
-                                maxWidth: 680,
-                                lineHeight: 1.4,
+                                marginTop: 24,
+                                fontSize: 23,
+                                color: mutedColor,
+                                fontWeight: 400,
+                                maxWidth: 700,
+                                lineHeight: 1.45,
+                                letterSpacing: -0.2,
                             }}
                         >
                             {subtitle}
@@ -151,31 +151,18 @@ export async function GET(request: NextRequest) {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
-                            borderTop: '1px solid rgba(255,255,255,0.08)',
-                            paddingTop: 20,
+                            borderTop: '1px solid rgba(29,29,31,0.10)',
+                            paddingTop: 22,
                         }}
                     >
-                        <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 14 }}>
+                        <span style={{ color: mutedColor, fontSize: 15 }}>
                             Senior Full Stack Engineer
                         </span>
-                        <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: 14 }}>
+                        <span style={{ color: mutedColor, fontSize: 15 }}>
                             my.zanabili.dev
                         </span>
                     </div>
                 </div>
-
-                {/* Right side accent bar */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        right: 0,
-                        top: '15%',
-                        bottom: '15%',
-                        width: 4,
-                        borderRadius: 4,
-                        background: `linear-gradient(to bottom, transparent, ${accentColor}, transparent)`,
-                    }}
-                />
             </div>
         ),
         {

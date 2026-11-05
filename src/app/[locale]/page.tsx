@@ -6,6 +6,7 @@ import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { CookieConsent } from "@/frontend/components/CookieConsent";
 import { getTranslations } from "next-intl/server";
+import { languageAlternates, localizedUrl } from "@/localization/urls";
 
 import { HeroHeader } from "@/frontend/components/HeroHeader";
 import { SocialProof } from "@/frontend/components/SocialProof";
@@ -21,7 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     const t = await getTranslations({ locale, namespace: 'HomePage' });
     return {
         title: t('title'),
-        description: t('description')
+        description: t('description'),
+        alternates: {
+            canonical: localizedUrl(locale),
+            languages: languageAlternates(),
+        },
     };
 }
 
