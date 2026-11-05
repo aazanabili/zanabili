@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/projects',
         '/blog',
         '/services',
+        '/privacy',
     ];
 
     // Build alternates map: each locale URL points to others
