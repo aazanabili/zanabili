@@ -8,6 +8,6 @@ This is the official portfolio and blog website of Aazan Ali, a Software Enginee
 - [/admin](https://zanabili.dev/admin): Admin panel for content management (requires authentication).
 
 ## Projects & Tech Stack
-- Frontend: Next.js 16 (App Router), React 19, Tailwind CSS v4, Framer Motion, Three.js
+- Frontend: Next.js 16 (App Router), React 19, Tailwind CSS v4, Framer Motion reveals, CSS gradient backdrops
 - Backend: Mongoose (MongoDB), Next.js Server Actions, REST API
 - Core Features: Multi-lingual (English, Arabic, German), AI-assisted translations, secure admin dashboard.

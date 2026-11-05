@@ -1,58 +1,59 @@
----
+﻿---
 name: Zanabili.dev Portfolio
-description: Senior Full Stack Engineer portfolio — dark, typography-forward, one neon accent carrying the brand.
+description: Senior Full Stack Engineer portfolio — iOS glass, dark-first, typography-forward, one blue accent carrying the brand.
 colors:
-  neon-cyan: "#00f2ea"
-  neon-magenta: "#ff0050"
-  near-black: "#050505"
-  white: "#ffffff"
-  glass-card: "rgba(255, 255, 255, 0.03)"
-  glass-strong: "rgba(255, 255, 255, 0.05)"
-  accent-glass: "rgba(255, 255, 255, 0.1)"
-  border-glass: "rgba(255, 255, 255, 0.1)"
-  muted-gray: "#a1a1aa"
-  surface-dark: "#1a1a1a"
+  accent: "#0071e3"
+  accent-dark: "#0a84ff"
+  bg-light: "#ffffff"
+  surface-light: "#f5f5f7"
+  ink-light: "#1d1d1f"
+  ink-muted-light: "#6e6e73"
+  line-light: "rgba(0, 0, 0, 0.08)"
+  bg-dark: "#000000"
+  surface-dark: "#1d1d1f"
+  ink-dark: "#f5f5f7"
+  ink-muted-dark: "#a1a1aa"
+  line-dark: "rgba(255, 255, 255, 0.12)"
 typography:
   display:
-    fontFamily: "Cairo, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 5vw, 3.75rem)"
-    fontWeight: 900
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 8vw, 6.5rem)"
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 5vw, 4rem)"
+    fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "Cairo, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 3vw, 2.25rem)"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
   title:
-    fontFamily: "Cairo, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "normal"
   body:
-    fontFamily: "Cairo, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "normal"
   label:
-    fontFamily: "Cairo, system-ui, sans-serif"
-    fontSize: "0.75rem"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
+    fontSize: "0.8125rem"
     fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "normal"
+    lineHeight: 1.25
+    letterSpacing: "0.08em"
 rounded:
   none: "0px"
-  sm: "4px"
-  md: "6px"
-  lg: "8px"
-  xl: "12px"
-  2xl: "16px"
-  3xl: "20px"
-  4xl: "24px"
-  full: "9999px"
+  sm: "8px"
+  md: "12px"
+  lg: "20px"
+  xl: "28px"
+  card: "28px"
+  panel: "20px"
+  pill: "9999px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -62,177 +63,224 @@ spacing:
   2xl: "48px"
   3xl: "64px"
   4xl: "96px"
+motion:
+  duration-fast: "200ms"
+  duration-base: "400ms"
+  duration-reveal: "600ms"
+  easing: "cubic-bezier(0.22, 1, 0.36, 1)"
 components:
   button-primary:
-    backgroundColor: "{colors.neon-cyan}"
-    textColor: "#000000"
-    rounded: "{rounded.md}"
-    padding: "8px 16px"
-    size: "36px"
-  button-primary-hover:
-    backgroundColor: "{colors.white}"
-    textColor: "#000000"
-    rounded: "{rounded.md}"
-  button-ghost:
+    backgroundColor: "{colors.accent}"
+    textColor: "#ffffff"
+    rounded: "{rounded.pill}"
+  button-secondary:
     backgroundColor: "transparent"
-    textColor: "{colors.white}"
-    rounded: "{rounded.md}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
   chip-default:
-    backgroundColor: "{colors.neon-cyan}"
-    textColor: "#000000"
-    rounded: "{rounded.full}"
-  chip-secondary:
-    backgroundColor: "{colors.neon-magenta}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.full}"
+    backgroundColor: "{colors.surface-light}"
+    textColor: "{colors.ink-muted-light}"
+    rounded: "{rounded.pill}"
+  eyebrow:
+    color: "{colors.accent}"
+    textSize: "0.8125rem"
+    textTransform: "uppercase"
 ---
 
 # Design System: Zanabili.dev Portfolio
 
+> Source of truth: the tokens in `src/app/globals.css`. If this document and
+> `globals.css` disagree, `globals.css` wins.
+
 ## 1. Overview
 
-**Creative North Star: "The Spec Sheet"**
+**Creative North Star: "iOS Glass, Quiet Confidence"**
 
-A beautifully typeset engineering document brought to screen. The near-black background recalls a terminal or spec viewer; the single neon cyan accent cuts through like a cursor, never decorative. Typography carries the authority — Cairo's geometric precision at display weights, its warmth at reading sizes. Every pixel of spacing, every animation curve, every contrast decision signals the same thing: this person engineers at the level of craft where details aren't optional.
+A quietly confident engineering portfolio with an iOS glass finish. Dark is the
+default ground; soft colour washes give the glass something to refract. Content
+still does the talking. A single blue accent (#0071e3 light / #0a84ff dark)
+carries every interactive signal: CTAs, active states, focus rings, eyebrow
+labels. Nothing else is allowed to be loud.
 
-The system rejects the portfolio clichés: no gradient text, no glassmorphism as default wallpaper, no hero-metric SaaS grids, no bouncy emoji-laden playfulness. It is confident because it doesn't shout. The cyan accent appears on ≤10% of any screen — its rarity is the entire point. Cards float on atmospheric blur, not structural shadows; depth is felt, not diagrammed. The grid is as precise as a spec table, the rhythm as considered as code formatting.
+Motion is used to *sequence* content, never to decorate it. Sections arrive on
+scroll through a single, consistent reveal (fade + 24px lift, 600ms). The home
+hero keeps a glass editor whose lines fly in from the sides and lock into
+place as you scroll. There is no video, no WebGL, no 3D canvas, no particle
+field — depth comes from glass surfaces (backdrop-filter), soft shadows, and
+radial gradient washes.
 
 **Key Characteristics:**
-- Typography-first: Cairo drives personality at every size; the font, not color, is the differentiator
-- One-accent discipline: neon cyan is used sparingly against near-black and glass surfaces
-- Atmospheric depth: cards float on subtle backdrop-blur over a near-black ground
-- Engineering in every detail: animation durations, easing curves, letter-spacing — all intentional
-- Scannable surface, deep on click: the homepage says everything at a glance; every section invites a deeper page
+- Dark-first: black is the default ground; light mode remains via the theme toggle
+- Typography-first: SF Pro on Apple (OS), Inter elsewhere, IBM Plex Sans Arabic first under `:lang(ar)`
+- One-accent discipline: the blue accent is used sparingly and means "interactive"
+- Honest glass: frosted surfaces via the `glass` utility; solid `--surface` fallback when `backdrop-filter` is missing; text on glass must meet WCAG AA
+- Motion with a purpose: reveals mark section boundaries; they never obscure content
 
 ## 2. Colors
 
-The palette is built around a single assertion: most of the screen is near-black or glass, and the one color that breaks through is neon cyan. Everything else supports that relationship.
+The palette is defined as CSS custom properties in `src/app/globals.css` and
+mapped into Tailwind through `@theme inline` (`--color-bg`, `--color-surface`,
+`--color-ink`, `--color-ink-muted`, `--color-accent`, `--color-line`). The
+`.dark` class flips the same variables, so every token below is one semantic
+name with two values.
 
-### Primary
-- **Neon Cyan** (#00f2ea): The sole brand accent. Used for CTAs, active navigation indicators, focus rings, selection highlights, and the 3D wireframe core. Never at opacity <80% when it carries interaction meaning. Against near-black it reads as electric; against white (light mode) it reads as fresh. Its hex value is canonical; do not substitute or tint it.
+### Light (opt-in via toggle)
 
-### Secondary
-- **Neon Magenta** (#ff0050): A counterweight accent for badges, destructive actions, and particle systems in the 3D background. Used at ~5% the frequency of cyan. Its role is contrast signage — "this is different from the primary thing" — not a second brand color.
+- **Background** (#ffffff): The ground. The page body, and the default reading surface.
+- **Surface** (#f5f5f7): Cards, chips, table headers, muted fills. One step off the ground.
+- **Ink** (#1d1d1f): Primary text and icons. Near-black with a touch of warmth — not pure #000000.
+- **Ink Muted** (#6e6e73): Secondary text, captions, metadata, hero subtitles.
+- **Accent** (#0071e3): The single brand accent — CTAs, active nav, focus rings, eyebrow labels, selection.
+- **Line** (rgba(0,0,0,0.08)): Borders, dividers, input strokes.
 
-### Neutral
-- **Near-Black** (#050505): The ground. Background, sidebar, the dark that everything else floats above. Not #000000 — the slight lift to #050505 prevents true-black crush on OLED while reading as black in context.
-- **White** (#ffffff): Foreground text, icons, labels. Full white against near-black yields ~21:1 contrast; the headroom allows size variation without contrast loss.
-- **Glass Card** (rgba(255,255,255,0.03)): Card and popover backgrounds. Barely perceptible against near-black; enough to establish a surface above the ground.
-- **Glass Strong** (rgba(255,255,255,0.05)): Sidebar accent backgrounds, hover states on glass surfaces.
-- **Accent Glass** (rgba(255,255,255,0.1)): Hover backgrounds, accent surface fills. Subtle brightness lift without breaking the dark field.
-- **Border Glass** (rgba(255,255,255,0.1)): Borders, input strokes, dividers. Visible enough to define edges; transparent enough to feel like glass, not wireframe.
-- **Muted Gray** (#a1a1aa): Secondary text, descriptions, muted content. 5.2:1 against near-black — passes AA for body text at 1rem/400 weight. Used for supporting information, not primary content.
-- **Surface Dark** (#1a1a1a): Muted background for table headers, code blocks, disabled states. Sits between near-black and glass card in the brightness hierarchy.
+### Dark (default)
+
+- **Background** (#000000): True black ground.
+- **Surface** (#1d1d1f): Cards and panels float one step above the ground.
+- **Ink** (#f5f5f7): Primary text.
+- **Ink Muted** (#a1a1aa): Secondary text.
+- **Accent** (#0a84ff): The dark-mode counterpart of the light accent — brighter so it holds contrast on black.
+- **Line** (rgba(255,255,255,0.12)): Borders and dividers.
 
 ### Named Rules
-**The One Accent Rule.** Neon cyan occupies ≤10% of any screen. It earns attention by being rare. If you find yourself reaching for it to make something pop, the layout or hierarchy is wrong — fix that instead.
+**The One Accent Rule.** The accent occupies ≤10% of any screen. It earns
+attention by being rare, and it only ever marks something interactive. If you
+reach for the accent to make something decorative pop, the hierarchy is wrong —
+fix that instead.
 
-**The Glass-Only Depth Rule.** Depth is created through backdrop-blur and transparency, never through structural box-shadow on cards. The ground is near-black; every surface above it is glass at increasing opacity. Shadows are reserved for state response (hover glow, focus ring, CTA elevation).
+**The Two-Grey Rule.** Depth on a page is built from at most three neutrals:
+background, surface, ink. If a component needs a fourth neutral, it belongs to
+the surface layer, not the palette.
 
 ## 3. Typography
 
-**Display Font:** Cairo (with system-ui, sans-serif fallback)
-**Body Font:** Cairo (300, 400, 700, 900)
-**Mono Font:** Geist Mono (for code blocks, logo, and admin only)
+**Public fonts:** System stack first (-apple-system, BlinkMacSystemFont,
+"SF Pro Display", "SF Pro Text"), then Inter (Latin, weights 400–800,
+self-hosted) and IBM Plex Sans Arabic (400/500/600/700, first under :lang(ar)).
+Loaded in src/app/[locale]/layout.tsx as --font-inter / --font-plex-ar.
+SF Pro files are never shipped (license).
+**Admin fonts:** Geist + Geist Mono — loaded in `src/app/admin/layout.tsx`.
+**Mono token:** `--font-mono` resolves to Geist Mono with a `ui-monospace` /
+`SFMono-Regular` / `Menlo` fallback chain.
 
-**Character:** Cairo is a geometric sans with Arabic DNA — sharp terminals and open counters at display sizes, warm and legible at body size. The single-family approach (no display/body pairing) creates typographic coherence; weight and size alone carry the hierarchy. The 900-weight display moments feel monumental without leaving the family. Geist Mono appears only in code contexts and the logo's `<>` wrappers, creating a deliberate code/natural-language boundary.
+**Character:** Inter is a neutral, high-legibility grotesque — it disappears
+into the content and lets structure do the talking. IBM Plex Sans Arabic
+carries the same restraint in Arabic, so the RTL layout keeps the same
+hierarchy as the Latin one. Hierarchy is expressed with weight and size, never
+with color alone.
 
-### Hierarchy
-- **Display** (900, clamp(2.25rem, 5vw, 3.75rem), 1.1): Hero headlines and page titles. Black weight. Never centered except in the hero. Tight leading, tight tracking. `text-wrap: balance`. Maximum one per page.
-- **Headline** (700, clamp(1.5rem, 3vw, 2.25rem), 1.25): Section headings. Bold weight, no uppercase. Sits above body with 1.5x body-line-height gap below. `text-wrap: balance`.
-- **Title** (700, 1.25rem, 1.4): Card titles, list item headings, sub-section labels. Bold weight. The workhorse heading — appears most frequently.
-- **Body** (400, 1rem, 1.75): All running text. Regular weight. Max line length 65ch on prose pages (blog, about). Line-height 1.75 gives comfortable reading rhythm. Small text (0.875rem) for card descriptions, metadata, secondary content.
-- **Label** (600, 0.75rem, 1): Badges, chips, form labels, metadata tags. Semibold weight. No uppercase, no wide tracking.
+### Hierarchy (as shipped)
+- **Display** (`clamp(3rem, 8vw, 6.5rem)`, 800, 1.05, tracking -0.03em): The hero headline. One per page.
+- **Headline** (`clamp(2.25rem, 5vw, 4rem)`, 700, 1.1, tracking -0.02em): Section titles, rendered by `SectionHeader`.
+- **Title** (600, 1.25rem): Card titles, list item headings, sub-section labels.
+- **Body** (400, 1rem, 1.75): Running text. Max line length 65ch on prose pages (blog, about).
+- **Label** (600, 0.8125rem, uppercase, tracking 0.08em): The `SectionHeader` eyebrow. One per section.
 
 ### Named Rules
-**The One-Family Rule.** All public-facing type is Cairo. No second sans-serif. No serif body. The variation within one family (300 → 900) provides more typographic range than a two-family pairing would, and the coherence is stronger for it.
+**The Weight-Hierarchy Rule.** Bigger and heavier means more important. Never
+tint a heading with the accent to add emphasis — the accent means "interactive",
+not "important".
 
-**The Weight-Hierarchy Rule.** Hierarchy is expressed through weight and size, never through color alone. If a heading needs more presence, increase the weight; do not tint it cyan or gradient it.
+**The Eyebrow Rule.** An uppercase eyebrow labels a section. One per section,
+never one per element.
 
 ## 4. Elevation
 
-The system uses atmospheric glass layering, not structural shadow. The near-black ground (#050505) is the zero plane. Cards and surfaces float above it via `backdrop-blur-md` or `backdrop-blur-xl` on semi-transparent backgrounds (glass card: rgba(255,255,255,0.03)). The visual distance between ground and card is felt, not outlined. Hard box-shadows are prohibited on cards.
-
-Shadows exist exclusively as state responses: a neon cyan glow (`0 0 15px rgba(0,242,234,0.5)`) on hovered CTAs, a ring on focused inputs, an elevated shadow on the primary button at rest. These are signals, not structure.
+Depth combines a three-step shadow ladder with frosted glass. Shadow steps are `--shadow-soft`, `--shadow-card`, `--shadow-lift`. Glass is one reusable surface:
+`--glass-bg`, `--glass-border`, `--glass-blur`, `--glass-shadow`, exposed as the
+`glass` Tailwind utility. Where `backdrop-filter` is unsupported, `.glass` falls
+back to solid `--surface`.
 
 ### Shadow Vocabulary
-- **CTA rest** (`box-shadow: 0 0 15px rgba(0,242,234,0.5)`): The primary CTA button at rest. Subtle glow that intensifies on hover.
-- **CTA hover** (`box-shadow: 0 0 25px rgba(0,242,234,0.8)`): Primary CTA on hover. The cyan intensifies and the glow radius expands.
-- **Active tab indicator** (`box-shadow: 0 0 10px rgba(0,242,234,0.8)`): The animated underline on the active nav item. Glow reinforces the layoutId spring transition.
-- **Card rest** (`box-shadow: 0 1px 2px rgba(0,0,0,0.05)`): Minimal ambient shadow, paired with the glass background for layering.
-- **Card hover** (`box-shadow: 0 4px 6px rgba(0,0,0,0.1)`): Slight lift shadow on card hover, with border transition from border/50 to border/80.
+- **Soft** (`0 1px 2px rgba(0,0,0,0.04)`): Resting elevation — table headers, quiet cards.
+- **Card** (`0 2px 8px rgba(0,0,0,0.04)`): The default card surface.
+- **Lift** (`0 12px 40px rgba(0,0,0,0.06)`): Hover / elevated state — the "this responds to you" cue.
+- **Dark variants** (`rgba(0,0,0,0.5)` / `0.55`): The same three steps on the black ground, where a 4% shadow would be invisible.
 
 ### Named Rules
-**The Signal-Only Shadow Rule.** Shadows signal state, not structure. A card at rest has no meaningful shadow — its glass surface distinguishes it from the ground. Shadows appear only as responses: hover, focus, active, elevated.
+**The Shadow-Ladder Rule.** Only the three defined steps exist. If a surface
+needs a fourth, it needs a surface color instead of a shadow.
 
-## 5. Components
+### Glass Vocabulary
+- **Glass bg / border / blur / shadow**: themed tokens; dark glass is denser so body and muted text clear WCAG AA over the frosted panel.
+- **Utility**: apply `className="glass"` (plus radius) on public navbar, cards, panels, chips, footer, dialogs. Admin stays solid.
+
+### Named Rules (Glass)
+**The Glass Rule.** Glass is allowed on public chrome and cards only — never as full-viewport wallpaper and never on admin. One utility, no one-off blur recipes.
+
+**The Contrast-on-Glass Rule.** Body text on glass ≥ 4.5:1; large text ≥ 3:1. If a wash or blur drops below the floor, raise `--glass-bg` opacity — do not lighten the ink.
+
+**The Fallback Rule.** `@supports not (backdrop-filter: blur(1px))` must paint solid `--surface`. Visual hierarchy survives without blur.
+
+## 5. Motion
+
+Motion is a system, not a set of one-off animations.
+
+- **Reveal** (`src/frontend/components/motion/Reveal.tsx`): the scroll-reveal primitive. Fades from opacity 0 to 1 while lifting from `y: 24` to `y: 0`, over 600ms with `cubic-bezier(0.22,1,0.36,1)`. It triggers once per element, when the element enters the viewport (`margin: -10% 0px`).
+- **SectionHeader** (`src/frontend/components/ui/SectionHeader.tsx`): the standard section header — accent eyebrow, headline, optional muted sub.
+- **Component motion**: `framer-motion` also drives the navbar (active-link indicator), the scroll-to-top control, the SpotlightCard pointer gradient, and the lightbox.
+- **Home scroll scene** (`src/frontend/components/home/ScrollScene.tsx`): a pinned viewport with no video. Code lines translate in from the viewport edges and clip-reveal into a glass `compose.ts` editor. Hero title, subtitle, and CTAs stay real text.
+- **Reduced motion**: `prefers-reduced-motion: reduce` is honoured in `src/app/globals.css` (durations collapse; the code scene shows the finished snippet, no fly-in) and in `src/frontend/components/motion/reveal.css`.
+
+### Named Rules
+**The One-Reveal Rule.** Content enters the page through `Reveal` and nothing
+else. A second entrance animation for the same content is a bug.
+
+**The Reduced-Motion Rule.** Every animation has a non-animated equivalent.
+If a reveal cannot be expressed as "already visible", it is not allowed.
+
+## 6. Components
 
 ### Buttons
-- **Shape:** Rounded-md (6px) for standard buttons. Rounded-full (9999px) for the primary CTA in the navbar and hero.
-- **Primary (default):** Neon cyan background (#00f2ea), black text (#000000), shadow-md (0 0 15px glow). Height 36px (default), 32px (sm), 44px (lg). Padding 8px 16px (default), 12px 32px (lg). Hover: brightness to 90%, shadow intensifies to glow. Active: scale(0.95). 200ms transition.
-- **Secondary:** Neon magenta background (#ff0050), white text. Hover: opacity to 80%.
-- **Outline:** Transparent background, border-input stroke, foreground text. Hover: bg-accent, border shifts to accent.
-- **Ghost:** Transparent. Hover: bg-accent (rgba 0.1). No border, no shadow.
-- **Focus:** All variants get `ring-ring/50` with 3px ring offset on focus-visible.
+- **Shape:** `rounded-full` for primary CTAs; `rounded-md` (12px) for compact in-form actions.
+- **Primary:** accent background, white text, medium/semibold weight.
+- **Secondary:** transparent background, ink text, `border` stroke in the line color.
+- **Focus:** accent ring, always visible via `outline-ring/50` + `focus-visible`.
+- **Text selection:** accent background, white text.
 
 ### Chips / Badges
-- **Shape:** Rounded-full (9999px), padding 2.5px 10px, text-xs (0.75rem), font-semibold.
-- **Default (primary):** Neon cyan background, black text. Used for technology tags, skill labels.
-- **Secondary:** Neon magenta background, white text. Used for status indicators, category markers.
-- **Outline:** Transparent background, foreground text, border. Used for filter pills.
-- **Destructive:** Destructive red background, white text. Error states, delete confirmations.
+- **Shape:** `rounded-full`, `bg-surface`, small text in the muted ink.
+- **Usage:** availability status, category markers, tech tags.
 
 ### Cards
-- **Corner Style:** Rounded-xl (12px).
-- **Background:** Glass card (rgba 0.03) in dark mode; white (#ffffff) in light mode.
-- **Border:** border/50 (rgba 0.05) at rest, border/80 (rgba 0.08) on hover.
-- **Shadow:** shadow-sm at rest, shadow-md on hover. 300ms transition.
-- **Internal Padding:** py-6 (24px) outer, px-6 (24px) content. Gap-6 between card sections.
-- **Behavior:** Hover lifts subtly via border + shadow shift. The background does not change on hover.
+- **Shape:** `rounded-card` (28px) for feature cards, `rounded-panel` (20px) for nested surfaces.
+- **Background:** `bg-surface` in light mode, the dark surface token in dark mode.
+- **Border:** one hairline in the line color.
+- **Shadow:** `--shadow-card` at rest, `--shadow-lift` on hover.
 
 ### Inputs / Fields
-- **Style:** Rounded-md (6px), height 40px, transparent background with border-input stroke. Dark mode adds a subtle `bg-input/30` fill.
-- **Padding:** 4px 12px vertical, 12px horizontal.
-- **Placeholder:** text-muted-foreground. Must pass 4.5:1 contrast against the background behind the input.
-- **Focus:** Border shifts to ring color (neon cyan), 3px ring at 50% opacity.
-- **Text Selection:** Neon cyan background, black text.
-- **Error:** Border shifts to destructive, destructive ring at 20% opacity (dark: 40%).
-- **Disabled:** 50% opacity, cursor not-allowed.
-- **File input:** Inline flex, transparent background, medium-weight label.
+- **Shape:** `rounded-md` (12px), line-color border, transparent background.
+- **Placeholder / helper text:** muted ink.
+- **Focus:** the border shifts to the accent.
+- **Disabled:** reduced opacity, `cursor-not-allowed`.
 
 ### Navigation
-- **Style:** Fixed position, top 0, z-50. 64px height (h-16). bg-background/80 with backdrop-blur-md. Bottom border: border/40.
-- **Logo:** Monospace (Geist Mono), tracking-tighter, bold. Wrapped in `<>` angle brackets colored neon cyan. Hover: brackets transition to white, title stays white.
-- **Desktop links:** 14px (text-sm), medium weight. Inactive: foreground/70 with hover to primary. Active: primary color with animated underline (layoutId "activeTab", spring transition). Underline is 2px with neon glow shadow.
-- **CTA button:** Neon cyan bg, black text, rounded-full, bold, with glow shadow. Hover: bg shifts to white, shadow intensifies.
-- **Mobile:** Hamburger toggle with animated X/Menu icon. Overlay slides from top (AnimatePresence, height animation). Links are full-width pills with active state: primary bg at 10%, left border (4px primary), inset glow shadow. Active indicator: small neon cyan dot with glow.
+- **Style:** Fixed at the top, translucent background with `backdrop-blur`, hairline bottom border.
+- **Links:** muted ink at rest; the active link carries the accent plus an animated underline indicator.
+- **CTA:** accent pill button on the right.
 
 ### Spotlight Cards (Signature)
-- **Purpose:** Project and skill display cards with mouse-tracking radial gradient overlay.
-- **Shape:** Rounded-xl or rounded-2xl. Glass background.
-- **Interaction:** Framer Motion `onMouseMove` tracks pointer position, renders a radial gradient (transparent → primary/5) that follows the cursor. Spot moves in real-time, not lerped; creates a high-agency, responsive feel.
-- **Gradient:** `radial-gradient(600px at {x}px {y}px, rgba(0,242,234,0.08), transparent 80%)`.
-- **States:** Default (no spotlight), hover (spotlight visible + border intensifies), click (navigates).
-- **Content:** Image top, title, description, tech badges, action links.
+- **Purpose:** Project and skill display cards with a pointer-tracked radial gradient overlay.
+- **Interaction:** `framer-motion` motion values track the pointer and drive a radial gradient that follows the cursor in real time.
+- **Content:** Icon or image, title, description, tech tags, action links.
 
-## 6. Do's and Don'ts
+## 7. Do's and Don'ts
 
 ### Do:
-- **Do** lead with typography. Cairo's weight range (300–900) is the primary differentiator. Rely on it before reaching for color.
-- **Do** use neon cyan (#00f2ea) on ≤10% of any screen. CTAs, active states, focus rings, the 3D wireframe. Its rarity is its power.
-- **Do** use backdrop-blur and glass transparency for cards and surfaces. Depth is atmospheric, not shadowed.
-- **Do** maintain 4.5:1 contrast for body text, 3:1 for large text. White (#ffffff) on near-black (#050505) gives 21:1 headroom.
-- **Do** use rounded-full for CTAs and badges. rounded-md for form elements. rounded-xl for cards. These three radii define the shape language.
-- **Do** animate with spring physics (stiffness 100–380, damping 12–30) for layout transitions. Use 200ms ease-out for color/opacity changes.
-- **Do** provide `@media (prefers-reduced-motion: reduce)` alternatives — instant transitions instead of spring animations, crossfade instead of scroll-driven reveals.
-- **Do** put the most important information in the first 300px of every page. Depth is for the click-through, not the landing.
+- **Do** lead with typography. Inter's weight range and scale carry the hierarchy.
+- **Do** use the accent only for things that respond to a click: CTAs, active states, focus rings, eyebrows.
+- **Do** keep surfaces on the grey ladder — background, surface, ink.
+- **Do** maintain 4.5:1 contrast for body text and 3:1 for large text in both themes.
+- **Do** use `rounded-full` for CTAs and chips, `rounded-panel`/`rounded-card` for surfaces, `rounded-md` for form elements.
+- **Do** reveal content with `Reveal` and keep the 600ms / `cubic-bezier(0.22,1,0.36,1)` timing.
+- **Do** provide a `prefers-reduced-motion` equivalent for every animation.
+- **Do** put the most important information in the first 300px of every page.
 
 ### Don't:
-- **Don't** use gradient text (`background-clip: text` with gradient). Use weight, size, or the single solid accent color for emphasis.
-- **Don't** apply glassmorphism as wallpaper. Glass surfaces serve specific UI roles (cards, nav, popovers). The ground is near-black, not blurred glass over near-black.
-- **Don't** use border-left or border-right >1px as a colored accent stripe. Use full borders, background tints, or leading indicators.
-- **Don't** deploy the hero-metric template (big number + small label + gradient accent). The Spec Sheet doesn't do SaaS clichés.
-- **Don't** use identical card grids (icon + heading + text, repeated). Vary card content, shape, and density. A portfolio is not a pricing page.
-- **Don't** add tiny uppercase tracked eyebrows ("ABOUT", "PROCESS") above every section. One deliberate brand kicker is voice; an eyebrow on every section is AI grammar.
-- **Don't** use numbered section markers (01 / 02 / 03) unless the section IS a real sequence.
-- **Don't** use the neon magenta (#ff0050) as a second brand voice. It is signage — error states, particle accents, destructive actions. Its frequency should be ~5% of cyan's.
+- **Don't** reintroduce WebGL/3D. The background is CSS gradients — a radial wash, not a canvas.
+- **Don't** use the accent as decoration, as a second brand voice, or as body text color.
+- **Don't** use glass as full-viewport wallpaper or invent one-off blur recipes — use the glass utility (with solid --surface fallback).
+- **Don't** use gradient text for emphasis; use weight and size.
+- **Don't** add tiny uppercase tracked eyebrows to every element — one per section.
+- **Don't** introduce a fourth neutral or a one-off shadow.
+- **Don't** stack a hero gradient on top of another hero gradient; one wash per hero.

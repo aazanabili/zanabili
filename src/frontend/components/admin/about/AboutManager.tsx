@@ -56,6 +56,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
     useEffect(() => {
         if (initialConfig && initialConfig.content) {
             const content = initialConfig.content;
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- resync local editable state when the server sends fresh props
             setData((prev: any) => ({
                 ...prev,
                 profileImage: content.profileImage || prev.profileImage,
@@ -225,7 +226,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
         const isTranslating = translatingFields[fieldKey];
 
         return (
-            <Card className="overflow-hidden border-border/50 shadow-sm">
+            <Card className="overflow-hidden">
                 <CardHeader className="flex flex-row items-center justify-between pb-4 bg-muted/20">
                     <div className="space-y-1">
                         <CardTitle className="text-lg flex items-center gap-2">
@@ -333,7 +334,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                         <History className="w-4 h-4" />
                         Reset
                     </Button>
-                    <Button onClick={handleSave} disabled={loading} size="lg" className="gap-2 shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90">
+                    <Button onClick={handleSave} disabled={loading} size="lg" className="gap-2">
                         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                         {loading ? "Saving Changes..." : "Save Everything"}
                     </Button>
@@ -342,7 +343,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
 
             <div className="grid gap-8">
                 {/* Profile Image Section */}
-                <Card className="border-border/50 shadow-sm overflow-hidden">
+                <Card className="overflow-hidden">
                     <CardHeader className="bg-muted/10">
                         <CardTitle className="flex items-center gap-2">Global Identity</CardTitle>
                         <CardDescription>Primary profile photo used across all language versions.</CardDescription>
@@ -393,7 +394,7 @@ export function AboutManager({ initialConfig }: { initialConfig: any }) {
                         <h3 className="font-semibold">Need more help?</h3>
                         <p className="text-sm text-muted-foreground mt-1">
                             Use the ✨ Auto-Translate buttons on each section to fill missing translations instantly.
-                            Empty sections will also be automatically translated when you hit "Save Everything".
+                            Empty sections will also be automatically translated when you hit &quot;Save Everything&quot;.
                         </p>
                     </div>
                 </div>

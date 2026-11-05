@@ -172,13 +172,22 @@ success ".env file found."
 # ---- Step 3: Check for default/unsafe values ----
 MONGO_PASS=$(grep -E '^MONGO_PASSWORD=' .env | cut -d '=' -f2)
 ADMIN_SECRET=$(grep -E '^ADMIN_SECRET=' .env | cut -d '=' -f2)
+ADMIN_PASSWORD=$(grep -E '^ADMIN_PASSWORD=' .env | cut -d '=' -f2)
 
-if [ "$MONGO_PASS" == "changeme_strong_password_here" ] || [ "$MONGO_PASS" == "changeme" ]; then
-    error "MONGO_PASSWORD is still the default value. Edit .env first!"
+if [ -z "$MONGO_PASS" ] || [ "$MONGO_PASS" == "changeme_strong_password_here" ] || [ "$MONGO_PASS" == "changeme" ]; then
+    error "MONGO_PASSWORD is empty or still the default value. Edit .env first!"
 fi
 
-if [ "$ADMIN_SECRET" == "replace_with_random_string_at_least_32_chars" ] || [ "$ADMIN_SECRET" == "change_this_jwt_secret" ]; then
-    error "ADMIN_SECRET is still the default value. Edit .env first!"
+if [ -z "$ADMIN_SECRET" ] || [ "$ADMIN_SECRET" == "replace_with_random_string_at_least_32_chars" ] || [ "$ADMIN_SECRET" == "change_this_jwt_secret" ]; then
+    error "ADMIN_SECRET is empty or still the default value. Edit .env first!"
+fi
+
+if [ ${#ADMIN_SECRET} -lt 32 ]; then
+    error "ADMIN_SECRET must be at least 32 characters. Generate one: openssl rand -base64 48"
+fi
+
+if [ -z "$ADMIN_PASSWORD" ] || [ "$ADMIN_PASSWORD" == "changeme" ] || [ "$ADMIN_PASSWORD" == "change_this_password" ]; then
+    error "ADMIN_PASSWORD is empty or still the default value. Edit .env first!"
 fi
 
 success "Environment variables look good."

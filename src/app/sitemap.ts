@@ -1,11 +1,11 @@
 import { MetadataRoute } from 'next';
 import { getProjects } from '@/backend/actions/projects';
 import { getPosts } from '@/backend/actions/blog';
+import { languageAlternates, localizedUrl } from '@/localization/urls';
 
 export const revalidate = 3600; // Revalidate sitemap every hour
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://my.zanabili.dev';
     const locales = ['en', 'ar', 'de'] as const;
 
     const staticRoutes = [
@@ -14,15 +14,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/projects',
         '/blog',
         '/services',
+        '/privacy',
     ];
 
     // Build alternates map: each locale URL points to others
+    // (English is served unprefixed — see src/localization/urls.ts)
     function buildAlternates(path: string) {
-        return {
-            languages: Object.fromEntries(
-                locales.map((loc) => [loc, `${baseUrl}/${loc}${path}`])
-            ) as Record<string, string>,
-        };
+        return { languages: languageAlternates(path) };
     }
 
     try {
@@ -35,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         staticRoutes.forEach((route) => {
             locales.forEach((locale) => {
                 sitemapEntries.push({
-                    url: `${baseUrl}/${locale}${route}`,
+                    url: localizedUrl(locale, route),
                     alternates: buildAlternates(route),
                 });
             });
@@ -49,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             const projectPath = `/projects/${encodedSlug}`;
             locales.forEach((locale) => {
                 sitemapEntries.push({
-                    url: `${baseUrl}/${locale}${projectPath}`,
+                    url: localizedUrl(locale, projectPath),
                     lastModified: new Date(project.updatedAt || project.createdAt || new Date()),
                     alternates: buildAlternates(projectPath),
                 });
@@ -64,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             const postPath = `/blog/${encodedSlug}`;
             locales.forEach((locale) => {
                 sitemapEntries.push({
-                    url: `${baseUrl}/${locale}${postPath}`,
+                    url: localizedUrl(locale, postPath),
                     lastModified: new Date(post.updatedAt || post.createdAt || new Date()),
                     alternates: buildAlternates(postPath),
                 });
@@ -81,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         // Fallback: static routes only, no DB dependency
         return staticRoutes.flatMap((route) =>
             locales.map((locale) => ({
-                url: `${baseUrl}/${locale}${route}`,
+                url: localizedUrl(locale, route),
                 alternates: buildAlternates(route),
             }))
         );

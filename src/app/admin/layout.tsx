@@ -1,22 +1,31 @@
 import "@/app/globals.css";
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { SITE_URL } from "@/localization/urls";
 
-const geistSans = Geist({
+// Self-hosted fonts (see src/app/fonts) so the Docker build never has to reach
+// fonts.googleapis.com / fonts.gstatic.com (see the note in [locale]/layout.tsx).
+const geistSans = localFont({
+    src: "../fonts/geist-latin-var.woff2",
+    weight: "100 900",
+    style: "normal",
     variable: "--font-geist-sans",
-    subsets: ["latin"],
+    display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+    src: "../fonts/geist-mono-latin-var.woff2",
+    weight: "100 900",
+    style: "normal",
     variable: "--font-geist-mono",
-    subsets: ["latin"],
+    display: "swap",
 });
 
 
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://my.zanabili.dev"),
+    metadataBase: new URL(SITE_URL),
     title: "Portfolio Admin",
     robots: {
         index: false,
@@ -32,12 +41,12 @@ export default function AdminLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <body
-                className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background text-foreground`}
+                className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg text-ink [font-family:var(--font-geist-sans),sans-serif]`}
             >
                 <ThemeProvider
                     attribute="class"
-                    defaultTheme="system"
-                    enableSystem
+                    defaultTheme="light"
+                    enableSystem={false}
                     disableTransitionOnChange
                 >
                     {children}

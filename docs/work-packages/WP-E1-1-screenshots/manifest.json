@@ -1,0 +1,56 @@
+[
+  {
+    "locale": "en",
+    "theme": "dark",
+    "dir": "ltr",
+    "htmlClass": "dark",
+    "h1": "Backend and Frontend web application developer, and building a home server",
+    "glassCount": 0,
+    "file": "H:\\projects\\portfolio\\docs\\work-packages\\WP-E1-1-screenshots\\home-en-dark.png"
+  },
+  {
+    "locale": "en",
+    "theme": "light",
+    "dir": "ltr",
+    "htmlClass": "light",
+    "h1": "Backend and Frontend web application developer, and building a home server",
+    "glassCount": 0,
+    "file": "H:\\projects\\portfolio\\docs\\work-packages\\WP-E1-1-screenshots\\home-en-light.png"
+  },
+  {
+    "locale": "ar",
+    "theme": "dark",
+    "dir": "rtl",
+    "htmlClass": "dark",
+    "h1": "مطور تطبيقات الويب Backend و Frontend ,و بناء سيرفر منزلي",
+    "glassCount": 0,
+    "file": "H:\\projects\\portfolio\\docs\\work-packages\\WP-E1-1-screenshots\\home-ar-dark.png"
+  },
+  {
+    "locale": "ar",
+    "theme": "light",
+    "dir": "rtl",
+    "htmlClass": "light",
+    "h1": "مطور تطبيقات الويب Backend و Frontend ,و بناء سيرفر منزلي",
+    "glassCount": 0,
+    "file": "H:\\projects\\portfolio\\docs\\work-packages\\WP-E1-1-screenshots\\home-ar-light.png"
+  },
+  {
+    "locale": "de",
+    "theme": "dark",
+    "dir": "ltr",
+    "htmlClass": "dark",
+    "h1": "Backend- und Frontend-Webanwendungsentwickler und Erstellung eines Heimservers",
+    "glassCount": 0,
+    "file": "H:\\projects\\portfolio\\docs\\work-packages\\WP-E1-1-screenshots\\home-de-dark.png"
+  },
+  {
+    "locale": "de",
+    "theme": "light",
+    "dir": "ltr",
+    "htmlClass": "light",
+    "h1": "Backend- und Frontend-Webanwendungsentwickler und Erstellung eines Heimservers",
+    "glassCount": 0,
+    "file": "H:\\projects\\portfolio\\docs\\work-packages\\WP-E1-1-screenshots\\home-de-light.png"
+  }
+]

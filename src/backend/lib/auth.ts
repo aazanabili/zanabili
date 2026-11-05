@@ -4,9 +4,9 @@ import { redirect } from 'next/navigation';
 import { compare, hash } from 'bcryptjs';
 import { decrypt, encrypt, SessionPayload } from './session';
 
-export { encrypt, decrypt, type SessionPayload };
+export { encrypt };
 
-export async function verifySession() {
+async function verifySession() {
     const cookie = (await cookies()).get('admin_session')?.value;
     if (!cookie) return null;
 

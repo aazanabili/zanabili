@@ -1,14 +1,21 @@
-import { getProjectBySlug } from "@/backend/actions/projects";
-import { Button } from "@/frontend/components/ui/button";
-import Link from "next/link";
-import { ArrowLeft, Github, ExternalLink, Calendar, Code } from "lucide-react";
+import { getProjectBySlug, getProjects } from "@/backend/actions/projects";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/localization/navigation";
+import { ArrowRight, ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import Image from "next/image";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { ImageZoomWrapper } from "@/frontend/components/ui/ImageZoomWrapper";
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://my.zanabili.dev';
+import { Button } from "@/frontend/components/ui/button";
+import { Reveal } from "@/frontend/components/motion/Reveal";
+import { CaseStudySection } from "@/frontend/components/projects/CaseStudySection";
+import { RichText } from "@/frontend/components/projects/RichText";
+import { parseNarrative } from "@/frontend/components/projects/parseNarrative";
+import { isLocalSrc, projectYear } from "@/frontend/components/projects/utils";
+import { sanitize } from "@/frontend/lib/sanitize";
+import { SITE_URL, languageAlternates, localizedUrl } from "@/localization/urls";
 
 interface Props {
     params: Promise<{ locale: string; slug: string }>;
@@ -27,25 +34,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = rawDesc.replace(/<[^>]+>/g, '').slice(0, 160);
     const techList = (project.tech_stack || []).join(', ');
     const ogImage = project.image
-        || `${BASE_URL}/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(techList)}&type=project`;
+        || `${SITE_URL}/api/og?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(techList)}&type=project`;
+
+    const projectPath = `/projects/${slug}`;
 
     return {
         title: `${title} | Zanabili.dev`,
         description: description,
         keywords: project.tech_stack || [],
         alternates: {
-            canonical: `${BASE_URL}/${locale}/projects/${slug}`,
-            languages: {
-                en: `${BASE_URL}/en/projects/${slug}`,
-                ar: `${BASE_URL}/ar/projects/${slug}`,
-                de: `${BASE_URL}/de/projects/${slug}`,
-            },
+            canonical: localizedUrl(locale, projectPath),
+            languages: languageAlternates(projectPath),
         },
         openGraph: {
             title: `${title} | Zanabili.dev`,
             description: description,
             type: 'article',
-            url: `${BASE_URL}/${locale}/projects/${slug}`,
+            url: localizedUrl(locale, projectPath),
             images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
             siteName: 'Zanabili.dev',
         },
@@ -57,6 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
     };
 }
+
 export default async function ProjectDetailPage({ params }: Props) {
     const resolvedParams = await params;
     const { locale, slug } = resolvedParams;
@@ -69,7 +75,10 @@ export default async function ProjectDetailPage({ params }: Props) {
     const lang = locale as 'en' | 'ar' | 'de';
     const title = project.title[lang] || project.title.en;
     const description = project.description[lang] || project.description.en;
-    const isRtl = locale === 'ar';
+    const isRtl = locale === "ar";
+
+    const t = await getTranslations({ locale, namespace: "ProjectsPage" });
+    const tHome = await getTranslations({ locale, namespace: "HomePage" });
 
     // JSON-LD: CreativeWork schema for this project
     const jsonLd = {
@@ -77,12 +86,12 @@ export default async function ProjectDetailPage({ params }: Props) {
         "@type": "CreativeWork",
         "name": title,
         "description": description.replace(/<[^>]+>/g, '').slice(0, 300),
-        "url": `${BASE_URL}/${locale}/projects/${slug}`,
+        "url": localizedUrl(locale, `/projects/${slug}`),
         "image": project.image || undefined,
         "creator": {
             "@type": "Person",
             "name": "Zanabili",
-            "url": BASE_URL,
+            "url": SITE_URL,
         },
         "keywords": (project.tech_stack || []).join(', '),
         ...(project.live_url ? { "mainEntityOfPage": project.live_url } : {}),
@@ -103,13 +112,13 @@ export default async function ProjectDetailPage({ params }: Props) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": homeLabel,
-                "item": `${BASE_URL}/${locale}`,
+                "item": localizedUrl(locale),
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": projectsLabel,
-                "item": `${BASE_URL}/${locale}/projects`,
+                "item": localizedUrl(locale, "/projects"),
             },
             {
                 "@type": "ListItem",
@@ -118,6 +127,44 @@ export default async function ProjectDetailPage({ params }: Props) {
             },
         ],
     };
+
+    // ── Narrative ───────────────────────────────────────────────────────────
+    // The Project model stores a single rich-text body. There are no separate
+    // "challenge / approach / result" fields, so the case-study sections are
+    // derived from the headings the author wrote inside that body. Nothing is
+    // invented; a body without headings yields a single "Overview" section.
+    const chapters = parseNarrative(sanitize(description), t("overview"));
+
+    const tags: string[] = Array.isArray(project.tech_stack) ? project.tech_stack : [];
+    const year = projectYear(project);
+
+    // ── Role ────────────────────────────────────────────────────────────────
+    // The Project model has no per-project role field, and this portfolio is
+    // single-author, so the meta strip shows the owner's role from i18n
+    // (`HomePage.title`) rather than inventing a per-project value.
+    const role = tHome("title");
+
+    // ── Next project ────────────────────────────────────────────────────────
+    let nextProject: any = null;
+    try {
+        const allProjects = await getProjects();
+        const list = Array.isArray(allProjects) ? allProjects : [];
+        const index = list.findIndex(
+            (p: any) => (p.slug || p._id) === (project.slug || project._id)
+        );
+        if (list.length > 1) {
+            nextProject = list[(index + 1 + list.length) % list.length];
+        }
+    } catch {
+        nextProject = null;
+    }
+
+    const nextTitle = nextProject
+        ? nextProject.title?.[locale] ||
+          nextProject.title?.["en"] ||
+          (typeof nextProject.title === "string" ? nextProject.title : "")
+        : "";
+    const nextSlug = nextProject ? nextProject.slug || nextProject._id : "";
 
     return (
         <div className="flex min-h-screen flex-col">
@@ -130,70 +177,171 @@ export default async function ProjectDetailPage({ params }: Props) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
             />
-            <main className="flex-grow">
-                <article className="container mx-auto py-12 px-4 md:px-6 max-w-5xl">
-                    {/* Back Button */}
-                    <div className="mb-8">
-                        <Link href={`/${locale}/#projects`}>
-                            <Button variant="ghost" className="gap-2 pl-0 hover:bg-transparent hover:text-primary transition-colors">
-                                <ArrowLeft className="w-4 h-4" />
-                                {locale === 'ar' ? 'العودة للمشاريع' : 'Back to Projects'}
-                            </Button>
-                        </Link>
-                    </div>
+            <main className="flex-grow" dir={isRtl ? "rtl" : "ltr"}>
+                {/* ── Back link ── */}
+                <div className="container mx-auto px-4 pt-8 md:pt-10">
+                    <Link
+                        href="/projects"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-ink-muted transition-colors hover:text-accent"
+                    >
+                        <ArrowLeft className="size-4 rtl:rotate-180" />
+                        {t("backToProjects")}
+                    </Link>
+                </div>
 
-                    <ImageZoomWrapper>
-                        {/* Header Section */}
-                        <div className="text-center space-y-6 mb-12">
-                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-muted-foreground">
-                                {title}
-                            </h1>
-
-                            <div className="flex flex-wrap justify-center gap-2">
-                                {project.tech_stack.map((tech: string) => (
-                                    <span key={tech} className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-xs font-medium border border-border flex items-center gap-1.5">
-                                        <Code size={12} />
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="flex flex-wrap justify-center gap-4 pt-2">
-                                {project.live_url && (
-                                    <Button asChild className="gap-2 rounded-full px-6 shadow-lg shadow-primary/20">
-                                        <a href={project.live_url} target="_blank" rel="noopener noreferrer">
-                                            <ExternalLink className="w-4 h-4" />
-                                            {locale === 'ar' ? 'معاينة المشروع' : 'Live Demo'}
-                                        </a>
-                                    </Button>
-                                )}
-                                {project.repo_url && (
-                                    <Button variant="outline" asChild className="gap-2 rounded-full px-6">
-                                        <a href={project.repo_url} target="_blank" rel="noopener noreferrer">
-                                            <Github className="w-4 h-4" />
-                                            {locale === 'ar' ? 'الكود المصدري' : 'Source Code'}
-                                        </a>
-                                    </Button>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Featured Image */}
-                        <div className="mb-12 rounded-2xl overflow-hidden shadow-2xl border border-border bg-card aspect-video relative group">
-                            <img
+                {/* ── Hero ── */}
+                <section className="relative mt-6 w-full overflow-hidden md:mt-8">
+                    <div className="relative h-[60vh] w-full bg-surface">
+                        {project.image ? (
+                            <Image
                                 src={project.image}
                                 alt={title}
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                fill
+                                priority
+                                sizes="100vw"
+                                unoptimized={!isLocalSrc(project.image)}
+                                className="object-cover"
                             />
-                        </div>
+                        ) : null}
+                    </div>
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-8 md:p-16">
+                        <h1 className="text-white text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1.05]">
+                            {title}
+                        </h1>
+                    </div>
+                </section>
 
-                        {/* Content Section */}
-                        <div
-                            className={`prose dark:prose-invert max-w-none prose-lg prose-headings:font-bold prose-a:text-primary hover:prose-a:text-primary/80 ${isRtl ? 'rtl text-right' : ''}`}
-                            dangerouslySetInnerHTML={{ __html: description }}
-                        />
-                    </ImageZoomWrapper>
-                </article>
+                {/* ── Meta strip ── */}
+                <div className="border-b border-line">
+                    <div className="container mx-auto px-4 py-6">
+                        <dl className="flex flex-wrap gap-x-12 gap-y-3">
+                            {role ? (
+                                <div>
+                                    <dt className="text-xs uppercase tracking-[0.08em] text-ink-muted">
+                                        {t("metaRole")}
+                                    </dt>
+                                    <dd className="mt-1 font-medium text-ink">{role}</dd>
+                                </div>
+                            ) : null}
+
+                            {year ? (
+                                <div>
+                                    <dt className="text-xs uppercase tracking-[0.08em] text-ink-muted">
+                                        {t("metaYear")}
+                                    </dt>
+                                    <dd className="mt-1 font-medium text-ink">{year}</dd>
+                                </div>
+                            ) : null}
+
+                            {tags.length > 0 ? (
+                                <div>
+                                    <dt className="text-xs uppercase tracking-[0.08em] text-ink-muted">
+                                        {t("metaStack")}
+                                    </dt>
+                                    <dd className="mt-1 flex flex-wrap gap-2">
+                                        {tags.map((tech: string) => (
+                                            <span
+                                                key={tech}
+                                                className="rounded-full bg-surface px-3 py-1 text-xs text-ink-muted"
+                                            >
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </dd>
+                                </div>
+                            ) : null}
+                        </dl>
+                    </div>
+                </div>
+
+                {/* ── Actions ── */}
+                {project.live_url || project.repo_url ? (
+                    <div className="container mx-auto px-4 pt-8">
+                        <div className="flex flex-wrap items-center gap-3">
+                            {project.live_url ? (
+                                <Button asChild>
+                                    <a href={project.live_url} target="_blank" rel="noopener noreferrer">
+                                        <ExternalLink className="size-4" />
+                                        {t("liveDemo")}
+                                    </a>
+                                </Button>
+                            ) : null}
+                            {project.repo_url ? (
+                                <Button asChild variant="outline">
+                                    <a href={project.repo_url} target="_blank" rel="noopener noreferrer">
+                                        <Github className="size-4" />
+                                        {t("sourceCode")}
+                                    </a>
+                                </Button>
+                            ) : null}
+                        </div>
+                    </div>
+                ) : null}
+
+                {/* ── Narrative ── */}
+                <ImageZoomWrapper>
+                    <article className="container mx-auto px-4 py-16 md:py-24">
+                        {chapters.length > 0 ? (
+                            <div className="space-y-20 md:space-y-28">
+                                {chapters.map((chapter, chapterIndex) => (
+                                    <section key={`${chapter.title}-${chapterIndex}`}>
+                                        <CaseStudySection title={chapter.title}>
+                                            <div className="space-y-12 md:space-y-16">
+                                                {chapter.items.map((item, itemIndex) =>
+                                                    item.type === "text" ? (
+                                                        <div
+                                                            key={`text-${itemIndex}`}
+                                                            className="max-w-[42rem]"
+                                                        >
+                                                            <RichText html={item.html} />
+                                                        </div>
+                                                    ) : (
+                                                        <Reveal key={`image-${itemIndex}`} delay={0.05}>
+                                                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[28px] bg-surface shadow-card">
+                                                                <Image
+                                                                    src={item.src}
+                                                                    alt={item.alt || title}
+                                                                    fill
+                                                                    sizes="100vw"
+                                                                    unoptimized={!isLocalSrc(item.src)}
+                                                                    className="object-cover"
+                                                                />
+                                                            </div>
+                                                        </Reveal>
+                                                    )
+                                                )}
+                                            </div>
+                                        </CaseStudySection>
+                                    </section>
+                                ))}
+                            </div>
+                        ) : null}
+                    </article>
+                </ImageZoomWrapper>
+
+                {/* ── Next project ── */}
+                {nextProject ? (
+                    <div className="container mx-auto px-4 pb-24">
+                        <Link
+                            href={`/projects/${nextSlug}`}
+                            className="glass group block rounded-[28px] p-10 transition-colors hover:border-accent/40"
+                        >
+                            <p className="text-xs uppercase tracking-[0.08em] text-ink-muted">
+                                {t("nextProject")}
+                            </p>
+                            <div className="mt-3 flex items-center justify-between gap-6">
+                                <span className="text-2xl font-semibold text-ink transition-colors group-hover:text-accent">
+                                    {nextTitle}
+                                </span>
+                                <ArrowRight className="size-6 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                            </div>
+                        </Link>
+                    </div>
+                ) : null}
             </main>
             <Footer />
         </div>

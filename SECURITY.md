@@ -73,7 +73,7 @@ frame-ancestors 'self';
 ### Admin Isolation
 - `robots: { index: false, follow: false }` on admin layout.
 - Admin routes blocked in `robots.txt`.
-- Admin uses Geist/Geist Mono fonts (not public Cairo).
+- Admin uses Geist/Geist Mono fonts (the public site uses Inter + IBM Plex Sans Arabic).
 
 ## Dependencies
 
@@ -83,7 +83,8 @@ Run `npm audit` regularly. Key security dependencies:
 - `isomorphic-dompurify` — HTML sanitization
 - `rate-limiter-flexible` — rate limiting
 - `zod` — input validation schemas
-- `helmet` — HTTP security headers
+
+HTTP security headers (HSTS, CSP, X-Frame-Options, etc.) are configured directly in `next.config.ts`.
 
 ## Known Limitations
 

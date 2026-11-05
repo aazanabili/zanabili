@@ -1,19 +1,36 @@
-import type { Metadata } from "next";
-import { Cairo } from "next/font/google";
+﻿import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
 import "@/app/globals.css";
-// import { GlobalBackground } from "@/frontend/components/GlobalBackground"; // Replaced by ThreeBackground
-import { DynamicThreeBackground } from "@/frontend/components/3d/DynamicThreeBackground";
 import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 
 import { getSiteConfig } from "@/backend/actions/site-config";
+import { SITE_URL } from "@/localization/urls";
 
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  variable: "--font-cairo",
-  weight: ["300", "400", "700", "900"],
+// Fonts are vendored in src/app/fonts (self-hosted) instead of pulled from
+// Google Fonts at build time: `next/font/google` downloads the woff2 files
+// during `next build`, and Turbopack fails the build whenever Google answers
+// with an extensionless font URL — which it does at random (vercel/next.js#99114).
+// The files below are the exact latin/arabic subsets Google served for this
+// project (Inter 400-800 latin, IBM Plex Sans Arabic 400/500/600/700 arabic).
+const inter = localFont({
+    src: "../fonts/inter-latin-var.woff2",
+    weight: "400 800",
+    style: "normal",
+    variable: "--font-inter",
+    display: "swap",
+});
+
+const plexAr = localFont({
+    src: [
+        { path: "../fonts/ibm-plex-sans-arabic-arabic-400.woff2", weight: "400", style: "normal" },
+        { path: "../fonts/ibm-plex-sans-arabic-arabic-500.woff2", weight: "500", style: "normal" },
+        { path: "../fonts/ibm-plex-sans-arabic-arabic-600.woff2", weight: "600", style: "normal" },
+        { path: "../fonts/ibm-plex-sans-arabic-arabic-700.woff2", weight: "700", style: "normal" },
+    ],
+    variable: "--font-plex-ar",
+    display: "swap",
 });
 
 const OG_LOCALE_MAP: Record<string, string> = {
@@ -27,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const config = await getSiteConfig("global");
   const favicon = config?.content?.favicon || "/favicon.ico";
   const ogImageUrl = config?.content?.ogImage
-    || `https://my.zanabili.dev/api/og?title=Zanabili.dev&subtitle=Senior+Full+Stack+Engineer&type=default`;
+    || `${SITE_URL}/api/og?title=Zanabili.dev&subtitle=Senior+Full+Stack+Engineer&type=default`;
 
   const ogLocale = OG_LOCALE_MAP[locale] || "en_US";
   const alternateLocales = Object.entries(OG_LOCALE_MAP)
@@ -35,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     .map(([, value]) => value);
 
   return {
-    metadataBase: new URL("https://my.zanabili.dev"),
+    metadataBase: new URL(SITE_URL),
     title: {
       template: '%s | Zanabili.dev',
       default: 'Zanabili.dev - Senior Full Stack Engineer',
@@ -91,7 +108,7 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Zanabili",
-    "url": "https://my.zanabili.dev",
+    "url": SITE_URL,
     "sameAs": [
       "https://github.com/zanabili",
       "https://linkedin.com/in/zanabili"
@@ -103,22 +120,20 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <body
-        className={`${cairo.variable} antialiased min-h-screen bg-background text-foreground font-sans`}
+        className={`${inter.variable} ${plexAr.variable} antialiased min-h-screen bg-bg text-ink font-sans`}
       >
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark" // Default to dark for neon theme
-            enableSystem
+            defaultTheme="dark"
+            enableSystem={false}
             disableTransitionOnChange
           >
-            <DynamicThreeBackground />
-            {/* <GlobalBackground />  Removed old background */}
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <div className="relative z-10 selection:bg-primary selection:text-black pt-20">
+            <div className="relative z-10 selection:bg-accent selection:text-white">
               {children}
               <ScrollToTop />
             </div>

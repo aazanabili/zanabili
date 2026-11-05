@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { BlogCard } from "@/frontend/components/blog/BlogCard";
-import { Input } from "@/frontend/components/ui/input";
+import { useTranslations } from "next-intl";
 import { Search } from "lucide-react";
+import { Input } from "@/frontend/components/ui/input";
+import { Reveal } from "@/frontend/components/motion/Reveal";
+import { BlogRow } from "@/frontend/components/blog/BlogRow";
 
 interface BlogListProps {
     posts: any[];
@@ -12,10 +14,12 @@ interface BlogListProps {
 
 export function BlogList({ posts, locale }: BlogListProps) {
     const [searchQuery, setSearchQuery] = useState("");
+    const t = useTranslations("BlogPage");
+    const currentLang = locale as 'en' | 'ar' | 'de';
 
     const filteredPosts = posts.filter(post => {
         const query = searchQuery.toLowerCase();
-        const currentLang = locale as 'en' | 'ar' | 'de';
+        if (!query) return true;
 
         // Search in title and content of current language, fallback to English
         const title = (post.title[currentLang] || post.title.en || "").toLowerCase();
@@ -25,29 +29,32 @@ export function BlogList({ posts, locale }: BlogListProps) {
     });
 
     return (
-        <div className="space-y-8">
+        <div>
             {/* Search Bar */}
-            <div className="relative max-w-md mx-auto md:mx-0">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <div className="relative max-w-md">
+                <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
                 <Input
-                    placeholder="Search articles..."
+                    placeholder={t("searchPlaceholder")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-9"
+                    className="ps-9"
+                    aria-label={t("searchPlaceholder")}
                 />
             </div>
 
             {/* Results */}
             {filteredPosts.length === 0 ? (
-                <div className="text-center py-20">
-                    <p className="text-xl text-muted-foreground">
-                        {searchQuery ? "No articles match your search." : "No posts found."}
+                <div className="py-20 text-center">
+                    <p className="text-ink-muted">
+                        {searchQuery ? t("noResults") : t("noPosts")}
                     </p>
                 </div>
             ) : (
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {filteredPosts.map((post: any) => (
-                        <BlogCard key={post._id} post={post} locale={locale} />
+                <div className="mt-16 flex flex-col gap-16 md:gap-24">
+                    {filteredPosts.map((post: any, index: number) => (
+                        <Reveal key={post._id} delay={(index % 2) * 0.08}>
+                            <BlogRow post={post} locale={locale} reverse={index % 2 === 1} />
+                        </Reveal>
                     ))}
                 </div>
             )}

@@ -2,7 +2,25 @@
   "HomePage": {
     "title": "Full Stack Developer",
     "description": "Building modern web applications.",
-    "services": "Services"
+    "services": "Services",
+    "availabilityAvailable": "Available for new projects",
+    "availabilityLimited": "Limited availability",
+    "availabilityBusy": "Currently busy",
+    "yearsExperience": "Years of Experience",
+    "clientSatisfaction": "Client Satisfaction",
+    "portfolio": "Portfolio",
+    "selectedWork": "Selected work",
+    "viewProject": "View project",
+    "toolkit": "Toolkit",
+    "clientStories": "Client stories",
+    "writing": "Writing",
+    "latestPosts": "Latest posts",
+    "allPosts": "All posts",
+    "ctaTitle": "Let's build something great together.",
+    "ctaSub": "Tell me about your project and I'll get back to you within 24 hours.",
+    "sceneLabel": "Studio scene that moves with scrolling",
+    "codeLabel": "Code assembling into place",
+    "scrollHint": "Scroll"
   },
   "AboutPage": {
     "title": "About Me",
@@ -12,7 +30,10 @@
     "philosophy": "Philosophy",
     "philosophyContent": "I believe in writing clean, maintainable code and solving real-world problems through technology.",
     "experience": "Experience",
-    "experienceContent": "With years of experience in the industry, I have worked on diverse projects ranging from small business websites to complex enterprise applications."
+    "experienceContent": "With years of experience in the industry, I have worked on diverse projects ranging from small business websites to complex enterprise applications.",
+    "story": "My Story",
+    "timeline": "Career & Education",
+    "expertise": "Expertise"
   },
   "Services": {
     "webDev": "Web Development",
@@ -37,7 +58,21 @@
       "sending": "Sending...",
       "messageSent": "Message sent successfully!",
       "readMore": "Read More"
-    }
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
+    },
+    "scrollToTop": "Scroll to top"
+  },
+  "Footer": {
+    "tagline": "Building modern web applications with cutting-edge technology.",
+    "navigation": "Navigation",
+    "connect": "Connect",
+    "email": "Email",
+    "privacy": "Privacy",
+    "rightsReserved": "All rights reserved."
   },
   "ContactInfo": {
     "phone": "Phone",
@@ -62,10 +97,74 @@
     "title": "Services & Pricing",
     "subtitle": "IT Services & Software Development",
     "viewCatalog": "View Full Pricing",
+    "pricingCatalog": "Pricing Catalog",
+    "offerings": "What I Offer",
+    "offeringsEyebrow": "Our Services",
+    "legalEyebrow": "Legal",
     "terms": "Terms & Conditions",
     "serviceCol": "Service",
     "detailsCol": "Details",
     "priceCol": "Expected Price",
     "noServices": "No services configured yet."
+  },
+  "PrivacyPage": {
+    "title": "Privacy",
+    "metaDescription": "How this portfolio handles your data: what the contact form stores, which cookies and local storage entries are used, and which third parties are involved.",
+    "lastUpdatedLabel": "Last updated",
+    "lastUpdated": "November 5, 2026",
+    "intro": "This page explains, in plain terms, what this website does with your data. It is a short factual notice, not a legal document.",
+    "collectTitle": "What we collect",
+    "collectBody": "This site has no accounts, no newsletter, and no visitor tracking. The only thing it collects is what you choose to send through the contact form.",
+    "collectItem1": "Name — the name you type into the contact form.",
+    "collectItem2": "Email address — the address you type, so a reply can reach you.",
+    "collectItem3": "Message — the text you write.",
+    "collectItem4": "IP address — the address the request came from. It is saved in the same contact record as your message, and it is also used to limit how often one connection can submit, which reduces spam.",
+    "collectNote": "Messages are kept in this site's own database, and a copy is emailed to the site owner. Nothing is sold, and nothing is shared with advertisers.",
+    "storageTitle": "Cookies and local storage",
+    "storageBody": "The site keeps a small amount of browser storage so pages behave predictably. All of it is functional: it remembers your settings and does not follow you around the web.",
+    "storageItem1": "Theme (local storage) — remembers whether you picked the light or the dark look.",
+    "storageItem2": "Language (cookie) — remembers the language you selected, so the site keeps serving it.",
+    "storageItem3": "Cookie notice (local storage) — remembers that you dismissed the small cookie banner, so it does not reappear on every visit.",
+    "storageItem4": "Admin session (cookie) — set only if you sign in to the private admin area. It is an HTTP-only cookie that expires after one day.",
+    "storageNote": "No advertising, analytics, or tracking cookies are set. You can remove everything above at any time by clearing this site's data in your browser.",
+    "thirdTitle": "Third parties",
+    "thirdBody": "The only services run by someone other than this site are the email delivery service and, where a video is embedded, YouTube. Neither is used to follow you across the web. The database is not on that list: it runs on this site's own server.",
+    "thirdItem1": "MongoDB — the database software that stores this site's content and the messages sent through the contact form. It is self-hosted on this site's own server, inside the project's own Docker Compose stack, so it is not an outside service.",
+    "thirdItem2": "Resend — the email service that delivers the notification when the contact form is used (only when the site owner has configured it).",
+    "thirdItem3": "YouTube — the article and project editors can embed YouTube videos. Where one is embedded, the request goes to YouTube, which may apply its own cookies and terms.",
+    "thirdNote": "Fonts are part of this site's own files and are served from this server, not from a third-party CDN.",
+    "contactTitle": "Contact",
+    "contactBody": "If anything on this page is unclear, or you would like a message of yours removed, get in touch.",
+    "contactNote": "You can also use the email, GitHub, and LinkedIn links in the footer of every page.",
+    "contactCta": "Go to the contact section"
+  },
+  "ProjectsPage": {
+    "eyebrow": "Portfolio",
+    "subtitle": "Selected work across web, APIs, and software solutions.",
+    "empty": "No projects published yet.",
+    "similarProject": "Similar project?",
+    "backToProjects": "Back to projects",
+    "overview": "Overview",
+    "metaRole": "Role",
+    "metaYear": "Year",
+    "metaStack": "Stack",
+    "liveDemo": "Live demo",
+    "sourceCode": "Source code",
+    "nextProject": "Next project"
+  },
+  "CookieConsent": {
+    "title": "Cookies & privacy",
+    "body": "This site stores a small amount of data in your browser: your theme choice, your language, and a note that you dismissed this notice. There is no advertising, analytics, or tracking of any kind.",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "BlogPage": {
+    "eyebrow": "Writing",
+    "title": "Notes on building software",
+    "description": "Practical writing about architecture, performance, and maintainable products.",
+    "relatedPosts": "Related posts",
+    "searchPlaceholder": "Search articles",
+    "noResults": "No articles match your search.",
+    "noPosts": "No articles published yet."
   }
 }

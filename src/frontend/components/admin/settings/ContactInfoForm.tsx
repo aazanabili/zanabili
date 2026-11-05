@@ -190,7 +190,7 @@ export function ContactInfoForm() {
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="whatsapp" className="flex items-center gap-1">
-                                <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" /> WhatsApp Number
+                                <MessageCircle className="h-3.5 w-3.5" /> WhatsApp Number
                             </Label>
                             <Input
                                 id="whatsapp"

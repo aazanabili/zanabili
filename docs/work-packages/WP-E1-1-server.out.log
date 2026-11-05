@@ -1,0 +1,10 @@
+
+> portfolio@0.1.0 start
+> next start -p 80 -p 3005
+
+   ▲ Next.js 16.0.10
+   - Local:         http://localhost:3005
+   - Network:       http://169.254.83.107:3005
+
+ ✓ Starting...
+ ✓ Ready in 912ms

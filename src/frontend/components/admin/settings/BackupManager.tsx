@@ -99,7 +99,7 @@ export function BackupManager() {
                         Download a JSON file containing all blog posts, projects, skills, services, and settings.
                     </p>
                     <Button onClick={handleExport} disabled={loading} variant="outline" className="w-full sm:w-auto">
-                        <Download className="mr-2 h-4 w-4" />
+                        <Download className="me-2 h-4 w-4" />
                         {loading ? "Exporting..." : "Download Backup"}
                     </Button>
                 </div>
@@ -125,7 +125,7 @@ export function BackupManager() {
                                 disabled={loading || !restoreFile}
                                 variant="destructive"
                             >
-                                <Upload className="mr-2 h-4 w-4" />
+                                <Upload className="me-2 h-4 w-4" />
                                 {loading ? "Restoring..." : "Restore Backup"}
                             </Button>
                         </div>

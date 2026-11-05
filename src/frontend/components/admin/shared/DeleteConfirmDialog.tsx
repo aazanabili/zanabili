@@ -45,7 +45,7 @@ export function DeleteConfirmDialog({
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={(e) => {
+                    <AlertDialogAction onClick={() => {
                         onConfirm();
                     }} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
                         Continue

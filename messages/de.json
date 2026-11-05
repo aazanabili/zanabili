@@ -2,7 +2,25 @@
   "HomePage": {
     "title": "Full-Stack-Entwickler",
     "description": "Erstellung moderner Webanwendungen.",
-    "services": "Dienstleistungen"
+    "services": "Dienstleistungen",
+    "availabilityAvailable": "Verfügbar für neue Projekte",
+    "availabilityLimited": "Begrenzte Verfügbarkeit",
+    "availabilityBusy": "Derzeit beschäftigt",
+    "yearsExperience": "Jahre Erfahrung",
+    "clientSatisfaction": "Kundenzufriedenheit",
+    "portfolio": "Portfolio",
+    "selectedWork": "Ausgewählte Arbeiten",
+    "viewProject": "Projekt ansehen",
+    "toolkit": "Werkzeuge",
+    "clientStories": "Kundenstimmen",
+    "writing": "Writing",
+    "latestPosts": "Neueste Beiträge",
+    "allPosts": "Alle Beiträge",
+    "ctaTitle": "Lassen Sie uns gemeinsam etwas Großartiges bauen.",
+    "ctaSub": "Erzählen Sie mir von Ihrem Projekt — ich antworte innerhalb von 24 Stunden.",
+    "sceneLabel": "Szene, die sich mit dem Scrollen bewegt",
+    "codeLabel": "Code, der einrastet",
+    "scrollHint": "Scrollen"
   },
   "AboutPage": {
     "title": "Über Mich",
@@ -12,7 +30,10 @@
     "philosophy": "Philosophie",
     "philosophyContent": "Ich glaube an das Schreiben von sauberem, wartungsfreundlichem Code und die Lösung realer Probleme durch Technologie.",
     "experience": "Erfahrung",
-    "experienceContent": "Mit jahrelanger Erfahrung in der Branche habe ich an verschiedenen Projekten gearbeitet, von kleinen Business-Websites bis hin zu komplexen Unternehmensanwendungen."
+    "experienceContent": "Mit jahrelanger Erfahrung in der Branche habe ich an verschiedenen Projekten gearbeitet, von kleinen Business-Websites bis hin zu komplexen Unternehmensanwendungen.",
+    "story": "Meine Geschichte",
+    "timeline": "Berufsweg & Ausbildung",
+    "expertise": "Expertise"
   },
   "Services": {
     "webDev": "Webentwicklung",
@@ -37,7 +58,21 @@
       "sending": "Senden...",
       "messageSent": "Nachricht erfolgreich gesendet!",
       "readMore": "Mehr lesen"
-    }
+    },
+    "form": {
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Nachricht"
+    },
+    "scrollToTop": "Nach oben scrollen"
+  },
+  "Footer": {
+    "tagline": "Moderne Webanwendungen mit modernster Technologie.",
+    "navigation": "Navigation",
+    "connect": "Kontakt",
+    "email": "E-Mail",
+    "privacy": "Datenschutz",
+    "rightsReserved": "Alle Rechte vorbehalten."
   },
   "ContactInfo": {
     "phone": "Telefon",
@@ -62,10 +97,74 @@
     "title": "Leistungen & Preise",
     "subtitle": "IT-Dienstleistungen & Softwareentwicklung",
     "viewCatalog": "Vollständigen Preiskatalog anzeigen",
+    "pricingCatalog": "Preiskatalog",
+    "offerings": "Mein Angebot",
+    "offeringsEyebrow": "Unsere Leistungen",
+    "legalEyebrow": "Rechtliches",
     "terms": "Allgemeine Geschäftsbedingungen",
     "serviceCol": "Leistung",
     "detailsCol": "Details",
     "priceCol": "Erwarteter Preis",
     "noServices": "Noch keine Leistungen konfiguriert."
+  },
+  "PrivacyPage": {
+    "title": "Datenschutz",
+    "metaDescription": "Wie diese Portfolio-Seite mit Ihren Daten umgeht: was das Kontaktformular speichert, welche Cookies und Local-Storage-Einträge verwendet werden und welche Drittanbieter beteiligt sind.",
+    "lastUpdatedLabel": "Zuletzt aktualisiert",
+    "lastUpdated": "5. November 2026",
+    "intro": "Diese Seite erklärt in klaren Worten, was diese Website mit Ihren Daten macht. Es handelt sich um eine kurze sachliche Information, nicht um ein Rechtsdokument.",
+    "collectTitle": "Was wir erheben",
+    "collectBody": "Diese Website hat keine Konten, keinen Newsletter und kein Besucher-Tracking. Erhoben wird nur, was Sie selbst über das Kontaktformular senden.",
+    "collectItem1": "Name — der Name, den Sie in das Kontaktformular eintragen.",
+    "collectItem2": "E-Mail-Adresse — die Adresse, die Sie angeben, damit eine Antwort Sie erreicht.",
+    "collectItem3": "Nachricht — der Text, den Sie schreiben.",
+    "collectItem4": "IP-Adresse — die Adresse, von der die Anfrage kam. Sie wird im selben Kontaktdatensatz wie Ihre Nachricht gespeichert und außerdem genutzt, um die Anzahl der Übermittlungen pro Verbindung zu begrenzen und so Spam zu reduzieren.",
+    "collectNote": "Nachrichten liegen in der Datenbank dieser Website, eine Kopie wird per E-Mail an den Betreiber geschickt. Nichts wird verkauft und nichts an Werbekunden weitergegeben.",
+    "storageTitle": "Cookies und Local Storage",
+    "storageBody": "Die Website speichert wenige Daten im Browser, damit die Seiten sich erwartungsgemäß verhalten. Alles davon ist rein funktional: Es merkt sich Ihre Einstellungen und verfolgt Sie nicht im Web.",
+    "storageItem1": "Farbschema (Local Storage) — merkt sich, ob Sie das helle oder das dunkle Erscheinungsbild gewählt haben.",
+    "storageItem2": "Sprache (Cookie) — merkt sich die gewählte Sprache, damit die Website sie weiterhin ausliefert.",
+    "storageItem3": "Cookie-Hinweis (Local Storage) — merkt sich, dass Sie den kleinen Hinweis geschlossen haben, damit er nicht bei jedem Besuch erscheint.",
+    "storageItem4": "Admin-Sitzung (Cookie) — wird nur gesetzt, wenn Sie sich im privaten Adminbereich anmelden. Es ist ein HTTP-only-Cookie mit einer Gültigkeit von einem Tag.",
+    "storageNote": "Es werden keine Werbe-, Analyse- oder Tracking-Cookies gesetzt. Sie können alles oben jederzeit entfernen, indem Sie die Daten dieser Website im Browser löschen.",
+    "thirdTitle": "Dritte Anbieter",
+    "thirdBody": "Von jemand anderem als dieser Website betrieben werden nur der E-Mail-Dienst und – wo ein Video eingebettet ist – YouTube. Keiner davon wird genutzt, um Sie über das Web hinweg zu verfolgen. Die Datenbank gehört nicht dazu: Sie läuft auf dem Server dieser Website.",
+    "thirdItem1": "MongoDB — die Datenbank-Software, in der die Inhalte der Website und die über das Kontaktformular gesendeten Nachrichten gespeichert sind. Sie läuft selbst gehostet auf dem Server dieser Website, im Docker-Compose-Stack des Projekts, und ist kein externer Dienst.",
+    "thirdItem2": "Resend — der E-Mail-Dienst, der die Benachrichtigung beim Absenden des Kontaktformulars zustellt (nur wenn der Betreiber ihn eingerichtet hat).",
+    "thirdItem3": "YouTube — die Redaktion für Beiträge und Projekte kann YouTube-Videos einbetten. Ist ein Video eingebettet, geht die Anfrage an YouTube, das eigene Cookies und Bedingungen anwenden kann.",
+    "thirdNote": "Schriften gehören zu den Dateien dieser Website und werden von diesem Server ausgeliefert, nicht von einem fremden CDN.",
+    "contactTitle": "Kontakt",
+    "contactBody": "Wenn etwas auf dieser Seite unklar ist oder Sie eine Ihrer Nachrichten entfernen lassen möchten, melden Sie sich gern.",
+    "contactNote": "Sie können auch die Links zu E-Mail, GitHub und LinkedIn in der Fußzeile jeder Seite nutzen.",
+    "contactCta": "Zum Kontaktbereich"
+  },
+  "ProjectsPage": {
+    "eyebrow": "Portfolio",
+    "subtitle": "Ausgewählte Arbeiten aus Web, APIs und Softwarelösungen.",
+    "empty": "Noch keine Projekte veröffentlicht.",
+    "similarProject": "Ähnliches Projekt?",
+    "backToProjects": "Zurück zu den Projekten",
+    "overview": "Überblick",
+    "metaRole": "Rolle",
+    "metaYear": "Jahr",
+    "metaStack": "Technologien",
+    "liveDemo": "Live-Demo",
+    "sourceCode": "Quellcode",
+    "nextProject": "Nächstes Projekt"
+  },
+  "CookieConsent": {
+    "title": "Cookies & Datenschutz",
+    "body": "Diese Website speichert wenige Daten in Ihrem Browser: Ihre Designwahl, Ihre Sprache und den Hinweis, dass Sie diesen Hinweis geschlossen haben. Es gibt keine Werbung, keine Analyse und keinerlei Tracking.",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen"
+  },
+  "BlogPage": {
+    "eyebrow": "Writing",
+    "title": "Notizen zum Softwarebau",
+    "description": "Praxisnahe Texte über Architektur, Performance und wartbare Produkte.",
+    "relatedPosts": "Ähnliche Beiträge",
+    "searchPlaceholder": "Artikel durchsuchen",
+    "noResults": "Keine Artikel entsprechen Ihrer Suche.",
+    "noPosts": "Noch keine Artikel veröffentlicht."
   }
 }

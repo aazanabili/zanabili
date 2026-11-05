@@ -36,7 +36,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/frontend/components/ui/dropdown-menu";
-import { ArrowUpDown, Check } from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 
 
 export function SkillsManager({ initialSkills }: SkillsManagerProps) {
@@ -46,6 +46,7 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
     const [isSaving, setIsSaving] = useState(false);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- resync local editable state when the server sends fresh props
         setSkills(initialSkills || []);
     }, [initialSkills]);
 

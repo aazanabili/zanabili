@@ -32,7 +32,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/frontend/components/ui/dropdown-menu";
-import { ArrowUpDown, Check } from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 
 type ServicesManagerProps = {
     initialServices: any[];
@@ -47,6 +47,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
     const [isSaving, setIsSaving] = useState(false);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- resync local editable state when the server sends fresh props
         setServices(initialServices || []);
     }, [initialServices]);
 
@@ -218,7 +219,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div className="flex gap-2 shrink-0 ml-4">
+                                            <div className="flex gap-2 shrink-0 ms-4">
                                                 <Button
                                                     variant="ghost"
                                                     size="icon"

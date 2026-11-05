@@ -18,6 +18,7 @@ export function Lightbox({ src, alt, isOpen, onClose }: LightboxProps) {
     // Reset scale when opening a new image
     useEffect(() => {
         if (isOpen) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- reset zoom each time the lightbox opens
             setScale(1);
         }
          

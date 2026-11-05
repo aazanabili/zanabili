@@ -14,7 +14,7 @@ if (fs.existsSync(envLocalPath)) {
     dotenv.config({ path: envPath });
 }
 // fallback specific for some setups
-if (!process.env.GEMINI_API_KEY) {
+if (!process.env.AI_API_KEY && !process.env.OPENCODE_API_KEY) {
     dotenv.config();
 }
 
@@ -93,7 +93,7 @@ async function main() {
         // If 'ar' has key 'X' and 'de' has key 'X', deepMerge took one of them.
         // We will strictly translate from that value.
         // Note: The language of the value in `missingForTarget` might be mixed if we merged from AR and DE.
-        // Gemini handles mixed language input reasonably well if we say "Translate to Target".
+        // The AI model handles mixed language input reasonably well if we say "Translate to Target".
 
         const targetLangName = targetLang === 'en' ? 'English' : targetLang === 'ar' ? 'Arabic' : 'German';
 

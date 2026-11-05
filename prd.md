@@ -24,16 +24,16 @@ A full-stack multilingual personal portfolio and blog website with an integrated
 | UI | React | 19.2.1 |
 | Styling | Tailwind CSS v4 | ^4 |
 | UI Primitives | shadcn/ui (Radix) | new-york style |
-| Animation | Framer Motion, GSAP | ^12.23, ^3.14 |
-| 3D Graphics | Three.js, @react-three/fiber, drei | 0.182, 9.4, 10.7 |
+| Animation | Framer Motion | ^12.23 |
+| Backgrounds | CSS gradients (no WebGL/3D runtime) | - |
 | Database | MongoDB (Mongoose) | ^9.0.2 |
 | Auth | jose (JWT HS256) + bcryptjs | ^6.1.3 / ^3.0.3 |
 | i18n | next-intl | ^4.6.1 |
 | Rich Text Editor | Tiptap | ^3.14.0 |
 | Forms | React Hook Form + Zod | ^7.68 / ^4.2.1 |
 | Drag & Drop | @dnd-kit | ^6.3.1 |
-| AI Translation | Google Gemini 2.0 Flash | ^0.24.1 |
-| Email | Nodemailer (SMTP) | ^7.0.11 |
+| AI Translation | OpenAI-compatible provider (default OpenCode Go) | - |
+| Email | Resend | ^6.14.0 |
 | Containerization | Docker + Docker Compose | - |
 
 ---
@@ -57,7 +57,7 @@ portfolio/
 |   |   |-- api/                    # API routes
 |   |   |   |-- admin/              # CRUD endpoints (blog, projects)
 |   |   |   |-- uploads/[filename]/ # File serving
-|   |   |-- globals.css             # Global styles (neon theme)
+|   |   |-- globals.css             # Global styles (light/dark design tokens)
 |   |   |-- robots.ts               # Dynamic robots.txt
 |   |   |-- sitemap.ts              # Dynamic sitemap
 |   |-- backend/
@@ -66,7 +66,7 @@ portfolio/
 |   |   |-- models/                 # Mongoose schemas
 |   |-- frontend/
 |   |   |-- components/
-|   |   |   |-- 3d/                 # Three.js scenes (background, hero, tech)
+|   |   |   |-- motion/               # Reveal motion primitive (framer-motion)
 |   |   |   |-- admin/              # Admin dashboard components
 |   |   |   |-- about/              # About page components
 |   |   |   |-- blog/               # Blog components
@@ -176,7 +176,7 @@ Browser --> Middleware (auth + i18n) --> Next.js App Router
 ### 5.1 Public Website
 
 #### Homepage (`/[locale]`)
-- Hero section with animated text and 3D Three.js particle background
+- Hero section with animated text and a CSS gradient backdrop
 - Services showcase section
 - Featured projects with SpotlightCard hover effects
 - Skills display with proficiency bars
@@ -186,7 +186,7 @@ Browser --> Middleware (auth + i18n) --> Next.js App Router
 #### About Page (`/[locale]/about`)
 - Profile hero with image
 - Personal details and introduction
-- Philosophy section with 3D component
+- Philosophy section
 - Experience timeline
 
 #### Blog (`/[locale]/blog`)
@@ -202,7 +202,7 @@ Browser --> Middleware (auth + i18n) --> Next.js App Router
 #### Cross-Cutting
 - Full i18n support (English, Arabic, German)
 - RTL layout support for Arabic
-- Dark/Light theme toggle (default: dark, neon cyan/pink palette)
+- Light/Dark theme toggle (default: light; dark mode available via the toggle)
 - Responsive design (mobile-first)
 - Dynamic sitemap and robots.txt
 - JSON-LD structured data (Person schema)
@@ -354,7 +354,7 @@ All server actions that accept user data validate with Zod schemas before proces
 
 - Static UI translations in `messages/{locale}.json`
 - Dynamic content (projects, blog, skills, etc.) stored with `{ en, ar, de }` fields
-- AI auto-translation via Google Gemini when saving content
+- AI auto-translation via an OpenAI-compatible provider when saving content
 - Content fallback: if localized field is empty, falls back to English
 - Translation script: `npm run translate:messages` for static UI strings
 
@@ -362,13 +362,14 @@ All server actions that accept user data validate with Zod schemas before proces
 
 ## 12. Fonts & Theming
 
-- **Public site:** Cairo (Google Fonts) - Arabic + Latin support
+- **Public site:** Inter (Latin) + IBM Plex Sans Arabic (Google Fonts)
 - **Admin panel:** Geist + Geist Mono
-- **Default theme:** Dark mode with neon aesthetic
-  - Primary: `#00f2ea` (cyan)
-  - Secondary: `#ff0050` (red/pink)
-  - Background: `#050505` (near-black)
-- Light mode available via theme toggle
+- **Default theme:** Light
+  - Background: `#ffffff`
+  - Surface: `#f5f5f7`
+  - Text: `#1d1d1f` (muted `#6e6e73`)
+  - Accent: `#0071e3`
+- **Dark theme** (via the theme toggle): background `#000000`, surface `#1d1d1f`, text `#f5f5f7` (muted `#a1a1aa`), accent `#0a84ff`
 
 ---
 

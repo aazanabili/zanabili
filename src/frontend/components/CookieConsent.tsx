@@ -5,32 +5,34 @@ import { Button } from "@/frontend/components/ui/button";
 import { useTranslations } from "next-intl";
 
 export function CookieConsent() {
+    const t = useTranslations("CookieConsent");
     const [show, setShow] = useState(false);
 
     useEffect(() => {
         const consent = localStorage.getItem("cookie_consent");
         if (!consent) {
-            // eslint-disable-next-line
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setShow(true);
         }
     }, []);
 
-    const accept = () => {
-        localStorage.setItem("cookie_consent", "true");
+    const dismiss = (choice: "accepted" | "declined") => {
+        localStorage.setItem("cookie_consent", choice);
         setShow(false);
     };
 
     if (!show) return null;
 
     return (
-        <div className="fixed bottom-4 right-4 z-50 p-6 bg-card border rounded-xl shadow-2xl max-w-sm">
-            <h3 className="text-lg font-bold mb-2">Cookies & Privacy</h3>
-            <p className="text-sm text-neutral-400 mb-4">
-                We use cookies to ensure you get the best experience on our website.
-            </p>
-            <div className="flex gap-2 justify-end">
-                <Button onClick={accept} size="sm">
-                    Accept
+        <div className="glass fixed inset-x-6 bottom-6 z-50 mx-auto max-w-xl rounded-[20px] p-6">
+            <h2 className="mb-2 text-lg font-semibold text-ink">{t("title")}</h2>
+            <p className="text-sm text-ink-muted">{t("body")}</p>
+            <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
+                <Button variant="ghost" size="sm" onClick={() => dismiss("declined")}>
+                    {t("decline")}
+                </Button>
+                <Button variant="default" size="sm" onClick={() => dismiss("accepted")}>
+                    {t("accept")}
                 </Button>
             </div>
         </div>

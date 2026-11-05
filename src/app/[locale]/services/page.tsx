@@ -2,14 +2,18 @@ import { getTranslations } from "next-intl/server";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { CatalogSection } from "@/frontend/components/services/CatalogSection";
+import { ServiceCard } from "@/frontend/components/services/ServiceCard";
 import { TermsAccordion } from "@/frontend/components/services/TermsAccordion";
 import { getServiceCatalog, getCatalogMeta } from "@/backend/actions/service-catalog";
 import { getServices } from "@/backend/actions/services";
 import { sanitize } from "@/frontend/lib/sanitize";
 import { Info } from "lucide-react";
 import type { Metadata } from "next";
-import { IconMap } from "@/frontend/constants/icons";
-import { Code } from "lucide-react";
+import { Button } from "@/frontend/components/ui/button";
+import { SectionHeader } from "@/frontend/components/ui/SectionHeader";
+import { Reveal } from "@/frontend/components/motion/Reveal";
+import { Link } from "@/localization/navigation";
+import { languageAlternates, localizedUrl } from "@/localization/urls";
 
 // ── helpers ─────────────────────────────────────────────────────────────────
 function loc(field: any, locale: string, fallback = ""): string {
@@ -30,8 +34,8 @@ export async function generateMetadata({
         title: t("title"),
         description: t("subtitle"),
         alternates: {
-            canonical: `/${locale}/services`,
-            languages: { en: "/en/services", ar: "/ar/services", de: "/de/services" },
+            canonical: localizedUrl(locale, "/services"),
+            languages: languageAlternates("/services"),
         },
     };
 }
@@ -44,6 +48,8 @@ export default async function ServicesPage({
 }) {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: "ServicesPage" });
+    const tHome = await getTranslations({ locale, namespace: "HomePage" });
+    const tNav = await getTranslations({ locale, namespace: "Navigation" });
     const isRtl = locale === "ar";
 
     // Fetch both sources in parallel
@@ -61,131 +67,202 @@ export default async function ServicesPage({
     const termsContent = loc(meta?.terms, locale);
 
     // Legacy services (from old Services admin tab) — shown as cards
-    const legacyCards: any[] = (legacyServices || []).map((s: any) => ({
-        id: s._id?.toString() || Math.random().toString(),
+    const legacyCards: any[] = (legacyServices || []).map((s: any, index: number) => ({
+        id: s._id?.toString() || `legacy-service-${index}`,
         icon: s.icon || "Code",
         title: loc(s.title, locale),
-        description: loc(s.description, locale),
+        description: sanitize(loc(s.description, locale)),
     }));
 
     const hasAnything = categories.length > 0 || legacyCards.length > 0;
 
+    // The wide (3-column) layout is only used when the catalog carries more
+    // than six items and there are enough cards to fill a third column.
+    const totalCatalogItems = categories.reduce(
+        (sum: number, cat: any) => sum + ((cat.items || []).length),
+        0
+    );
+    const wideCatalogGrid = totalCatalogItems > 6 && categories.length >= 3;
+    const wideServicesGrid = legacyCards.length > 6;
+
     return (
-        <main className="flex min-h-screen flex-col bg-transparent" dir={isRtl ? "rtl" : "ltr"}>
+        <>
             <NavbarContainer />
 
+            <main className="flex min-h-screen flex-col bg-transparent" dir={isRtl ? "rtl" : "ltr"}>
+
             {/* ── Hero ── */}
-            <section className="relative overflow-hidden pt-28 pb-12 md:pt-36 md:pb-16">
-                <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-primary/5 blur-3xl" />
-                <div className="container mx-auto px-4 text-center">
-                    <h1 className="text-4xl md:text-5xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary via-foreground to-secondary leading-tight mb-4">
-                        {t("title")}
-                    </h1>
-                    <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                        {t("subtitle")}
-                    </p>
-                    <div className="h-1 w-24 rounded-full bg-gradient-to-r from-primary to-secondary mt-6 mx-auto" />
+            <section className="w-full pt-32 pb-20">
+                <div className="container mx-auto px-4">
+                    <div className="mx-auto max-w-3xl text-center">
+                        <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-accent">
+                            {tNav("services")}
+                        </p>
+                        <h1 className="mt-3 text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-[-0.02em] text-ink leading-[1.1]">
+                            {t("title")}
+                        </h1>
+                        <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">
+                            {t("subtitle")}
+                        </p>
+                    </div>
                 </div>
             </section>
 
             {/* ── General Note (Kleinunternehmer) ── */}
             {generalNote && (
-                <div className="container mx-auto px-4 mb-10">
-                    <div className="flex gap-4 rounded-2xl border border-primary/30 bg-primary/5 px-6 py-5">
-                        <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <p className="text-sm text-foreground/80 leading-relaxed">{generalNote}</p>
+                <div className="container mx-auto px-4">
+                    <div className="glass flex gap-4 rounded-panel px-6 py-5">
+                        <Info className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
+                        <p className="text-sm leading-relaxed text-ink-muted">{generalNote}</p>
                     </div>
                 </div>
             )}
 
-            {/* ── Catalog Tables (from Catalog tab) ── */}
+            {/* ── Catalog ── */}
             {categories.length > 0 && (
-                <section className="container mx-auto px-4 pb-16 space-y-16">
-                    {categories.map((cat: any) => {
-                        const items = (cat.items || []).map((item: any) => ({
-                            id: item.id,
-                            name: loc(item.name, locale),
-                            details: sanitize(loc(item.details, locale)),
-                            price: item.price || "",
-                        }));
-
-                        return (
-                            <CatalogSection
-                                key={cat.id}
-                                icon={cat.icon || "💼"}
-                                title={loc(cat.title, locale)}
-                                description={loc(cat.description, locale)}
-                                items={items}
-                                colService={t("serviceCol")}
-                                colDetails={t("detailsCol")}
-                                colPrice={t("priceCol")}
+                <section className="w-full py-20 md:py-28">
+                    <div className="container mx-auto px-4">
+                        <Reveal>
+                            <SectionHeader
+                                eyebrow={tNav("services")}
+                                title={t("pricingCatalog")}
+                                align="center"
                             />
-                        );
-                    })}
+                        </Reveal>
+
+                        <div
+                            className={`mt-12 grid gap-8 md:grid-cols-2${
+                                wideCatalogGrid ? " lg:grid-cols-3" : ""
+                            }`}
+                        >
+                            {categories.map((cat: any, catIndex: number) => {
+                                const items = (cat.items || []).map((item: any) => ({
+                                    id: item.id,
+                                    name: loc(item.name, locale),
+                                    details: sanitize(loc(item.details, locale)),
+                                    price: item.price || "",
+                                }));
+
+                                return (
+                                    <Reveal
+                                        key={cat.id}
+                                        delay={catIndex * 0.06}
+                                        className="h-full"
+                                    >
+                                        <CatalogSection
+                                            icon={cat.icon || "💼"}
+                                            title={loc(cat.title, locale)}
+                                            description={loc(cat.description, locale)}
+                                            items={items}
+                                            colService={t("serviceCol")}
+                                            colDetails={t("detailsCol")}
+                                            colPrice={t("priceCol")}
+                                        />
+                                    </Reveal>
+                                );
+                            })}
+                        </div>
+                    </div>
                 </section>
             )}
 
-            {/* ── Legacy Service Cards (from Services admin tab) ── */}
+            {/* ── Services (from the Services admin tab) ── */}
             {legacyCards.length > 0 && (
-                <section className="container mx-auto px-4 pb-16">
-                    {categories.length > 0 && (
-                        <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent mb-16" />
-                    )}
-                    <div className="flex flex-col gap-8">
-                        {legacyCards.map((s) => {
-                            const IconComponent = (IconMap as any)[s.icon] || Code;
-                            return (
-                                <div
+                <section className="w-full py-20 md:py-28">
+                    <div className="container mx-auto px-4">
+                        <Reveal>
+                            <SectionHeader
+                                eyebrow={t("offeringsEyebrow")}
+                                title={t("offerings")}
+                                align="center"
+                            />
+                        </Reveal>
+
+                        <div
+                            className={`mt-12 grid gap-8 md:grid-cols-2${
+                                wideServicesGrid ? " lg:grid-cols-3" : ""
+                            }`}
+                        >
+                            {legacyCards.map((s, index) => (
+                                <Reveal
                                     key={s.id}
-                                    className="group relative rounded-2xl border border-border/40 bg-card/80 dark:bg-card/20 p-8 flex flex-col gap-5 hover:bg-card dark:hover:bg-card/40 hover:border-primary/60 dark:hover:border-primary/40 transition-all duration-300 overflow-hidden backdrop-blur-md"
+                                    delay={index * 0.06}
+                                    className="h-full"
                                 >
-                                    {/* Glow effect on hover */}
-                                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-r from-primary/5 via-transparent to-secondary/5 transition-opacity duration-500 pointer-events-none" />
-                                    
-                                    <div className="relative z-10 flex flex-col items-center text-center gap-4">
-                                        <div className="p-4 rounded-2xl bg-primary/10 border border-primary/20 shadow-[0_0_15px_rgba(var(--color-primary),0.1)] mx-auto group-hover:shadow-[0_0_25px_rgba(var(--color-primary),0.2)] transition-shadow duration-300">
-                                            <IconComponent className="h-8 w-8 text-primary" />
-                                        </div>
-                                        <h2 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">{s.title}</h2>
-                                        <div
-                                            className="text-muted-foreground text-sm leading-relaxed prose prose-sm dark:prose-invert max-w-none prose-table:mx-auto prose-th:text-center prose-td:text-center prose-p:text-center"
-                                            dangerouslySetInnerHTML={{ __html: sanitize(s.description) }}
-                                        />
-                                    </div>
-                                </div>
-                            );
-                        })}
+                                    <ServiceCard
+                                        icon={s.icon}
+                                        title={s.title}
+                                        description={s.description}
+                                    />
+                                </Reveal>
+                            ))}
+                        </div>
                     </div>
                 </section>
             )}
 
             {/* ── Empty state ── */}
             {!hasAnything && (
-                <section className="container mx-auto px-4 pb-16">
-                    <div className="text-center text-muted-foreground py-20">
-                        {t("noServices")}
-                    </div>
+                <section className="container mx-auto px-4 pb-24">
+                    <p className="py-20 text-center text-ink-muted">{t("noServices")}</p>
                 </section>
-            )}
-
-            {/* ── Divider before T&C ── */}
-            {termsContent && (
-                <div className="container mx-auto px-4 mb-8">
-                    <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-                </div>
             )}
 
             {/* ── Terms & Conditions ── */}
             {termsContent && (
-                <section className="container mx-auto px-4 pb-16">
-                    <TermsAccordion
-                        title={t("terms")}
-                        content={sanitize(termsContent)}
-                    />
+                <section className="w-full py-20 md:py-28">
+                    <div className="container mx-auto px-4">
+                        <Reveal>
+                            {/* Same markup/classes as SectionHeader (align="center"),
+                                with an id so the accordion can reference it. */}
+                            <div className="mx-auto max-w-3xl text-center">
+                                <p className="text-accent text-[0.8125rem] font-semibold uppercase tracking-[0.08em]">
+                                    {t("legalEyebrow")}
+                                </p>
+                                <h2
+                                    id="services-terms-heading"
+                                    className="mt-3 text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-[-0.02em] text-ink leading-[1.1]"
+                                >
+                                    {t("terms")}
+                                </h2>
+                            </div>
+                        </Reveal>
+
+                        <div className="mt-12">
+                            <TermsAccordion
+                                title={t("terms")}
+                                content={sanitize(termsContent)}
+                                labelId="services-terms-heading"
+                            />
+                        </div>
+                    </div>
                 </section>
             )}
 
+            {/* ── CTA ── */}
+            <section className="w-full py-20 md:py-28">
+                <div className="container mx-auto px-4">
+                    <div className="glass mx-auto max-w-3xl rounded-[28px] px-8 py-14 text-center md:px-16">
+                        <h2 className="text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-ink">
+                            {tHome("ctaTitle")}
+                        </h2>
+                        <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-muted">
+                            {tHome("ctaSub")}
+                        </p>
+                        <div className="mt-8">
+                            <Button asChild size="lg">
+                                <Link href="/#contact" id="services-cta-contact">
+                                    {tNav("contact")}
+                                </Link>
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            </main>
+
             <Footer />
-        </main>
+        </>
     );
 }

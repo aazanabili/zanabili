@@ -271,7 +271,7 @@ export function ProjectForm({ initialData, onSubmit, submitLabel }: ProjectFormP
                                     if (value.endsWith('/')) value = value.slice(0, -1);
                                     const parts = value.split('/');
                                     value = parts[parts.length - 1];
-                                } catch (err) {
+                                } catch {
                                     // Fallback if parsing fails
                                 }
                             }

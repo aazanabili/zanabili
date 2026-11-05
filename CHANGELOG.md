@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Changed
+- **AI translation provider**: switched from Google Gemini to OpenCode Go (OpenAI-compatible `chat/completions` API). Configured via `AI_PROVIDER_URL` / `AI_MODEL` / `AI_API_KEY` (any OpenAI-compatible provider works). Removed `@google/generative-ai` usage.
+- **AI provider config is fully manual**: `AI_PROVIDER_URL` accepts any OpenAI-compatible endpoint (Ollama, MiniMax, OpenRouter, Groq, DeepSeek, ...), including a full `…/chat/completions` URL. `AI_API_KEY` is now optional — local providers such as Ollama run without one.
+
+### Security
+- **`deploy.sh` hardening**: now also rejects empty/default `ADMIN_PASSWORD` and enforces `ADMIN_SECRET >= 32` chars before deploying (previously only `MONGO_PASSWORD`/`ADMIN_SECRET` defaults were checked).
+- **Restored `.env.example`** (was deleted in `01597f1`): placeholder-only template whose values deliberately trip the deploy guards.
+
+### Fixed
+- **Backup restore actually works now**: it was broken on every deployment because `restoreBackup` runs inside a MongoDB transaction while `docker-compose.yml` ran a standalone `mongo:7` (transactions require a replica set). MongoDB now runs as a single-node replica set (`rs0`) with an auto-generated keyfile (`mongodb-key-init` one-shot service). Existing data volumes are preserved.
+
+### Removed
+- **Dead code cleanup** (verified unused before removal): 14 unimported component files (3D containers + their dependents, backgrounds, about sections, error-boundary), 5 unused `create-next-app` SVGs, generated artifacts (`graphify-out/`, `.planning/`, SEO report), unwired utility scripts (`seo_analyzer_v2.py`, `fix-slugs.ts`, `check-slugs.ts`, `test_email.js.bak`).
+- **11 unused npm packages**: `helmet`, `replicate`, `react-icons`, `nodemailer`, `@types/nodemailer`, `@types/bcryptjs`, `@tiptap/extension-{bubble-menu,floating-menu,font-family}`, `@react-three/drei`, `@google/generative-ai`.
+- **Legacy SMTP config** from `docker-compose.yml` (never read by the code — mail goes through Resend only).
+- Corrected stale `SECURITY.md` claim: HTTP security headers come from `next.config.ts`, not `helmet`.
+
 ## [0.2.0] — 2026-06-16
 
 ### Security

@@ -81,7 +81,7 @@ export function PostEditorDialog({ post, trigger }: PostEditorDialogProps) {
         setLoading(true);
 
         // Upload image if selected
-        const coverImageUrl = formData.coverImage;
+
         if (formData.imageFile) {
             // Need to implement upload logic if not handled by ImageUpload internally via props
             // Actually ImageUpload passes File back. We usually upload it in Server Action.
