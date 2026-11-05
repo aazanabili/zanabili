@@ -27,7 +27,10 @@
     "philosophy": "Philosophy",
     "philosophyContent": "I believe in writing clean, maintainable code and solving real-world problems through technology.",
     "experience": "Experience",
-    "experienceContent": "With years of experience in the industry, I have worked on diverse projects ranging from small business websites to complex enterprise applications."
+    "experienceContent": "With years of experience in the industry, I have worked on diverse projects ranging from small business websites to complex enterprise applications.",
+    "story": "My Story",
+    "timeline": "Career & Education",
+    "expertise": "Expertise"
   },
   "Services": {
     "webDev": "Web Development",

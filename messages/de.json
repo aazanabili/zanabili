@@ -27,7 +27,10 @@
     "philosophy": "Philosophie",
     "philosophyContent": "Ich glaube an das Schreiben von sauberem, wartungsfreundlichem Code und die Lösung realer Probleme durch Technologie.",
     "experience": "Erfahrung",
-    "experienceContent": "Mit jahrelanger Erfahrung in der Branche habe ich an verschiedenen Projekten gearbeitet, von kleinen Business-Websites bis hin zu komplexen Unternehmensanwendungen."
+    "experienceContent": "Mit jahrelanger Erfahrung in der Branche habe ich an verschiedenen Projekten gearbeitet, von kleinen Business-Websites bis hin zu komplexen Unternehmensanwendungen.",
+    "story": "Meine Geschichte",
+    "timeline": "Berufsweg & Ausbildung",
+    "expertise": "Expertise"
   },
   "Services": {
     "webDev": "Webentwicklung",
