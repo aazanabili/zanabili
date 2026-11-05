@@ -32,7 +32,7 @@ export default function AdminLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <body
-                className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background text-foreground`}
+                className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg text-ink [font-family:var(--font-geist-sans),sans-serif]`}
             >
                 <ThemeProvider
                     attribute="class"

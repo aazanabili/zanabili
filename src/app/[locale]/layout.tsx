@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cairo } from "next/font/google";
+import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
@@ -10,11 +10,8 @@ import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 
 import { getSiteConfig } from "@/backend/actions/site-config";
 
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  variable: "--font-cairo",
-  weight: ["300", "400", "700", "900"],
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400","500","600","700","800"], display: "swap" });
+const plexAr = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], variable: "--font-plex-ar", weight: ["400","500","600","700"], display: "swap" });
 
 const OG_LOCALE_MAP: Record<string, string> = {
   en: "en_US",
@@ -103,7 +100,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <body
-        className={`${cairo.variable} antialiased min-h-screen bg-background text-foreground font-sans`}
+        className={`${inter.variable} ${plexAr.variable} antialiased min-h-screen bg-bg text-ink font-sans`}
       >
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
