@@ -11,7 +11,7 @@ interface ProfileHeroProps {
 
 export function ProfileHero({ name, role, meta, profileImage }: ProfileHeroProps) {
     return (
-        <div className="grid items-center gap-12 md:grid-cols-[1.2fr,1fr]">
+        <div className="grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
             <div>
                 <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink">
                     {name}

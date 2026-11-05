@@ -36,7 +36,8 @@ function stripTags(html: string): string {
 }
 
 function attr(tag: string, name: string): string {
-    const match = tag.match(new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`, "i"));
+    // Anchor to an attribute boundary so `data-src` never matches `src`.
+    const match = tag.match(new RegExp(`(?:^|[\\s"'])${name}\\s*=\\s*["']([^"']*)["']`, "i"));
     return match ? match[1] : "";
 }
 

@@ -28,6 +28,11 @@ const RICH_TEXT_CLASSES = [
     "[&_table]:my-6 [&_table]:w-full [&_table]:text-start",
     "[&_th]:border [&_th]:border-line [&_th]:p-2 [&_th]:text-ink",
     "[&_td]:border [&_td]:border-line [&_td]:p-2 [&_td]:text-ink-muted",
+    // Embeds written in the editor can be 640px+ wide; constrain them so a
+    // 42rem reading column never causes horizontal scroll on mobile.
+    "[&_img]:my-6 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-[20px]",
+    "[&_iframe]:my-6 [&_iframe]:aspect-video [&_iframe]:h-auto [&_iframe]:w-full [&_iframe]:max-w-full [&_iframe]:rounded-[20px] [&_iframe]:border-0",
+    "[&_video]:my-6 [&_video]:h-auto [&_video]:w-full [&_video]:max-w-full [&_video]:rounded-[20px]",
 ].join(" ");
 
 export function RichText({ html }: { html: string }) {

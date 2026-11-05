@@ -48,7 +48,7 @@ export function BlogRow({ post, locale, reverse = false }: BlogRowProps) {
 
     return (
         <article
-            className={`grid md:grid-cols-[2fr,3fr] gap-10 items-center ${
+            className={`grid md:grid-cols-[2fr_3fr] gap-10 items-center ${
                 reverse ? "md:[&>*:first-child]:order-2" : ""
             }`}
         >
