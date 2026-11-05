@@ -29,9 +29,9 @@ export function BlogCard({ post, locale }: BlogCardProps) {
         : "";
 
     return (
-        <article className="h-full">
+        <article className="glass h-full overflow-hidden rounded-[28px]">
             <Link href={`/blog/${post.slug}`} className="group block">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-surface">
+                <div className="relative aspect-[16/10] overflow-hidden bg-surface">
                     {coverImage ? (
                         <Image
                             src={coverImage}
@@ -43,10 +43,12 @@ export function BlogCard({ post, locale }: BlogCardProps) {
                         />
                     ) : null}
                 </div>
-                {date ? <p className="mt-4 text-xs text-ink-muted">{date}</p> : null}
+                <div className="p-6">
+                {date ? <p className="text-xs text-ink-muted">{date}</p> : null}
                 <h3 className="mt-2 text-lg font-semibold text-ink transition-colors group-hover:text-accent">
                     {title}
                 </h3>
+                </div>
             </Link>
         </article>
     );

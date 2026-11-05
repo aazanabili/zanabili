@@ -111,7 +111,7 @@ export default async function ServicesPage({
             {/* ── General Note (Kleinunternehmer) ── */}
             {generalNote && (
                 <div className="container mx-auto px-4">
-                    <div className="flex gap-4 rounded-panel border border-line bg-surface px-6 py-5">
+                    <div className="glass flex gap-4 rounded-panel px-6 py-5">
                         <Info className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
                         <p className="text-sm leading-relaxed text-ink-muted">{generalNote}</p>
                     </div>
@@ -242,7 +242,7 @@ export default async function ServicesPage({
             {/* ── CTA ── */}
             <section className="w-full py-20 md:py-28">
                 <div className="container mx-auto px-4">
-                    <div className="mx-auto max-w-3xl rounded-[28px] bg-surface px-8 py-14 text-center md:px-16">
+                    <div className="glass mx-auto max-w-3xl rounded-[28px] px-8 py-14 text-center md:px-16">
                         <h2 className="text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-ink">
                             {tHome("ctaTitle")}
                         </h2>

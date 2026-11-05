@@ -30,7 +30,7 @@ export async function ServicesPreview() {
     ];
 
     return (
-        <section className="w-full bg-surface py-20 md:py-28">
+        <section className="w-full py-20 md:py-28">
             <div className="container mx-auto px-4">
                 <Reveal>
                     <SectionHeader
@@ -42,8 +42,8 @@ export async function ServicesPreview() {
                 <div className="mt-12 grid gap-6 md:grid-cols-3">
                     {items.map((item, index) => (
                         <Reveal key={item.title} delay={index * 0.08} className="h-full">
-                            <Card className="h-full gap-0 p-8">
-                                <div className="flex size-12 items-center justify-center rounded-full bg-surface text-accent">
+                            <Card glass className="h-full gap-0 p-8">
+                                <div className="flex size-12 items-center justify-center rounded-full bg-accent/10 text-accent">
                                     <item.icon className="size-5" />
                                 </div>
                                 <h3 className="mt-5 text-xl font-semibold text-ink">{item.title}</h3>

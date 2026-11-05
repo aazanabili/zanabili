@@ -12,8 +12,8 @@ export function ServiceCard({ icon, title, description }: ServiceCardProps) {
     const IconComponent = (IconMap as any)[icon] || Code;
 
     return (
-        <Card className="h-full gap-0 p-10">
-            <div className="flex size-12 items-center justify-center rounded-full bg-surface text-accent">
+        <Card glass className="h-full gap-0 p-10">
+            <div className="flex size-12 items-center justify-center rounded-full bg-accent/10 text-accent">
                 <IconComponent className="size-5" aria-hidden="true" />
             </div>
 

@@ -2,12 +2,13 @@ import * as React from "react"
 
 import { cn } from "@/frontend/lib/utils"
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+function Card({ className, glass = false, ...props }: React.ComponentProps<"div"> & { glass?: boolean }) {
   return (
     <div
       data-slot="card"
       className={cn(
-        "bg-white dark:bg-surface text-ink flex flex-col gap-6 rounded-[28px] border-0 py-6 shadow-card",
+        "text-ink flex flex-col gap-6 rounded-[28px] py-6",
+        glass ? "glass" : "bg-white dark:bg-surface border-0 shadow-card",
         className
       )}
       {...props}

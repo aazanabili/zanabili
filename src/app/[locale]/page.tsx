@@ -8,7 +8,7 @@ import { CookieConsent } from "@/frontend/components/CookieConsent";
 import { getTranslations } from "next-intl/server";
 import { languageAlternates, localizedUrl } from "@/localization/urls";
 
-import { HeroHeader } from "@/frontend/components/HeroHeader";
+import { ScrollScene } from "@/frontend/components/home/ScrollScene";
 import { SocialProof } from "@/frontend/components/SocialProof";
 import { TestimonialsSection } from "@/frontend/components/TestimonialsSection";
 import { ProjectCTA } from "@/frontend/components/ProjectCTA";
@@ -71,21 +71,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
             <main className="flex min-h-screen flex-col">
 
-            {/* ── Hero ── */}
-            <section id="about" className="relative flex min-h-[92vh] w-full items-center overflow-hidden">
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(0,113,227,0.08),transparent)]"
-                />
-                <div className="container relative mx-auto w-full px-4 pt-28 pb-16 md:pt-32 md:pb-24">
-                    <HeroHeader
-                        title={heroTitle}
-                        subtitle={heroSubtitle}
-                        availabilityStatus={availabilityStatus}
-                        whatsappUrl={waUrl}
-                    />
-                </div>
-            </section>
+            <ScrollScene
+                title={heroTitle}
+                subtitle={heroSubtitle}
+                availabilityStatus={availabilityStatus}
+                whatsappUrl={waUrl}
+            />
 
             {/* ── Trust bar ── */}
             <SocialProof stats={socialProofStats} />

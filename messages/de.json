@@ -17,7 +17,10 @@
     "latestPosts": "Neueste Beiträge",
     "allPosts": "Alle Beiträge",
     "ctaTitle": "Lassen Sie uns gemeinsam etwas Großartiges bauen.",
-    "ctaSub": "Erzählen Sie mir von Ihrem Projekt — ich antworte innerhalb von 24 Stunden."
+    "ctaSub": "Erzählen Sie mir von Ihrem Projekt — ich antworte innerhalb von 24 Stunden.",
+    "sceneLabel": "Szene, die sich mit dem Scrollen bewegt",
+    "codeLabel": "Code, der einrastet",
+    "scrollHint": "Scrollen"
   },
   "AboutPage": {
     "title": "Über Mich",

@@ -21,13 +21,11 @@ export async function SkillsStrip({ skills, locale }: { skills: any[]; locale: s
                 </Reveal>
 
                 <Reveal delay={0.1}>
-                    <ul className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-lg font-medium text-ink-muted">
+                    <ul className="mt-12 flex flex-wrap justify-center gap-3">
                         {names.map((name: string, index: number) => (
                             <li
                                 key={`${name}-${index}`}
-                                className={`transition-colors hover:text-ink ${
-                                    index < names.length - 1 ? "after:ms-2 after:content-['·']" : ""
-                                }`}
+                                className="glass rounded-full px-4 py-2 text-sm font-medium text-ink transition-colors hover:text-accent"
                             >
                                 {name}
                             </li>

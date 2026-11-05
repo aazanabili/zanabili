@@ -328,7 +328,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                     <div className="container mx-auto px-4 pb-24">
                         <Link
                             href={`/projects/${nextSlug}`}
-                            className="group block rounded-[28px] bg-surface p-10 transition-colors hover:bg-surface/70"
+                            className="glass group block rounded-[28px] p-10 transition-colors hover:border-accent/40"
                         >
                             <p className="text-xs uppercase tracking-[0.08em] text-ink-muted">
                                 {t("nextProject")}

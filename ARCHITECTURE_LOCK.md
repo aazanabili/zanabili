@@ -76,3 +76,7 @@ approved_by: Abdullatif Zanabili
 approved_at: 2026-11-05T21:11:00+01:00
 notes: Phase 2 scope = Epic E1 (WP-E1-1..4) exactly as in sections 1-6. Public site only; admin, backend, data model, deps, CSP out of scope.
 ```
+
+### Amendment (user override, 2026-11-05)
+
+The user first asked for a Grok Imagine scroll-scrubbed clip, then explicitly removed the moving background. The hero keeps the glass editor only: code lines fly in from the viewport edges and lock into place. No video file, no `media-src` change, no new runtime dependency. Reduced motion shows the finished snippet. Hero text remains SSR.

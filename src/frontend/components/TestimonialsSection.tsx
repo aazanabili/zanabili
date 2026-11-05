@@ -30,9 +30,9 @@ export async function TestimonialsSection({ testimonials, locale }: Testimonials
     if (!content) return null;
 
     return (
-        <section id="testimonials" className="w-full bg-surface py-20 md:py-28">
+        <section id="testimonials" className="w-full py-20 md:py-28">
             <div className="container mx-auto px-4">
-                <Reveal className="mx-auto max-w-4xl text-center">
+                <Reveal className="glass mx-auto max-w-4xl rounded-[28px] px-8 py-12 text-center md:px-16 md:py-16">
                     <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-accent">
                         {t("clientStories")}
                     </p>

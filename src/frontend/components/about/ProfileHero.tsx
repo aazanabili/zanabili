@@ -35,7 +35,8 @@ export function ProfileHero({ name, role, meta, profileImage }: ProfileHeroProps
                 ) : null}
             </div>
 
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-surface shadow-lift">
+            <div className="glass overflow-hidden rounded-[28px] p-1.5">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-surface">
                 {profileImage ? (
                     <Image
                         src={profileImage}
@@ -46,6 +47,7 @@ export function ProfileHero({ name, role, meta, profileImage }: ProfileHeroProps
                         className="object-cover"
                     />
                 ) : null}
+            </div>
             </div>
         </div>
     );

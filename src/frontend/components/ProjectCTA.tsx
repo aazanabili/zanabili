@@ -17,7 +17,7 @@ export async function ProjectCTA({ showContact = false }: ProjectCTAProps) {
     return (
         <section id="contact" className="w-full py-20 md:py-28">
             <div className="container mx-auto px-4">
-                <div className="rounded-[28px] bg-surface p-8 md:p-16">
+                <div className="glass rounded-[28px] p-8 md:p-16">
                     <div className="max-w-2xl">
                         <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-accent">
                             {tNav("contact")}
@@ -32,7 +32,7 @@ export async function ProjectCTA({ showContact = false }: ProjectCTAProps) {
 
                     {showContact ? (
                         <div className="mt-12 grid items-start gap-6 lg:grid-cols-2">
-                            <div className="w-full rounded-[28px] border border-line bg-bg p-8">
+                            <div className="glass w-full rounded-[28px] p-8">
                                 <ContactFormContainer />
                             </div>
                             <ContactInfoCard />

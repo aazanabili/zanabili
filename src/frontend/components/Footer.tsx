@@ -21,7 +21,7 @@ export async function Footer() {
     const linkClass = "text-sm text-ink-muted transition-colors hover:text-ink";
 
     return (
-        <footer className="w-full border-t border-line bg-surface">
+        <footer className="glass w-full rounded-none border-x-0 border-b-0">
             <div className="container mx-auto ps-4 pe-4 py-12 md:py-16">
                 <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-10">
                     {/* Brand */}

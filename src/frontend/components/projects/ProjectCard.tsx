@@ -31,9 +31,9 @@ export function ProjectCard({ project, locale, similarLabel }: ProjectCardProps)
     const tags: string[] = Array.isArray(project.tech_stack) ? project.tech_stack : [];
 
     return (
-        <article className="group h-full">
+        <article className="glass group h-full overflow-hidden rounded-[28px] p-3">
             <Link href={`/projects/${slug}`} className="flex h-full flex-col">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-surface shadow-card">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-surface">
                     {image ? (
                         <Image
                             src={image}
@@ -46,21 +46,21 @@ export function ProjectCard({ project, locale, similarLabel }: ProjectCardProps)
                     ) : null}
                 </div>
 
-                <div className="mt-6 flex items-baseline justify-between gap-4">
+                <div className="mt-5 flex items-baseline justify-between gap-4 px-2">
                     <h2 className="text-2xl font-semibold text-ink transition-colors group-hover:text-accent">
                         {title}
                     </h2>
                     {year ? <span className="shrink-0 text-sm text-ink-muted">{year}</span> : null}
                 </div>
 
-                {description ? <p className="mt-2 text-ink-muted">{description}</p> : null}
+                {description ? <p className="mt-2 px-2 text-ink-muted">{description}</p> : null}
 
                 {tags.length > 0 ? (
-                    <ul className="mt-4 flex flex-wrap gap-2">
+                    <ul className="mt-4 flex flex-wrap gap-2 px-2 pb-2">
                         {tags.map((tech: string) => (
                             <li
                                 key={tech}
-                                className="rounded-full bg-surface px-3 py-1 text-xs text-ink-muted"
+                                className="rounded-full border border-line px-3 py-1 text-xs text-ink-muted"
                             >
                                 {tech}
                             </li>
@@ -72,7 +72,7 @@ export function ProjectCard({ project, locale, similarLabel }: ProjectCardProps)
             <Link
                 href="/#contact"
                 id={`project-similar-${project._id}`}
-                className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-ink-muted transition-colors hover:text-accent"
+                className="mt-4 inline-flex items-center gap-1 px-2 pb-2 text-xs font-medium text-ink-muted transition-colors hover:text-accent"
             >
                 {similarLabel}
                 <ArrowRight className="size-3 rtl:rotate-180" />

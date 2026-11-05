@@ -103,9 +103,11 @@ carries every interactive signal: CTAs, active states, focus rings, eyebrow
 labels. Nothing else is allowed to be loud.
 
 Motion is used to *sequence* content, never to decorate it. Sections arrive on
-scroll through a single, consistent reveal (fade + 24px lift, 600ms). There is
-no WebGL, no 3D canvas, no particle field — depth comes from glass surfaces
-(backdrop-filter), soft shadows, and radial gradient washes.
+scroll through a single, consistent reveal (fade + 24px lift, 600ms). The home
+hero keeps a glass editor whose lines fly in from the sides and lock into
+place as you scroll. There is no video, no WebGL, no 3D canvas, no particle
+field — depth comes from glass surfaces (backdrop-filter), soft shadows, and
+radial gradient washes.
 
 **Key Characteristics:**
 - Dark-first: black is the default ground; light mode remains via the theme toggle
@@ -217,7 +219,8 @@ Motion is a system, not a set of one-off animations.
 - **Reveal** (`src/frontend/components/motion/Reveal.tsx`): the scroll-reveal primitive. Fades from opacity 0 to 1 while lifting from `y: 24` to `y: 0`, over 600ms with `cubic-bezier(0.22,1,0.36,1)`. It triggers once per element, when the element enters the viewport (`margin: -10% 0px`).
 - **SectionHeader** (`src/frontend/components/ui/SectionHeader.tsx`): the standard section header — accent eyebrow, headline, optional muted sub.
 - **Component motion**: `framer-motion` also drives the navbar (active-link indicator), the scroll-to-top control, the SpotlightCard pointer gradient, and the lightbox.
-- **Reduced motion**: `prefers-reduced-motion: reduce` is honoured in two places — `src/app/globals.css` collapses animation and transition durations to ~0, and `src/frontend/components/motion/reveal.css` forces revealed content to `opacity: 1` with no transform.
+- **Home scroll scene** (`src/frontend/components/home/ScrollScene.tsx`): a pinned viewport with no video. Code lines translate in from the viewport edges and clip-reveal into a glass `compose.ts` editor. Hero title, subtitle, and CTAs stay real text.
+- **Reduced motion**: `prefers-reduced-motion: reduce` is honoured in `src/app/globals.css` (durations collapse; the code scene shows the finished snippet, no fly-in) and in `src/frontend/components/motion/reveal.css`.
 
 ### Named Rules
 **The One-Reveal Rule.** Content enters the page through `Reveal` and nothing

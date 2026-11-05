@@ -33,7 +33,7 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
         <motion.nav
             initial={{ y: -100 }}
             animate={{ y: 0 }}
-            className="sticky top-0 z-50 w-full border-b border-line bg-white/75 backdrop-blur-xl dark:bg-bg/75"
+            className="glass sticky top-0 z-50 w-full rounded-none border-x-0 border-t-0"
         >
             <div className="container mx-auto flex h-16 items-center justify-between gap-4 ps-4 pe-4">
                 <Link href="/" title={siteTitle} className="text-xl leading-none">

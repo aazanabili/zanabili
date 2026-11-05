@@ -93,7 +93,7 @@ export async function ContactInfoCard() {
     const waUrl    = buildWhatsAppUrl(whatsappRaw);
 
     return (
-        <div className="w-full rounded-[28px] border border-line bg-bg p-8">
+        <div className="glass w-full rounded-[28px] p-8">
             {/* ── Business hours ── */}
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">

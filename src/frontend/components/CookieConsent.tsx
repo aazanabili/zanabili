@@ -24,7 +24,7 @@ export function CookieConsent() {
     if (!show) return null;
 
     return (
-        <div className="fixed inset-x-6 bottom-6 z-50 mx-auto max-w-xl rounded-[20px] border border-line bg-white p-6 shadow-lift dark:bg-surface">
+        <div className="glass fixed inset-x-6 bottom-6 z-50 mx-auto max-w-xl rounded-[20px] p-6">
             <h2 className="mb-2 text-lg font-semibold text-ink">{t("title")}</h2>
             <p className="text-sm text-ink-muted">{t("body")}</p>
             <div className="mt-5 flex flex-wrap items-center justify-end gap-2">

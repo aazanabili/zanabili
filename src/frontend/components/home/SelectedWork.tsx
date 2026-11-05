@@ -48,7 +48,8 @@ export async function SelectedWork({ projects, locale }: { projects: any[]; loca
                             <Reveal key={project._id}>
                                 <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
                                     <div className={flipped ? "md:order-2" : undefined}>
-                                        <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-surface shadow-card">
+                                        <div className="glass overflow-hidden rounded-[28px] p-1.5">
+                                        <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-surface">
                                             {image ? (
                                                 <Image
                                                     src={image}
@@ -59,6 +60,7 @@ export async function SelectedWork({ projects, locale }: { projects: any[]; loca
                                                     className="object-cover"
                                                 />
                                             ) : null}
+                                        </div>
                                         </div>
                                     </div>
 

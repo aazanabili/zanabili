@@ -13,7 +13,7 @@ export function ExpertiseSection({ eyebrow, title, items }: ExpertiseSectionProp
     if (items.length === 0) return null;
 
     return (
-        <section className="w-full bg-surface py-20 md:py-28">
+        <section className="w-full py-20 md:py-28">
             <div className="container mx-auto px-4">
                 <Reveal>
                     <SectionHeader eyebrow={eyebrow} title={title} />
@@ -22,7 +22,7 @@ export function ExpertiseSection({ eyebrow, title, items }: ExpertiseSectionProp
                 <div className="mt-12 grid gap-6 md:grid-cols-3">
                     {items.map((item, index) => (
                         <Reveal key={item.label} delay={(index % 3) * 0.08} className="h-full">
-                            <Card className="h-full gap-0 p-8">
+                            <Card glass className="h-full gap-0 p-8">
                                 <p className="text-sm font-semibold text-accent">
                                     {String(index + 1).padStart(2, "0")}
                                 </p>
