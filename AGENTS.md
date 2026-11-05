@@ -1,4 +1,4 @@
-# AGENTS.md
+﻿# AGENTS.md
 
 ## Commands
 
@@ -45,7 +45,7 @@ No test framework is configured. No typecheck script — rely on `npm run build`
 - **Server Actions**: All mutations use `"use server"` actions in `src/backend/actions/`, not API routes. API routes exist only for OG images (`/api/og`) and file serving (`/api/uploads/[filename]`).
 - **AI Translation**: An OpenAI-compatible AI provider (default: OpenCode Go) auto-translates content between locales when saving from admin. Fully manual config: `AI_PROVIDER_URL` (any `chat/completions` endpoint — Ollama, MiniMax, OpenRouter, ...; optional, defaults to `https://opencode.ai/zen/go/v1`), `AI_MODEL` (required), `AI_API_KEY` (optional for local providers like Ollama; `OPENCODE_API_KEY` also accepted). Translation is best-effort — failures don't block saving.
 - **Rich text**: Blog posts use Tiptap editor (HTML output). Content is sanitized with DOMPurify (`isomorphic-dompurify`) both at storage time (in `site-config.ts`) and at render time (`sanitize.ts`).
-- **Motion**: framer-motion only — there is no WebGL/3D layer. `Reveal` (`src/frontend/components/motion/Reveal.tsx`) fades and lifts content into view on scroll (opacity 0→1, y 24→0, 600ms, `cubic-bezier(0.22,1,0.36,1)`); `SectionHeader` (`src/frontend/components/ui/SectionHeader.tsx`) renders section headings. Backgrounds are CSS gradients (`src/app/globals.css`). `prefers-reduced-motion` removes the transform.
+- **Motion**: framer-motion only — there is no WebGL/3D layer. `Reveal` (`src/frontend/components/motion/Reveal.tsx`) fades and lifts content into view on scroll (opacity 0→1, y 24→0, 600ms, `cubic-bezier(0.22,1,0.36,1)`); `SectionHeader` (`src/frontend/components/ui/SectionHeader.tsx`) renders section headings. Public surfaces use the `glass` utility and CSS colour washes (`src/app/globals.css`). `prefers-reduced-motion` removes the transform (and will freeze the scroll scene in later packages).
 - **shadcn/ui**: New York style, components in `src/frontend/components/ui/`.
 - **Server action body limit**: 50MB (configured in next.config.ts for uploads).
 
@@ -86,8 +86,8 @@ No test framework is configured. No typecheck script — rely on `npm run build`
 - `@typescript-eslint/no-explicit-any` is **off** — `any` is allowed.
 - `@typescript-eslint/no-unused-vars` is **warn**.
 - Tailwind CSS v4 (uses `@tailwindcss/postcss`, no `tailwind.config` file).
-- Fonts: Inter (Latin) + IBM Plex Sans Arabic for the public site, Geist + Geist Mono for admin.
-- Default theme: light, with an optional dark theme via the toggle. Design tokens live in `src/app/globals.css` (see DESIGN.md).
+- Fonts: public stack is `-apple-system` / SF Pro (OS) → Inter (self-hosted) → `system-ui`; Arabic (`:lang(ar)`) puts IBM Plex Sans Arabic first. Admin keeps Geist + Geist Mono. No SF Pro files are shipped.
+- Default theme: dark (public ThemeProvider `defaultTheme="dark"`, `enableSystem={false}`); light remains via the toggle. Glass tokens (`--glass-*` + `glass` utility) live in `src/app/globals.css` (see DESIGN.md).
 - `DOMPurify` from `isomorphic-dompurify` (works on both server and client).
 - `z` from `zod` v4 — use `error.issues` not `error.errors` for error messages.
 - Mongoose models export both the model and its interface (e.g., `BlogPost` and `IBlogPost`).

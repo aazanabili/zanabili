@@ -1,6 +1,6 @@
----
+﻿---
 name: Zanabili.dev Portfolio
-description: Senior Full Stack Engineer portfolio — light-first, typography-forward, one blue accent carrying the brand.
+description: Senior Full Stack Engineer portfolio — iOS glass, dark-first, typography-forward, one blue accent carrying the brand.
 colors:
   accent: "#0071e3"
   accent-dark: "#0a84ff"
@@ -16,31 +16,31 @@ colors:
   line-dark: "rgba(255, 255, 255, 0.12)"
 typography:
   display:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
     fontSize: "clamp(3rem, 8vw, 6.5rem)"
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
     fontSize: "clamp(2.25rem, 5vw, 4rem)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   title:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "normal"
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "normal"
   label:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, SF Pro Text, Inter, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 600
     lineHeight: 1.25
@@ -94,23 +94,24 @@ components:
 
 ## 1. Overview
 
-**Creative North Star: "Quiet Confidence"**
+**Creative North Star: "iOS Glass, Quiet Confidence"**
 
-A quietly confident engineering portfolio. The page is mostly light — white
-ground, soft grey surfaces — and the content does the talking. A single blue
-accent (#0071e3) carries every interactive signal: CTAs, active states, focus
-rings, eyebrow labels. Nothing else is allowed to be loud.
+A quietly confident engineering portfolio with an iOS glass finish. Dark is the
+default ground; soft colour washes give the glass something to refract. Content
+still does the talking. A single blue accent (#0071e3 light / #0a84ff dark)
+carries every interactive signal: CTAs, active states, focus rings, eyebrow
+labels. Nothing else is allowed to be loud.
 
 Motion is used to *sequence* content, never to decorate it. Sections arrive on
 scroll through a single, consistent reveal (fade + 24px lift, 600ms). There is
-no WebGL, no 3D canvas, no particle field — depth comes from layered surfaces,
-soft shadows, and radial gradient washes.
+no WebGL, no 3D canvas, no particle field — depth comes from glass surfaces
+(backdrop-filter), soft shadows, and radial gradient washes.
 
 **Key Characteristics:**
-- Light-first: white is the default ground; dark mode exists as an opt-in via the theme toggle
-- Typography-first: Inter (with IBM Plex Sans Arabic for Arabic) drives personality at every size
+- Dark-first: black is the default ground; light mode remains via the theme toggle
+- Typography-first: SF Pro on Apple (OS), Inter elsewhere, IBM Plex Sans Arabic first under `:lang(ar)`
 - One-accent discipline: the blue accent is used sparingly and means "interactive"
-- Honest depth: soft shadows and grey surfaces, never glassmorphism wallpaper
+- Honest glass: frosted surfaces via the `glass` utility; solid `--surface` fallback when `backdrop-filter` is missing; text on glass must meet WCAG AA
 - Motion with a purpose: reveals mark section boundaries; they never obscure content
 
 ## 2. Colors
@@ -121,7 +122,7 @@ mapped into Tailwind through `@theme inline` (`--color-bg`, `--color-surface`,
 `.dark` class flips the same variables, so every token below is one semantic
 name with two values.
 
-### Light (default)
+### Light (opt-in via toggle)
 
 - **Background** (#ffffff): The ground. The page body, and the default reading surface.
 - **Surface** (#f5f5f7): Cards, chips, table headers, muted fills. One step off the ground.
@@ -130,7 +131,7 @@ name with two values.
 - **Accent** (#0071e3): The single brand accent — CTAs, active nav, focus rings, eyebrow labels, selection.
 - **Line** (rgba(0,0,0,0.08)): Borders, dividers, input strokes.
 
-### Dark (opt-in)
+### Dark (default)
 
 - **Background** (#000000): True black ground.
 - **Surface** (#1d1d1f): Cards and panels float one step above the ground.
@@ -151,9 +152,11 @@ the surface layer, not the palette.
 
 ## 3. Typography
 
-**Public fonts:** Inter (Latin, weights 400/500/600/700/800) and IBM Plex Sans
-Arabic (400/500/600/700) — loaded in `src/app/[locale]/layout.tsx` and exposed
-as `--font-inter` / `--font-plex-ar`.
+**Public fonts:** System stack first (-apple-system, BlinkMacSystemFont,
+"SF Pro Display", "SF Pro Text"), then Inter (Latin, weights 400–800,
+self-hosted) and IBM Plex Sans Arabic (400/500/600/700, first under :lang(ar)).
+Loaded in src/app/[locale]/layout.tsx as --font-inter / --font-plex-ar.
+SF Pro files are never shipped (license).
 **Admin fonts:** Geist + Geist Mono — loaded in `src/app/admin/layout.tsx`.
 **Mono token:** `--font-mono` resolves to Geist Mono with a `ui-monospace` /
 `SFMono-Regular` / `Menlo` fallback chain.
@@ -181,10 +184,10 @@ never one per element.
 
 ## 4. Elevation
 
-Depth is a three-step shadow ladder over a flat ground — no glassmorphism, no
-blur-wallpaper. All three steps are defined in `globals.css` as CSS variables
-and exposed as `--shadow-soft`, `--shadow-card`, `--shadow-lift`, so they flip
-to their dark-mode values automatically.
+Depth combines a three-step shadow ladder with frosted glass. Shadow steps are `--shadow-soft`, `--shadow-card`, `--shadow-lift`. Glass is one reusable surface:
+`--glass-bg`, `--glass-border`, `--glass-blur`, `--glass-shadow`, exposed as the
+`glass` Tailwind utility. Where `backdrop-filter` is unsupported, `.glass` falls
+back to solid `--surface`.
 
 ### Shadow Vocabulary
 - **Soft** (`0 1px 2px rgba(0,0,0,0.04)`): Resting elevation — table headers, quiet cards.
@@ -195,6 +198,17 @@ to their dark-mode values automatically.
 ### Named Rules
 **The Shadow-Ladder Rule.** Only the three defined steps exist. If a surface
 needs a fourth, it needs a surface color instead of a shadow.
+
+### Glass Vocabulary
+- **Glass bg / border / blur / shadow**: themed tokens; dark glass is denser so body and muted text clear WCAG AA over the frosted panel.
+- **Utility**: apply `className="glass"` (plus radius) on public navbar, cards, panels, chips, footer, dialogs. Admin stays solid.
+
+### Named Rules (Glass)
+**The Glass Rule.** Glass is allowed on public chrome and cards only — never as full-viewport wallpaper and never on admin. One utility, no one-off blur recipes.
+
+**The Contrast-on-Glass Rule.** Body text on glass ≥ 4.5:1; large text ≥ 3:1. If a wash or blur drops below the floor, raise `--glass-bg` opacity — do not lighten the ink.
+
+**The Fallback Rule.** `@supports not (backdrop-filter: blur(1px))` must paint solid `--surface`. Visual hierarchy survives without blur.
 
 ## 5. Motion
 
@@ -262,7 +276,7 @@ If a reveal cannot be expressed as "already visible", it is not allowed.
 ### Don't:
 - **Don't** reintroduce WebGL/3D. The background is CSS gradients — a radial wash, not a canvas.
 - **Don't** use the accent as decoration, as a second brand voice, or as body text color.
-- **Don't** apply glassmorphism as wallpaper. Surfaces are solid tokens.
+- **Don't** use glass as full-viewport wallpaper or invent one-off blur recipes — use the glass utility (with solid --surface fallback).
 - **Don't** use gradient text for emphasis; use weight and size.
 - **Don't** add tiny uppercase tracked eyebrows to every element — one per section.
 - **Don't** introduce a fourth neutral or a one-off shadow.

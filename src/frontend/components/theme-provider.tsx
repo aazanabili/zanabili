@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
@@ -16,7 +16,7 @@ export function ThemeProvider({
             void window.localStorage;
         } catch {
             // Access denied (e.g. strict blocking), force theme to disable storage usage
-            safeProps.forcedTheme = props.defaultTheme || 'light';
+            safeProps.forcedTheme = props.defaultTheme || 'dark';
         }
     }
 
