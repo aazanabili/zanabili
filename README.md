@@ -1,6 +1,6 @@
 # Professional Portfolio & Blog
 
-A modern, full-stack multilingual Portfolio and Blog application built with **Next.js 16**, featuring a complete Admin Panel, Internationalization (i18n), 3D visuals, and Docker deployment.
+A modern, full-stack multilingual Portfolio and Blog application built with **Next.js 16**, featuring a complete Admin Panel, Internationalization (i18n), a light-first design system with optional dark mode, and Docker deployment.
 
 ## Features
 
@@ -15,8 +15,8 @@ A modern, full-stack multilingual Portfolio and Blog application built with **Ne
   - **Social Links**: Configure social media profiles.
   - **Messages**: View and manage contact form submissions.
   - **Settings**: Global config, backup/restore, password change.
-- **AI Translation**: Auto-translate content between languages via Google Gemini.
-- **3D Visuals**: Interactive Three.js backgrounds and hero sections.
+- **AI Translation**: Auto-translate content between languages via an OpenAI-compatible AI provider (default OpenCode Go; any `chat/completions` endpoint works, e.g. Ollama, MiniMax, OpenRouter).
+- **Motion & Depth**: Framer Motion scroll reveals and CSS gradient backdrops — no WebGL/3D runtime.
 - **Security**: JWT auth (httpOnly + SameSite=Strict), rate limiting (login + contact), Zod input validation on all CRUD, DOMPurify XSS sanitization, CSP headers.
 - **Docker**: Full containerization with Docker Compose (app + MongoDB).
 - **Deploy Script**: One-command deployment and updates via `deploy.sh`.
@@ -201,7 +201,7 @@ portfolio/
 │   │   ├── lib/                # DB, auth, session, rate-limit, upload
 │   │   └── models/             # Mongoose schemas
 │   ├── frontend/
-│   │   ├── components/         # UI, 3D, admin, blog components
+│   │   ├── components/         # UI, motion, home, admin, blog components
 │   │   └── lib/                # Utilities
 │   ├── localization/           # next-intl config
 │   └── middleware.ts           # Auth guard + i18n routing
@@ -227,11 +227,11 @@ portfolio/
 | `ADMIN_PASSWORD` | Yes | Fallback admin password |
 | `ADMIN_EMAIL` | Yes | Admin notification email |
 | `NEXT_PUBLIC_BASE_URL` | Yes | Public URL (for SEO, sitemap) |
-| `SMTP_HOST` | No | SMTP server hostname |
-| `SMTP_PORT` | No | SMTP server port (default: 587) |
-| `SMTP_USER` | No | SMTP username |
-| `SMTP_PASS` | No | SMTP password |
-| `GEMINI_API_KEY` | No | Google Gemini API key for AI translation |
+| `RESEND_API_KEY` | No | Resend API key for contact-form email notifications |
+| `EMAIL_FROM` | No | Sender address for outgoing email |
+| `AI_PROVIDER_URL` | No | AI translation endpoint (default `https://opencode.ai/zen/go/v1`) |
+| `AI_MODEL` | Yes | Model name for AI translation (e.g. `deepseek-v4.1-flash`) |
+| `AI_API_KEY` | No | API key for AI translation (optional for local providers) |
 
 ---
 
@@ -270,8 +270,8 @@ npm run start
 >
 > **Technology Stack**:
 > - **Core**: Next.js 16+ (App Router), React 19, TypeScript.
-> - **Styling**: Tailwind CSS v4, Framer Motion, GSAP, Radix UI.
-> - **3D/Graphics**: @react-three/fiber, @react-three/drei, Three.js.
+> - **Styling**: Tailwind CSS v4, Framer Motion, Radix UI.
+> - **Motion & Backgrounds**: Framer Motion reveals (`Reveal`, `SectionHeader`) and CSS gradients — no WebGL/3D runtime.
 > - **Database**: MongoDB (Mongoose).
 > - **Internationalization**: `next-intl` (Languages: English, Arabic, German).
 > - **Forms & Validation**: React Hook Form, Zod.
@@ -281,7 +281,7 @@ npm run start
 > **Architecture Overview**:
 > - `src/app/[locale]`: All public pages localized.
 > - `src/backend`: Contains `models/` (Mongoose), `actions/` (Server Actions), `lib/` (DB connection).
-> - `src/frontend`: Contains `components/` (UI, 3D scenes).
+> - `src/frontend`: Contains `components/` (UI, motion primitives, home sections).
 > - `src/middleware.ts`: Handles i18n routing and Admin protection/redirection.
 >
 > **Database Schemas**:
@@ -292,6 +292,6 @@ npm run start
 >
 > **Key Features**:
 > 1. **Admin Panel** (`/admin`): Secure Login, CRUD with drag-and-drop, AI auto-translation, Tiptap rich text editor.
-> 2. **Public Portfolio**: Interactive 3D backgrounds, Spotlight Cards, Framer Motion animations, Neon dark theme.
+> 2. **Public Portfolio**: Spotlight Cards, Framer Motion reveals, a light-first theme with optional dark mode.
 > 3. **Localization**: Content fallback (if AR is empty, show EN), RTL support for Arabic.
 > 4. **Docker**: Multi-stage Dockerfile, docker-compose with app + MongoDB + healthcheck.

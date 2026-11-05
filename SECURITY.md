@@ -73,7 +73,7 @@ frame-ancestors 'self';
 ### Admin Isolation
 - `robots: { index: false, follow: false }` on admin layout.
 - Admin routes blocked in `robots.txt`.
-- Admin uses Geist/Geist Mono fonts (not public Cairo).
+- Admin uses Geist/Geist Mono fonts (the public site uses Inter + IBM Plex Sans Arabic).
 
 ## Dependencies
 

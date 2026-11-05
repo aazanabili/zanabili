@@ -32,7 +32,7 @@ No test framework is configured. No typecheck script — rely on `npm run build`
     - `lib/` — DB connection, auth/session, rate-limiting, upload handling, translation-service
     - `models/` — Mongoose schemas (Project, Skill, BlogPost, Service, SiteConfig, ContactLog, Testimonial)
   - `src/frontend/` — Client-side code
-    - `components/` — UI components (ui/, admin/, blog/, about/, 3d/)
+    - `components/` — UI components (ui/, home/, admin/, blog/, about/, services/, motion/)
     - `lib/` — Utilities (cn, sanitize, validations)
 - `src/proxy.ts` — Auth guard for `/admin/*` + next-intl routing for public routes
 - `src/localization/` — next-intl config (routing, request, navigation)
@@ -45,7 +45,7 @@ No test framework is configured. No typecheck script — rely on `npm run build`
 - **Server Actions**: All mutations use `"use server"` actions in `src/backend/actions/`, not API routes. API routes exist only for OG images (`/api/og`) and file serving (`/api/uploads/[filename]`).
 - **AI Translation**: An OpenAI-compatible AI provider (default: OpenCode Go) auto-translates content between locales when saving from admin. Fully manual config: `AI_PROVIDER_URL` (any `chat/completions` endpoint — Ollama, MiniMax, OpenRouter, ...; optional, defaults to `https://opencode.ai/zen/go/v1`), `AI_MODEL` (required), `AI_API_KEY` (optional for local providers like Ollama; `OPENCODE_API_KEY` also accepted). Translation is best-effort — failures don't block saving.
 - **Rich text**: Blog posts use Tiptap editor (HTML output). Content is sanitized with DOMPurify (`isomorphic-dompurify`) both at storage time (in `site-config.ts`) and at render time (`sanitize.ts`).
-- **3D**: Three.js scenes via @react-three/fiber in `src/frontend/components/3d/`. SSR-disabled with dynamic imports and Suspense. Mobile devices skip the particle background.
+- **Motion**: framer-motion only — there is no WebGL/3D layer. `Reveal` (`src/frontend/components/motion/Reveal.tsx`) fades and lifts content into view on scroll (opacity 0→1, y 24→0, 600ms, `cubic-bezier(0.22,1,0.36,1)`); `SectionHeader` (`src/frontend/components/ui/SectionHeader.tsx`) renders section headings. Backgrounds are CSS gradients (`src/app/globals.css`). `prefers-reduced-motion` removes the transform.
 - **shadcn/ui**: New York style, components in `src/frontend/components/ui/`.
 - **Server action body limit**: 50MB (configured in next.config.ts for uploads).
 
@@ -86,8 +86,8 @@ No test framework is configured. No typecheck script — rely on `npm run build`
 - `@typescript-eslint/no-explicit-any` is **off** — `any` is allowed.
 - `@typescript-eslint/no-unused-vars` is **warn**.
 - Tailwind CSS v4 (uses `@tailwindcss/postcss`, no `tailwind.config` file).
-- Fonts: Cairo for public site (300/400/700/900), Geist + Geist Mono for admin.
-- Default theme: dark with neon cyan/pink palette (see DESIGN.md).
+- Fonts: Inter (Latin) + IBM Plex Sans Arabic for the public site, Geist + Geist Mono for admin.
+- Default theme: light, with an optional dark theme via the toggle. Design tokens live in `src/app/globals.css` (see DESIGN.md).
 - `DOMPurify` from `isomorphic-dompurify` (works on both server and client).
 - `z` from `zod` v4 — use `error.issues` not `error.errors` for error messages.
 - Mongoose models export both the model and its interface (e.g., `BlogPost` and `IBlogPost`).
