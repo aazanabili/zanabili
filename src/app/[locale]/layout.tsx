@@ -110,7 +110,7 @@ export default async function RootLayout({
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <div className="relative z-10 selection:bg-primary selection:text-black">
+            <div className="relative z-10 selection:bg-accent selection:text-white">
               {children}
               <ScrollToTop />
             </div>

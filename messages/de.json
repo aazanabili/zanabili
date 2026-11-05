@@ -60,7 +60,8 @@
       "name": "Name",
       "email": "E-Mail",
       "message": "Nachricht"
-    }
+    },
+    "scrollToTop": "Nach oben scrollen"
   },
   "Footer": {
     "tagline": "Moderne Webanwendungen mit modernster Technologie.",
@@ -95,6 +96,7 @@
     "viewCatalog": "Vollständigen Preiskatalog anzeigen",
     "pricingCatalog": "Preiskatalog",
     "offerings": "Mein Angebot",
+    "offeringsEyebrow": "Unsere Leistungen",
     "legalEyebrow": "Rechtliches",
     "terms": "Allgemeine Geschäftsbedingungen",
     "serviceCol": "Leistung",
@@ -132,5 +134,25 @@
     "contactBody": "Wenn etwas auf dieser Seite unklar ist oder Sie eine Ihrer Nachrichten entfernen lassen möchten, melden Sie sich gern.",
     "contactNote": "Sie können auch die Links zu E-Mail, GitHub und LinkedIn in der Fußzeile jeder Seite nutzen.",
     "contactCta": "Zum Kontaktbereich"
+  },
+  "ProjectsPage": {
+    "eyebrow": "Portfolio",
+    "subtitle": "Ausgewählte Arbeiten aus Web, APIs und Softwarelösungen.",
+    "empty": "Noch keine Projekte veröffentlicht.",
+    "similarProject": "Ähnliches Projekt?",
+    "backToProjects": "Zurück zu den Projekten",
+    "overview": "Überblick",
+    "metaRole": "Rolle",
+    "metaYear": "Jahr",
+    "metaStack": "Technologien",
+    "liveDemo": "Live-Demo",
+    "sourceCode": "Quellcode",
+    "nextProject": "Nächstes Projekt"
+  },
+  "CookieConsent": {
+    "title": "Cookies & Datenschutz",
+    "body": "Diese Website speichert wenige Daten in Ihrem Browser: Ihre Designwahl, Ihre Sprache und den Hinweis, dass Sie diesen Hinweis geschlossen haben. Es gibt keine Werbung, keine Analyse und keinerlei Tracking.",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen"
   }
 }

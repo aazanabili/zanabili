@@ -60,7 +60,8 @@
       "name": "Name",
       "email": "Email",
       "message": "Message"
-    }
+    },
+    "scrollToTop": "Scroll to top"
   },
   "Footer": {
     "tagline": "Building modern web applications with cutting-edge technology.",
@@ -95,6 +96,7 @@
     "viewCatalog": "View Full Pricing",
     "pricingCatalog": "Pricing Catalog",
     "offerings": "What I Offer",
+    "offeringsEyebrow": "Our Services",
     "legalEyebrow": "Legal",
     "terms": "Terms & Conditions",
     "serviceCol": "Service",
@@ -132,5 +134,25 @@
     "contactBody": "If anything on this page is unclear, or you would like a message of yours removed, get in touch.",
     "contactNote": "You can also use the email, GitHub, and LinkedIn links in the footer of every page.",
     "contactCta": "Go to the contact section"
+  },
+  "ProjectsPage": {
+    "eyebrow": "Portfolio",
+    "subtitle": "Selected work across web, APIs, and software solutions.",
+    "empty": "No projects published yet.",
+    "similarProject": "Similar project?",
+    "backToProjects": "Back to projects",
+    "overview": "Overview",
+    "metaRole": "Role",
+    "metaYear": "Year",
+    "metaStack": "Stack",
+    "liveDemo": "Live demo",
+    "sourceCode": "Source code",
+    "nextProject": "Next project"
+  },
+  "CookieConsent": {
+    "title": "Cookies & privacy",
+    "body": "This site stores a small amount of data in your browser: your theme choice, your language, and a note that you dismissed this notice. There is no advertising, analytics, or tracking of any kind.",
+    "accept": "Accept",
+    "decline": "Decline"
   }
 }
