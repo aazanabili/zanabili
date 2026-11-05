@@ -47,11 +47,11 @@ ADMIN_PASSWORD=your_admin_password
 ADMIN_EMAIL=your@email.com
 NEXT_PUBLIC_BASE_URL=http://localhost
 # Optional:
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=your@gmail.com
-SMTP_PASS=your_app_password
-GEMINI_API_KEY=your_gemini_api_key
+RESEND_API_KEY=your_resend_api_key
+# AI translation — any OpenAI-compatible provider (OpenCode Go, Ollama, MiniMax, ...)
+AI_PROVIDER_URL=https://opencode.ai/zen/go/v1   # e.g. http://localhost:11434/v1 for Ollama
+AI_MODEL=deepseek-v4.1-flash
+AI_API_KEY=your_api_key                         # optional for local providers
 ```
 
 ### 2. Build and Start

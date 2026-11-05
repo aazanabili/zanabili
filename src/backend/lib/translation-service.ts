@@ -1,25 +1,77 @@
 
 import 'server-only';
-import { GoogleGenerativeAI } from "@google/generative-ai";
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
 
-const apiKey = process.env.GEMINI_API_KEY;
+// ---- AI provider (OpenAI-compatible chat/completions) ----
+// Fully manual configuration via .env: any OpenAI-compatible provider works
+// (OpenCode Go, Ollama, MiniMax, OpenRouter, Groq, DeepSeek, ...).
+//   AI_PROVIDER_URL - base URL, e.g. https://opencode.ai/zen/go/v1 or
+//                     http://localhost:11434/v1 (Ollama). Optional; when empty
+//                     defaults to the OpenCode Go endpoint.
+//   AI_MODEL        - model id, e.g. deepseek-v4.1-flash, llama3.1 (required)
+//   AI_API_KEY      - bearer token (optional: local providers like Ollama
+//                     run without one; OPENCODE_API_KEY is also accepted)
+const DEFAULT_AI_PROVIDER_URL = "https://opencode.ai/zen/go/v1";
+const AI_TIMEOUT_MS = 120_000;
 
-if (!apiKey && process.env.npm_lifecycle_event !== 'build') {
-    console.warn("GEMINI_API_KEY is not set in environment variables.");
+function getAIConfig() {
+    const baseUrl = (process.env.AI_PROVIDER_URL || DEFAULT_AI_PROVIDER_URL).replace(/\/+$/, "");
+    // Accept either a base URL (…/v1) or a full endpoint URL (…/chat/completions).
+    const endpoint = baseUrl.endsWith("/chat/completions") ? baseUrl : `${baseUrl}/chat/completions`;
+    const model = process.env.AI_MODEL;
+    const apiKey = process.env.AI_API_KEY || process.env.OPENCODE_API_KEY;
+    return { endpoint, model, apiKey };
 }
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "DUMMY_KEY");
-
-function getModel() {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey && process.env.npm_lifecycle_event !== 'build') {
-        console.warn("GEMINI_API_KEY is not set.");
+{
+    const { model } = getAIConfig();
+    if (!model && process.env.npm_lifecycle_event !== 'build') {
+        console.warn("AI translation is not configured: set AI_MODEL (and optionally AI_PROVIDER_URL / AI_API_KEY) in .env.");
     }
-    const ai = new GoogleGenerativeAI(apiKey || "DUMMY_KEY");
-    return ai.getGenerativeModel({ model: "gemini-2.0-flash" });
+}
+
+/**
+ * Calls an OpenAI-compatible chat/completions endpoint and returns the
+ * assistant text. The API key (when set) is sent only in the Authorization
+ * header and is never logged.
+ */
+async function callAI(prompt: string): Promise<string> {
+    const { endpoint, model, apiKey } = getAIConfig();
+    if (!model) throw new Error("AI_MODEL is not set in environment variables.");
+
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (apiKey) headers["Authorization"] = `Bearer ${apiKey}`;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+    try {
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+                model,
+                messages: [{ role: "user", content: prompt }],
+                temperature: 0.2,
+            }),
+            signal: controller.signal,
+        });
+
+        if (!response.ok) {
+            const body = await response.text().catch(() => "");
+            throw new Error(`AI provider returned ${response.status}: ${body.slice(0, 300)}`);
+        }
+
+        const data = await response.json();
+        const content = data?.choices?.[0]?.message?.content;
+        if (typeof content !== "string" || !content.trim()) {
+            throw new Error("AI provider returned an empty completion.");
+        }
+        return content;
+    } finally {
+        clearTimeout(timer);
+    }
 }
 
 // Validation constants
@@ -156,15 +208,12 @@ async function translateChunkWithRetry(chunk: string, targetLanguage: string, is
 
 async function translateTextChunk(text: string, targetLanguage: string): Promise<string> {
     try {
-        const model = getModel();
-        const prompt = `You are a professional translator. Translate the following text into ${targetLanguage}. 
+        const prompt = `You are a professional translator. Translate the following text into ${targetLanguage}.
         Return ONLY the translated text. Do NOT add quotes, backticks, or explanations.
 
         Text: ${text}`;
 
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        let resultText = response.text().trim();
+        let resultText = (await callAI(prompt)).trim();
         resultText = resultText.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
         return resultText || text;
     } catch (error) {
@@ -192,10 +241,7 @@ export async function translateObject(obj: any, targetLanguage: string): Promise
     ${JSON.stringify(obj, null, 2)}
     `;
 
-        const model = getModel();
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        let text = response.text().trim();
+        let text = (await callAI(prompt)).trim();
 
         // Clean up potential markdown code blocks
         if (text.startsWith("```json")) {
@@ -352,10 +398,7 @@ async function translateHtmlChunk(html: string, targetLanguage: string): Promise
         HTML content:
         ${html}`;
 
-        const model = getModel();
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        let text = response.text().trim();
+        let text = (await callAI(prompt)).trim();
 
         text = text.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
 

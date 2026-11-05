@@ -83,7 +83,8 @@ Run `npm audit` regularly. Key security dependencies:
 - `isomorphic-dompurify` — HTML sanitization
 - `rate-limiter-flexible` — rate limiting
 - `zod` — input validation schemas
-- `helmet` — HTTP security headers
+
+HTTP security headers (HSTS, CSP, X-Frame-Options, etc.) are configured directly in `next.config.ts`.
 
 ## Known Limitations
 

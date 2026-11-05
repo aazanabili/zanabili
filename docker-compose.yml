@@ -39,13 +39,10 @@ services:
       - NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL:-http://localhost}
       # Email (Resend)
       - RESEND_API_KEY=${RESEND_API_KEY:-}
-      # Email (optional SMTP legacy)
-      - SMTP_HOST=${SMTP_HOST:-}
-      - SMTP_PORT=${SMTP_PORT:-587}
-      - SMTP_USER=${SMTP_USER:-}
-      - SMTP_PASS=${SMTP_PASS:-}
-      # AI Translation (optional)
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      # AI Translation (optional) - OpenCode Go or any OpenAI-compatible provider
+      - AI_PROVIDER_URL=${AI_PROVIDER_URL:-}
+      - AI_MODEL=${AI_MODEL:-}
+      - AI_API_KEY=${AI_API_KEY:-}
     volumes:
       # Persistent media uploads - bind mount so you can access files directly
       - ./uploads:/app/uploads
@@ -54,10 +51,35 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # ---- One-shot keyfile generator ----
+  # Replica sets with auth require a keyfile. Generated once into a named
+  # volume (random per deployment, never committed anywhere).
+  mongodb-key-init:
+    image: mongo:7
+    container_name: portfolio-mongodb-key-init
+    volumes:
+      - mongodb_secrets:/etc/mongo
+    restart: "no"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        if [ ! -s /etc/mongo/keyfile ]; then
+          umask 077
+          head -c 756 /dev/urandom | base64 > /etc/mongo/keyfile
+          chmod 400 /etc/mongo/keyfile
+          chown 999:999 /etc/mongo/keyfile
+          echo "keyfile generated"
+        else
+          echo "keyfile already exists"
+        fi
+
   # ---- MongoDB Database ----
+  # Runs as a single-node replica set (rs0) so MongoDB transactions work —
+  # backup restore uses a transaction for atomicity and fails on standalone.
   mongodb:
     image: mongo:7
     container_name: portfolio-mongodb
+    command: ["--replSet", "rs0", "--bind_ip_all", "--keyFile", "/etc/mongo/keyfile"]
     ports:
       - "127.0.0.1:27017:27017"
     environment:
@@ -66,6 +88,11 @@ services:
     volumes:
       # Persistent database storage
       - mongodb_data:/data/db
+      # Replica-set keyfile (read-only)
+      - mongodb_secrets:/etc/mongo:ro
+    depends_on:
+      mongodb-key-init:
+        condition: service_completed_successfully
     healthcheck:
       test: echo 'db.runCommand("ping").ok' | mongosh --quiet
       interval: 10s
@@ -74,6 +101,29 @@ services:
       start_period: 20s
     restart: unless-stopped
 
+  # ---- One-shot replica set initializer ----
+  # Idempotent: initiates rs0 on first boot, no-op afterwards.
+  mongodb-rs-init:
+    image: mongo:7
+    container_name: portfolio-mongodb-rs-init
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      MONGO_USERNAME: ${MONGO_USERNAME}
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+    restart: "no"
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        mongosh --host mongodb -u "$$MONGO_USERNAME" -p "$$MONGO_PASSWORD" --authenticationDatabase admin --quiet --eval '
+          try { rs.status(); print("rs0 already initiated"); }
+          catch (e) { rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "mongodb:27017" }] }); print("rs0 initiated"); }
+        '
+
 volumes:
   mongodb_data:
     name: portfolio-mongodb-data
+  mongodb_secrets:
+    name: portfolio-mongodb-secrets
