@@ -4,6 +4,10 @@
  *
  * Everything here works on plain strings only — the resulting values are
  * rendered as React text nodes, so no `dangerouslySetInnerHTML` is needed.
+ *
+ * Robustness contract: these parsers run inside the RSC render path, so they
+ * must never throw and must never silently drop content. Malformed markup
+ * degrades to plain text instead of breaking the page.
  */
 
 const ENTITIES: Record<string, string> = {
@@ -20,12 +24,39 @@ const ENTITIES: Record<string, string> = {
     "&hellip;": "…",
 };
 
+const MAX_CODE_POINT = 0x10ffff;
+
 function decodeEntities(text: string): string {
-    return text.replace(/&[a-z#0-9]+;/gi, (match) => {
+    return text.replace(/&(?:#[0-9]+|#[xX][0-9a-f]+|[a-z][a-z0-9]*);/gi, (match) => {
         const key = match.toLowerCase();
         if (ENTITIES[key]) return ENTITIES[key];
+
         const numeric = /^&#(\d+);$/.exec(key);
-        if (numeric) return String.fromCodePoint(Number(numeric[1]));
+        if (numeric) {
+            const codePoint = Number(numeric[1]);
+            if (!Number.isInteger(codePoint) || codePoint < 0 || codePoint > MAX_CODE_POINT) {
+                return match;
+            }
+            try {
+                return String.fromCodePoint(codePoint);
+            } catch {
+                return match;
+            }
+        }
+
+        const hex = /^&#x([0-9a-f]+);$/.exec(key);
+        if (hex) {
+            const codePoint = parseInt(hex[1], 16);
+            if (!Number.isInteger(codePoint) || codePoint < 0 || codePoint > MAX_CODE_POINT) {
+                return match;
+            }
+            try {
+                return String.fromCodePoint(codePoint);
+            } catch {
+                return match;
+            }
+        }
+
         return match;
     });
 }
@@ -42,6 +73,8 @@ export function stripEmoji(text: string): string {
 export function htmlToText(html: string): string {
     const flattened = decodeEntities(
         html
+            // Script/style bodies are code, not copy — drop them entirely.
+            .replace(/<(script|style)\b[^>]*>[\s\S]*?(?:<\/\1>|$)/gi, "")
             .replace(/<br\s*\/?>/gi, "\n")
             .replace(/<\/(p|div|li|ul|ol|h[1-6]|tr)>/gi, "\n")
             .replace(/<[^>]*>/g, "")
@@ -78,6 +111,11 @@ function extractListItems(html: string): string[] {
     return items;
 }
 
+/** The content of a list item without its own <li> wrapper. */
+function innerOfItem(item: string): string {
+    return item.replace(/^<li\b[^>]*>/i, "").replace(/<\/li>$/i, "");
+}
+
 /* ── Hero bio ─────────────────────────────────────────────────────────────── */
 
 export interface Bio {
@@ -106,10 +144,19 @@ export function parseBio(html: string): Bio {
 
 /* ── Story paragraphs ─────────────────────────────────────────────────────── */
 
+/**
+ * Paragraphs of a rich-text field. Plain prose (the i18n fallback strings) is
+ * kept as a single paragraph instead of being dropped.
+ */
 export function parseParagraphs(html: string): string[] {
-    return [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+    const blocks = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
         .map((match) => htmlToText(match[1]).trim())
         .filter(Boolean);
+
+    if (blocks.length) return blocks;
+
+    const text = htmlToText(html).trim();
+    return text ? [text] : [];
 }
 
 /* ── Timeline (CV) ────────────────────────────────────────────────────────── */
@@ -128,7 +175,7 @@ export interface TimelineGroup {
 
 function parseTimelineEntry(item: string): TimelineEntry {
     const firstBlock = /<p[^>]*>([\s\S]*?)<\/p>/i.exec(item);
-    const inner = firstBlock ? firstBlock[1] : item;
+    const inner = firstBlock ? firstBlock[1] : innerOfItem(item);
 
     const firstStrong = /<strong[^>]*>([\s\S]*?)<\/strong>/i.exec(inner);
     let date: string | undefined;
@@ -146,8 +193,9 @@ function parseTimelineEntry(item: string): TimelineEntry {
         .replace(/^[\s|—–\-:•·]+/, "")
         .trim();
 
-    const rest = item.replace(firstBlock ? firstBlock[0] : "", "");
-    const details = extractListItems(rest)
+    // Nested <li> elements are the entry details — the item itself must never
+    // be re-read as its own description.
+    const details = extractListItems(innerOfItem(item))
         .map((detail) => htmlToText(detail).trim())
         .filter(Boolean);
 
@@ -159,14 +207,24 @@ function parseTimelineEntry(item: string): TimelineEntry {
 }
 
 /**
- * The CV field is authored as `---` separated groups, each introduced by a
- * bold heading and followed by a list of dated entries.
+ * Group separators: an `<hr>` element, a paragraph holding only dashes, or a
+ * bare dashed line — the CV field uses all three notations.
+ */
+const GROUP_SEPARATOR_RE = /<hr\b[^>]*>|<p[^>]*>\s*-{3,}\s*<\/p>|^[ \t]*-{3,}[ \t]*$/gim;
+
+/** A group heading is a bold line at the very start of a group. */
+const GROUP_HEADING_RE = /^\s*<(?:p|h[1-6])[^>]*>\s*<strong[^>]*>([\s\S]*?)<\/strong>\s*<\/(?:p|h[1-6])>/i;
+
+/**
+ * The CV field is authored as separator-delimited groups, each introduced by a
+ * bold heading and followed by a list of dated entries. Plain prose (the i18n
+ * fallback) degrades to a single group so the section never disappears.
  */
 export function parseTimeline(html: string): TimelineGroup[] {
     const groups: TimelineGroup[] = [];
 
-    for (const chunk of html.split(/<hr\b[^>]*>/i)) {
-        const headingMatch = /<p[^>]*>\s*<strong[^>]*>([\s\S]*?)<\/strong>\s*<\/p>/i.exec(chunk);
+    for (const chunk of html.split(GROUP_SEPARATOR_RE)) {
+        const headingMatch = GROUP_HEADING_RE.exec(chunk);
         const heading = headingMatch ? stripEmoji(htmlToText(headingMatch[1])) : "";
         const body = headingMatch ? chunk.replace(headingMatch[0], "") : chunk;
 
@@ -177,7 +235,10 @@ export function parseTimeline(html: string): TimelineGroup[] {
         if (heading || entries.length) groups.push({ heading, entries });
     }
 
-    return groups;
+    if (groups.length) return groups;
+
+    const text = stripEmoji(htmlToText(html)).trim();
+    return text ? [{ heading: "", entries: [{ title: text }] }] : [];
 }
 
 /* ── Expertise list ───────────────────────────────────────────────────────── */
@@ -187,12 +248,15 @@ export interface ExpertiseItem {
     description: string;
 }
 
-/** A list where every item starts with a bold label followed by its text. */
+/**
+ * A list where every item starts with a bold label followed by its text.
+ * Plain prose (the i18n fallback) degrades to a single item.
+ */
 export function parseLabeledList(html: string): ExpertiseItem[] {
-    return extractListItems(html)
+    const items = extractListItems(html)
         .map((item) => {
             const firstBlock = /<p[^>]*>([\s\S]*?)<\/p>/i.exec(item);
-            const inner = firstBlock ? firstBlock[1] : item;
+            const inner = firstBlock ? firstBlock[1] : innerOfItem(item);
             const strong = /<strong[^>]*>([\s\S]*?)<\/strong>/i.exec(inner);
 
             if (!strong) {
@@ -205,4 +269,9 @@ export function parseLabeledList(html: string): ExpertiseItem[] {
             return { label, description };
         })
         .filter((entry) => entry.label.length > 0);
+
+    if (items.length) return items;
+
+    const text = stripEmoji(htmlToText(html)).trim();
+    return text ? [{ label: text, description: "" }] : [];
 }
