@@ -26,7 +26,7 @@
   --color-secondary-foreground: var(--ink);
   --color-muted: var(--surface);
   --color-muted-foreground: var(--ink-muted);
-  --color-accent-foreground: var(--accent);
+  --color-accent-foreground: #ffffff;
   --color-destructive: #dc2626;
   --color-border: var(--line);
   --color-input: var(--line);
