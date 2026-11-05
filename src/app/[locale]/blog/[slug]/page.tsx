@@ -1,12 +1,18 @@
-import { getPostBySlug } from "@/backend/actions/blog";
+import { getPostBySlug, getPosts } from "@/backend/actions/blog";
 import { Button } from "@/frontend/components/ui/button";
-import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, MessageCircle, ArrowRight } from "lucide-react";
+import { Link } from "@/localization/navigation";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, MessageCircle, User } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
 import { Footer } from "@/frontend/components/Footer";
 import { ImageZoomWrapper } from "@/frontend/components/ui/ImageZoomWrapper";
+import { SectionHeader } from "@/frontend/components/ui/SectionHeader";
+import { Reveal } from "@/frontend/components/motion/Reveal";
+import { BlogCard } from "@/frontend/components/blog/BlogCard";
+import { sanitize } from "@/frontend/lib/sanitize";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://my.zanabili.dev';
 
@@ -18,6 +24,10 @@ function estimateReadingTime(html: string): number {
     const text = html.replace(/<[^>]+>/g, '');
     const words = text.trim().split(/\s+/).length;
     return Math.max(1, Math.ceil(words / 200));
+}
+
+function isLocalSrc(src: string): boolean {
+    return src.startsWith("/");
 }
 
 const backLabel: Record<string, string> = { en: "Back to Blog", ar: "العودة للمدونة", de: "Zurück zum Blog" };
@@ -94,8 +104,8 @@ export default async function BlogPostPage({ params }: Props) {
     const lang = locale as 'en' | 'ar' | 'de';
     const title = post.title[lang] || post.title.en;
     const content = post.content[lang] || post.content.en;
-    const isRtl = locale === 'ar';
     const readingTime = estimateReadingTime(content);
+    const t = await getTranslations({ locale, namespace: "BlogPage" });
 
     // JSON-LD: BlogPosting schema
     const jsonLd = {
@@ -151,8 +161,21 @@ export default async function BlogPostPage({ params }: Props) {
         ],
     };
 
+    // Related posts: other published articles, preferring shared tags.
+    const allPosts = await getPosts({ publishedOnly: true, limit: 50 });
+    const currentTags = post.tags || [];
+    const related = (allPosts || [])
+        .filter((p: any) => p.slug !== slug)
+        .map((p: any) => ({
+            post: p,
+            score: (p.tags || []).filter((tag: string) => currentTags.includes(tag)).length,
+        }))
+        .sort((a: any, b: any) => b.score - a.score)
+        .slice(0, 3)
+        .map((entry: any) => entry.post);
+
     return (
-        <div className="flex min-h-screen flex-col">
+        <main className="flex min-h-screen flex-col">
             <NavbarContainer />
             <script
                 type="application/ld+json"
@@ -162,79 +185,97 @@ export default async function BlogPostPage({ params }: Props) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
             />
-            <article className="container mx-auto py-12 px-2 md:px-4 max-w-[98vw]" dir={isRtl ? 'rtl' : 'ltr'}>
-                <div className="mb-8">
-                    <Link href={`/${locale}/blog`}>
-                        <Button variant="ghost" className="gap-2 pl-0">
-                            <ArrowLeft className="w-4 h-4" />
-                            {backLabel[locale] || backLabel.en}
-                        </Button>
-                    </Link>
-                </div>
 
-                <ImageZoomWrapper>
-                    <div className={`space-y-6 text-center mb-12`}>
-                        {/* Meta row: date + reading time */}
-                        <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground flex-wrap">
-                            <span className="flex items-center gap-1.5">
-                                <Calendar className="w-4 h-4" />
-                                {new Date(post.createdAt).toLocaleDateString(locale)}
-                            </span>
-                            <span className="w-1 h-1 rounded-full bg-muted-foreground/50" />
-                            <span className="flex items-center gap-1.5">
-                                <Clock className="w-4 h-4" />
-                                {(readTimeLabel[locale] || readTimeLabel.en)(readingTime)}
-                            </span>
-                        </div>
-                        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">{title}</h1>
-                        {post.tags && post.tags.length > 0 && (
-                            <div className="flex justify-center gap-2 pt-2 flex-wrap">
-                                {post.tags.map((tag: string) => (
-                                    <span key={tag} className="px-2 py-1 bg-secondary rounded text-xs font-medium">
-                                        #{tag}
-                                    </span>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-
-                    {post.coverImage && (
-                        <div className="mb-12 rounded-xl overflow-hidden shadow-md w-full">
-                            <img
-                                src={post.coverImage}
-                                alt={title}
-                                className="w-full max-h-[250px] object-cover"
-                            />
-                        </div>
-                    )}
-
-                    <div
-                        className={`prose dark:prose-invert max-w-none w-full mx-auto ${isRtl ? 'rtl text-right' : ''}`}
-                        dangerouslySetInnerHTML={{ __html: content }}
-                    />
-                </ImageZoomWrapper>
-
-                {/* End-of-article CTA */}
-                <div className="mt-16 mb-8 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 via-card/80 to-secondary/5 p-8 md:p-12 text-center relative overflow-hidden">
-                    <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-primary/10 blur-3xl" />
-                    <MessageCircle className="w-10 h-10 text-primary mx-auto mb-4 relative" />
-                    <h2 className="text-2xl md:text-3xl font-black text-foreground mb-3 relative">
-                        {ctaHeading[locale] || ctaHeading.en}
-                    </h2>
-                    <p className="text-muted-foreground mb-6 max-w-lg mx-auto relative">
-                        {ctaSub[locale] || ctaSub.en}
-                    </p>
+            <article className="w-full pt-10 pb-16 md:pt-16 md:pb-24">
+                <div className="container mx-auto px-4">
                     <Link
-                        href={`/${locale}/#contact`}
-                        id="blog-post-cta-contact"
-                        className="group relative inline-flex items-center gap-2 bg-primary text-black font-bold px-8 py-3.5 rounded-full shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-105 active:scale-95 transition-all duration-300"
+                        href="/blog"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
                     >
-                        {ctaBtn[locale] || ctaBtn.en}
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        <ArrowLeft className="size-4 rtl:rotate-180" />
+                        {backLabel[locale] || backLabel.en}
                     </Link>
+
+                    {/* ── Header ── */}
+                    <header className="mx-auto mt-8 max-w-[42rem]">
+                        <div className="flex flex-wrap items-center gap-3 text-sm text-ink-muted">
+                            <span>{new Date(post.createdAt).toLocaleDateString(locale)}</span>
+                            <span aria-hidden="true" className="text-line">•</span>
+                            <span>{(readTimeLabel[locale] || readTimeLabel.en)(readingTime)}</span>
+                        </div>
+
+                        <h1 className="mt-4 text-[clamp(2.25rem,5vw,3.5rem)] font-bold tracking-[-0.02em] text-ink leading-[1.1]">
+                            {title}
+                        </h1>
+
+                        {post.author ? (
+                            <div className="mt-5 flex items-center gap-2 text-sm text-ink-muted">
+                                <User className="size-4" />
+                                <span>{post.author}</span>
+                            </div>
+                        ) : null}
+                    </header>
+
+                    <ImageZoomWrapper>
+                        {post.coverImage ? (
+                            <div className="relative mx-auto mt-10 aspect-[16/9] w-full max-w-[56rem] overflow-hidden rounded-[20px] bg-surface">
+                                <Image
+                                    src={post.coverImage}
+                                    alt={title}
+                                    fill
+                                    priority
+                                    sizes="(max-width: 1024px) 100vw, 896px"
+                                    unoptimized={!isLocalSrc(post.coverImage)}
+                                    className="object-cover"
+                                />
+                            </div>
+                        ) : null}
+
+                        <div
+                            className="prose prose-lg dark:prose-invert prose-headings:text-ink prose-p:text-ink-muted prose-a:text-accent mx-auto mt-12 max-w-[42rem]"
+                            dangerouslySetInnerHTML={{ __html: sanitize(content) }}
+                        />
+                    </ImageZoomWrapper>
+
+                    {/* ── End-of-article CTA ── */}
+                    <div className="mx-auto mt-16 max-w-[42rem] rounded-card bg-surface p-8 text-center md:p-12">
+                        <MessageCircle className="mx-auto size-8 text-accent" />
+                        <h2 className="mt-4 text-2xl font-semibold text-ink md:text-3xl">
+                            {ctaHeading[locale] || ctaHeading.en}
+                        </h2>
+                        <p className="mx-auto mt-3 max-w-lg text-ink-muted">
+                            {ctaSub[locale] || ctaSub.en}
+                        </p>
+                        <Button asChild className="mt-8">
+                            <Link href="/#contact" id="blog-post-cta-contact">
+                                {ctaBtn[locale] || ctaBtn.en}
+                                <ArrowRight className="size-4 rtl:rotate-180" />
+                            </Link>
+                        </Button>
+                    </div>
                 </div>
             </article>
+
+            {/* ── Related posts ── */}
+            {related.length > 0 ? (
+                <section className="border-t border-line pt-12 mt-16">
+                    <div className="container mx-auto px-4">
+                        <Reveal>
+                            <SectionHeader eyebrow={t("eyebrow")} title={t("relatedPosts")} />
+                        </Reveal>
+
+                        <div className="mt-10 grid gap-8 md:grid-cols-3">
+                            {related.map((p: any, index: number) => (
+                                <Reveal key={p._id} delay={(index % 3) * 0.08} className="h-full">
+                                    <BlogCard post={p} locale={locale} />
+                                </Reveal>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            ) : null}
+
             <Footer />
-        </div>
+        </main>
     );
 }

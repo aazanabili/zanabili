@@ -1,9 +1,9 @@
 import { getPosts } from "@/backend/actions/blog";
 import { BlogList } from "@/frontend/components/blog/BlogList";
-import { Button } from "@/frontend/components/ui/button";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { NavbarContainer } from "@/frontend/components/NavbarContainer";
+import { Footer } from "@/frontend/components/Footer";
+import { SectionHeader } from "@/frontend/components/ui/SectionHeader";
+import { getTranslations } from "next-intl/server";
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
     // Safely handle params
@@ -12,24 +12,27 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
     const posts = await getPosts({ publishedOnly: true, limit: 100 }); // Increase limit for client-side search
 
-    return (
-        <div className="flex min-h-screen flex-col">
-            <NavbarContainer />
-            <div className="container mx-auto py-12 px-4">
-                <div className="flex items-center gap-4 mb-8">
-                    <Link href={`/${currentLocale}`}>
-                        <Button variant="ghost" size="icon">
-                            <ArrowLeft className="w-5 h-5" />
-                        </Button>
-                    </Link>
-                    <div>
-                        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">Blog</h1>
-                        <p className="text-foreground/70 mt-2 text-lg">Latest updates and articles.</p>
-                    </div>
-                </div>
+    const t = await getTranslations({ locale: currentLocale, namespace: "BlogPage" });
 
-                <BlogList posts={posts} locale={currentLocale} />
-            </div>
-        </div>
+    return (
+        <main className="flex min-h-screen flex-col">
+            <NavbarContainer />
+
+            {/* ── Hero ── */}
+            <section className="w-full pt-16 pb-10 md:pt-24 md:pb-14">
+                <div className="container mx-auto px-4">
+                    <SectionHeader eyebrow={t("eyebrow")} title={t("title")} sub={t("description")} />
+                </div>
+            </section>
+
+            {/* ── Posts ── */}
+            <section className="w-full pb-20 md:pb-28">
+                <div className="container mx-auto px-4">
+                    <BlogList posts={posts} locale={currentLocale} />
+                </div>
+            </section>
+
+            <Footer />
+        </main>
     );
 }

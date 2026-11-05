@@ -154,5 +154,14 @@
     "body": "Diese Website speichert wenige Daten in Ihrem Browser: Ihre Designwahl, Ihre Sprache und den Hinweis, dass Sie diesen Hinweis geschlossen haben. Es gibt keine Werbung, keine Analyse und keinerlei Tracking.",
     "accept": "Akzeptieren",
     "decline": "Ablehnen"
+  },
+  "BlogPage": {
+    "eyebrow": "Writing",
+    "title": "Notizen zum Softwarebau",
+    "description": "Praxisnahe Texte über Architektur, Performance und wartbare Produkte.",
+    "relatedPosts": "Ähnliche Beiträge",
+    "searchPlaceholder": "Artikel durchsuchen",
+    "noResults": "Keine Artikel entsprechen Ihrer Suche.",
+    "noPosts": "Noch keine Artikel veröffentlicht."
   }
 }

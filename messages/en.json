@@ -154,5 +154,14 @@
     "body": "This site stores a small amount of data in your browser: your theme choice, your language, and a note that you dismissed this notice. There is no advertising, analytics, or tracking of any kind.",
     "accept": "Accept",
     "decline": "Decline"
+  },
+  "BlogPage": {
+    "eyebrow": "Writing",
+    "title": "Notes on building software",
+    "description": "Practical writing about architecture, performance, and maintainable products.",
+    "relatedPosts": "Related posts",
+    "searchPlaceholder": "Search articles",
+    "noResults": "No articles match your search.",
+    "noPosts": "No articles published yet."
   }
 }
