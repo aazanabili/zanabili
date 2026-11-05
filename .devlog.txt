@@ -1,0 +1,28 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   ▲ Next.js 16.0.10 (Turbopack)
+   - Local:         http://localhost:3122
+   - Network:       http://10.255.255.254:3122
+   - Environments: .env
+   - Experiments (use with caution):
+     · serverActions
+
+ ✓ Starting...
+ ✓ Ready in 11.7s
+ ○ Compiling /[locale]/projects ...
+ ⨯ MongooseServerSelectionError: getaddrinfo ENOTFOUND mongodb
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: [TopologyDescription],
+  code: undefined,
+  digest: '1641055100',
+  [cause]: [TopologyDescription]
+}
+ ⨯ MongooseServerSelectionError: getaddrinfo ENOTFOUND mongodb
+    at ignore-listed frames {
+  errorLabelSet: Set(0) {},
+  reason: [TopologyDescription],
+  code: undefined,
+  digest: '1641055100',
+  [cause]: [TopologyDescription]
+}
+ GET /projects 500 in 68s (compile: 36.1s, proxy.ts: 586ms, render: 31.0s)

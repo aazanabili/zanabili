@@ -1,4 +1,4 @@
-import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
@@ -8,8 +8,30 @@ import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 import { getSiteConfig } from "@/backend/actions/site-config";
 import { SITE_URL } from "@/localization/urls";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400","500","600","700","800"], display: "swap" });
-const plexAr = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], variable: "--font-plex-ar", weight: ["400","500","600","700"], display: "swap" });
+// Fonts are vendored in src/app/fonts (self-hosted) instead of pulled from
+// Google Fonts at build time: `next/font/google` downloads the woff2 files
+// during `next build`, and Turbopack fails the build whenever Google answers
+// with an extensionless font URL — which it does at random (vercel/next.js#99114).
+// The files below are the exact latin/arabic subsets Google served for this
+// project (Inter 400-800 latin, IBM Plex Sans Arabic 400/500/600/700 arabic).
+const inter = localFont({
+    src: "../fonts/inter-latin-var.woff2",
+    weight: "400 800",
+    style: "normal",
+    variable: "--font-inter",
+    display: "swap",
+});
+
+const plexAr = localFont({
+    src: [
+        { path: "../fonts/ibm-plex-sans-arabic-arabic-400.woff2", weight: "400", style: "normal" },
+        { path: "../fonts/ibm-plex-sans-arabic-arabic-500.woff2", weight: "500", style: "normal" },
+        { path: "../fonts/ibm-plex-sans-arabic-arabic-600.woff2", weight: "600", style: "normal" },
+        { path: "../fonts/ibm-plex-sans-arabic-arabic-700.woff2", weight: "700", style: "normal" },
+    ],
+    variable: "--font-plex-ar",
+    display: "swap",
+});
 
 const OG_LOCALE_MAP: Record<string, string> = {
   en: "en_US",
