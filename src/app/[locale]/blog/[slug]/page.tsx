@@ -172,8 +172,10 @@ export default async function BlogPostPage({ params }: Props) {
         .map((entry: any) => entry.post);
 
     return (
-        <main className="flex min-h-screen flex-col">
+        <>
             <NavbarContainer />
+
+            <main className="flex min-h-screen flex-col">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -272,7 +274,9 @@ export default async function BlogPostPage({ params }: Props) {
                 </section>
             ) : null}
 
+            </main>
+
             <Footer />
-        </main>
+        </>
     );
 }

@@ -36,8 +36,10 @@ export default async function PrivacyPage({
     const thirdItems = ["thirdItem1", "thirdItem2", "thirdItem3"];
 
     return (
-        <main className="flex min-h-screen flex-col bg-transparent" dir={isRtl ? "rtl" : "ltr"}>
+        <>
             <NavbarContainer />
+
+            <main className="flex min-h-screen flex-col bg-transparent" dir={isRtl ? "rtl" : "ltr"}>
 
             <article className="container mx-auto px-4 pt-28 pb-20 md:pt-36 md:pb-28">
                 <div className="mx-auto max-w-[42rem]">
@@ -132,7 +134,9 @@ export default async function PrivacyPage({
                 </div>
             </article>
 
+            </main>
+
             <Footer />
-        </main>
+        </>
     );
 }

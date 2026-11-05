@@ -86,8 +86,10 @@ export default async function ServicesPage({
     const wideServicesGrid = legacyCards.length > 6;
 
     return (
-        <main className="flex min-h-screen flex-col bg-transparent" dir={isRtl ? "rtl" : "ltr"}>
+        <>
             <NavbarContainer />
+
+            <main className="flex min-h-screen flex-col bg-transparent" dir={isRtl ? "rtl" : "ltr"}>
 
             {/* ── Hero ── */}
             <section className="w-full pt-32 pb-20">
@@ -258,7 +260,9 @@ export default async function ServicesPage({
                 </div>
             </section>
 
+            </main>
+
             <Footer />
-        </main>
+        </>
     );
 }

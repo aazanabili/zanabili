@@ -66,8 +66,10 @@ export default async function About({ params }: { params: Promise<{ locale: stri
     const expertiseItems = parseLabeledList(experienceContent);
 
     return (
-        <main className="flex min-h-screen flex-col">
+        <>
             <NavbarContainer />
+
+            <main className="flex min-h-screen flex-col">
 
             {/* ── Hero ── */}
             <section className="relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-24">
@@ -105,7 +107,9 @@ export default async function About({ params }: { params: Promise<{ locale: stri
             {/* ── CTA ── */}
             <AboutCTA />
 
+            </main>
+
             <Footer />
-        </main>
+        </>
     );
 }

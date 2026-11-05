@@ -66,8 +66,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     ];
 
     return (
-        <main className="flex min-h-screen flex-col">
+        <>
             <NavbarContainer />
+
+            <main className="flex min-h-screen flex-col">
 
             {/* ── Hero ── */}
             <section id="about" className="relative flex min-h-[92vh] w-full items-center overflow-hidden">
@@ -108,8 +110,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {/* ── Final CTA + contact ── */}
             <ProjectCTA locale={locale} showContact />
 
+            </main>
+
             <Footer />
             <CookieConsent />
-        </main>
+        </>
     );
 }
