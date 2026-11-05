@@ -20,7 +20,7 @@ import { Textarea } from "@/frontend/components/ui/textarea";
 
 export function ContactForm() {
     const t = useTranslations("Common.actions");
-    const tNav = useTranslations("Navigation");
+    const tForm = useTranslations("Common.form");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -56,28 +56,27 @@ export function ContactForm() {
     }
 
     return (
-        <div className="w-full max-w-md mx-auto p-6 md:p-8 bg-card rounded-2xl border border-border/50 shadow-lg shadow-primary/5 transition-shadow hover:shadow-primary/10">
-            <h2 className="text-3xl font-bold mb-6 text-center">{tNav("contact")}</h2>
+        <div className="w-full">
             {success && (
-                <div className="mb-4 p-3 bg-green-500/10 text-green-500 rounded-md text-sm">
+                <div className="mb-5 rounded-2xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400">
                     {t("messageSent")}
                 </div>
             )}
             {error && (
-                <div className="mb-4 p-3 bg-red-500/10 text-red-500 rounded-md text-sm">
+                <div className="mb-5 rounded-2xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
                     {error}
                 </div>
             )}
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                     <FormField
                         control={form.control}
                         name="name"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Name</FormLabel>
+                                <FormLabel className="text-ink">{tForm("name")}</FormLabel>
                                 <FormControl>
-                                    <Input placeholder="John Doe" {...field} />
+                                    <Input {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -88,9 +87,9 @@ export function ContactForm() {
                         name="email"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Email</FormLabel>
+                                <FormLabel className="text-ink">{tForm("email")}</FormLabel>
                                 <FormControl>
-                                    <Input placeholder="john@example.com" {...field} />
+                                    <Input type="email" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -101,19 +100,15 @@ export function ContactForm() {
                         name="message"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Message</FormLabel>
+                                <FormLabel className="text-ink">{tForm("message")}</FormLabel>
                                 <FormControl>
-                                    <Textarea
-                                        placeholder="Tell me about your project..."
-                                        className="min-h-[120px]"
-                                        {...field}
-                                    />
+                                    <Textarea className="min-h-[140px]" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}
                     />
-                    <Button type="submit" className="w-full" disabled={isSubmitting}>
+                    <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                         {isSubmitting ? t("sending") : t("submit")}
                     </Button>
                 </form>

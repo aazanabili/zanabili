@@ -1,6 +1,7 @@
 import { getSiteConfig } from "@/backend/actions/site-config";
-import { getTranslations, getLocale } from "next-intl/server";
-import { Phone, Clock, MessageCircle } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { Clock, MessageCircle, Phone } from "lucide-react";
+import { Button } from "@/frontend/components/ui/button";
 
 type DayKey =
     | "monday"
@@ -75,7 +76,6 @@ function buildWhatsAppUrl(raw: string): string {
 }
 
 export async function ContactInfoCard() {
-    const locale = await getLocale();
     const t = await getTranslations("ContactInfo");
 
     const config = await getSiteConfig("contact_info");
@@ -91,104 +91,65 @@ export async function ContactInfoCard() {
     const openNow  = isCurrentlyOpen(businessHours);
     const todayKey = getTodayKey();
     const waUrl    = buildWhatsAppUrl(whatsappRaw);
-    const isRtl    = locale === "ar";
 
     return (
-        <div
-            className="w-full max-w-md mx-auto rounded-2xl border border-border/50 bg-card shadow-lg shadow-primary/5 overflow-hidden"
-            dir={isRtl ? "rtl" : "ltr"}
-        >
-            {/* ── Header ── */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-border/40">
-                <div className="flex items-center gap-2 text-foreground">
-                    <Clock className="h-4 w-4 text-primary shrink-0" />
-                    <span className="font-semibold text-sm">{t("businessHours")}</span>
+        <div className="w-full rounded-[28px] border border-line bg-bg p-8">
+            {/* ── Business hours ── */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                    <Clock className="size-5 shrink-0 text-accent" />
+                    <span className="font-medium text-ink">{t("businessHours")}</span>
                 </div>
-                <span
-                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full ring-1 ${
-                        openNow
-                            ? "bg-green-500/12 text-green-400 ring-green-500/30"
-                            : "bg-red-500/12 text-red-400 ring-red-500/30"
-                    }`}
-                >
-                    <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${openNow ? "bg-green-400" : "bg-red-400"}`} />
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-ink-muted">
+                    <span className={`size-2 rounded-full ${openNow ? "bg-emerald-500" : "bg-red-500"}`} />
                     {openNow ? t("openNow") : t("closedNow")}
                 </span>
             </div>
 
-            {/* ── Hours table ── */}
-            <div className="px-5 py-3 space-y-0.5">
+            <div className="mt-6 space-y-2">
                 {DAY_ORDER.map((day) => {
-                    const s       = businessHours[day];
+                    const schedule = businessHours[day];
                     const isToday = day === todayKey;
                     return (
                         <div
                             key={day}
-                            className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm transition-colors ${
-                                isToday
-                                    ? "bg-primary/10 text-foreground font-semibold"
-                                    : "text-muted-foreground"
+                            className={`flex items-center justify-between gap-4 text-sm ${
+                                isToday ? "font-medium text-ink" : "text-ink-muted"
                             }`}
                         >
                             <span className="capitalize">{t(`days.${day}`)}</span>
-                            <span className={isToday ? "text-primary" : ""}>
-                                {s.closed
-                                    ? t("closed")
-                                    : `${s.open} – ${s.close}`}
+                            <span className="tabular-nums">
+                                {schedule.closed ? t("closed") : `${schedule.open} – ${schedule.close}`}
                             </span>
                         </div>
                     );
                 })}
             </div>
 
-            {/* ── Divider ── */}
-            <div className="mx-5 border-t border-border/40" />
-
-            {/* ── Phone → opens WhatsApp ── */}
-            <div className="px-5 py-4">
-                <p className="text-[11px] text-muted-foreground mb-1.5 uppercase tracking-wider font-medium">
-                    {t("phone")} · {t("whatsapp")}
-                </p>
+            {/* ── Phone / WhatsApp ── */}
+            <div className="mt-8 border-t border-line pt-6">
                 <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 hover:text-[#25D366] transition-colors"
+                    className="group flex items-center gap-3 text-ink-muted transition-colors hover:text-accent"
                 >
-                    {/* Icon stack: phone + tiny wa badge */}
-                    <span className="relative shrink-0">
-                        <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#25D366]/12 ring-1 ring-[#25D366]/30 group-hover:bg-[#25D366]/20 transition-colors">
-                            <Phone className="h-4 w-4 text-[#25D366]" />
-                        </span>
-                        {/* tiny whatsapp dot */}
-                        <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#25D366] flex items-center justify-center ring-2 ring-card">
-                            <MessageCircle className="h-2.5 w-2.5 text-white" />
-                        </span>
-                    </span>
-
-                    <span>
-                        <span className="block font-semibold tracking-wide text-base leading-tight">
+                    <Phone className="size-5 shrink-0" />
+                    <span className="flex flex-col">
+                        <span className="font-medium text-ink transition-colors group-hover:text-accent">
                             {phone}
                         </span>
-                        <span className="text-xs text-muted-foreground group-hover:text-[#25D366] transition-colors">
-                            {t("chatOnWhatsApp")}
-                        </span>
+                        <span className="text-xs">{t("chatOnWhatsApp")}</span>
                     </span>
                 </a>
             </div>
 
-            {/* ── WhatsApp CTA button ── */}
-            <div className="px-5 pb-5">
-                <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.98] transition-all duration-150 text-black font-semibold py-3 text-sm shadow-md shadow-[#25D366]/20"
-                >
-                    <MessageCircle className="h-4 w-4" />
+            <Button asChild variant="outline" className="mt-6 w-full">
+                <a href={waUrl} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="size-4" />
                     {t("chatOnWhatsApp")}
                 </a>
-            </div>
+            </Button>
         </div>
     );
 }

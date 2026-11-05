@@ -2,7 +2,22 @@
   "HomePage": {
     "title": "Full Stack Developer",
     "description": "Building modern web applications.",
-    "services": "Services"
+    "services": "Services",
+    "availabilityAvailable": "Available for new projects",
+    "availabilityLimited": "Limited availability",
+    "availabilityBusy": "Currently busy",
+    "yearsExperience": "Years of Experience",
+    "clientSatisfaction": "Client Satisfaction",
+    "portfolio": "Portfolio",
+    "selectedWork": "Selected work",
+    "viewProject": "View project",
+    "toolkit": "Toolkit",
+    "clientStories": "Client stories",
+    "writing": "Writing",
+    "latestPosts": "Latest posts",
+    "allPosts": "All posts",
+    "ctaTitle": "Let's build something great together.",
+    "ctaSub": "Tell me about your project and I'll get back to you within 24 hours."
   },
   "AboutPage": {
     "title": "About Me",
@@ -37,6 +52,11 @@
       "sending": "Sending...",
       "messageSent": "Message sent successfully!",
       "readMore": "Read More"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
     }
   },
   "Footer": {

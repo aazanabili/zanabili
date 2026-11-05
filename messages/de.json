@@ -2,7 +2,22 @@
   "HomePage": {
     "title": "Full-Stack-Entwickler",
     "description": "Erstellung moderner Webanwendungen.",
-    "services": "Dienstleistungen"
+    "services": "Dienstleistungen",
+    "availabilityAvailable": "Verfügbar für neue Projekte",
+    "availabilityLimited": "Begrenzte Verfügbarkeit",
+    "availabilityBusy": "Derzeit beschäftigt",
+    "yearsExperience": "Jahre Erfahrung",
+    "clientSatisfaction": "Kundenzufriedenheit",
+    "portfolio": "Portfolio",
+    "selectedWork": "Ausgewählte Arbeiten",
+    "viewProject": "Projekt ansehen",
+    "toolkit": "Werkzeuge",
+    "clientStories": "Kundenstimmen",
+    "writing": "Writing",
+    "latestPosts": "Neueste Beiträge",
+    "allPosts": "Alle Beiträge",
+    "ctaTitle": "Lassen Sie uns gemeinsam etwas Großartiges bauen.",
+    "ctaSub": "Erzählen Sie mir von Ihrem Projekt — ich antworte innerhalb von 24 Stunden."
   },
   "AboutPage": {
     "title": "Über Mich",
@@ -37,6 +52,11 @@
       "sending": "Senden...",
       "messageSent": "Nachricht erfolgreich gesendet!",
       "readMore": "Mehr lesen"
+    },
+    "form": {
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Nachricht"
     }
   },
   "Footer": {

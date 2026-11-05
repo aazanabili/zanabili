@@ -2,7 +2,22 @@
   "HomePage": {
     "title": "مطور ويب متكامل",
     "description": "بناء تطبيقات ويب حديثة.",
-    "services": "خدمات"
+    "services": "خدمات",
+    "availabilityAvailable": "متاح لمشاريع جديدة",
+    "availabilityLimited": "توفر محدود",
+    "availabilityBusy": "مشغول حالياً",
+    "yearsExperience": "سنوات خبرة",
+    "clientSatisfaction": "رضا العملاء",
+    "portfolio": "معرض الأعمال",
+    "selectedWork": "أعمال مختارة",
+    "viewProject": "عرض المشروع",
+    "toolkit": "الأدوات",
+    "clientStories": "آراء العملاء",
+    "writing": "كتابات",
+    "latestPosts": "أحدث المقالات",
+    "allPosts": "كل المقالات",
+    "ctaTitle": "لنبني شيئاً رائعاً معاً.",
+    "ctaSub": "أخبرني عن مشروعك وسأرد عليك خلال 24 ساعة."
   },
   "AboutPage": {
     "title": "نبذة عني",
@@ -37,6 +52,11 @@
       "sending": "إرسال...",
       "messageSent": "تم إرسال الرسالة بنجاح!",
       "readMore": "اقرأ المزيد"
+    },
+    "form": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "الرسالة"
     }
   },
   "Footer": {
