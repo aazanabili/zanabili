@@ -27,7 +27,8 @@ services:
       dockerfile: Dockerfile
     container_name: portfolio-app
     ports:
-      - "${APP_PORT:-3004}:80"
+      # Localhost only. Public traffic must enter through nginx on zanabili.dev.
+      - "127.0.0.1:${APP_PORT:-3004}:80"
     environment:
       # Database: uses the 'mongodb' service name as hostname (Docker internal DNS)
       - MONGODB_URI=mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongodb:27017/portfolio?authSource=admin

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cairo } from "next/font/google";
+import { preload } from "react-dom";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
@@ -9,12 +9,6 @@ import { DynamicThreeBackground } from "@/frontend/components/3d/DynamicThreeBac
 import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 
 import { getSiteConfig } from "@/backend/actions/site-config";
-
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  variable: "--font-cairo",
-  weight: ["300", "400", "700", "900"],
-});
 
 const OG_LOCALE_MAP: Record<string, string> = {
   en: "en_US",
@@ -86,6 +80,19 @@ export default async function RootLayout({
 
   const isRtl = locale === 'ar';
 
+  preload("/fonts/cairo-latin.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+  if (isRtl) {
+    preload("/fonts/cairo-arabic.woff2", {
+      as: "font",
+      type: "font/woff2",
+      crossOrigin: "anonymous",
+    });
+  }
+
   // JSON-LD Schema
   const jsonLd = {
     "@context": "https://schema.org",
@@ -102,9 +109,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} suppressHydrationWarning>
-      <body
-        className={`${cairo.variable} antialiased min-h-screen bg-background text-foreground font-sans`}
-      >
+      <body className="antialiased min-h-screen bg-background text-foreground font-sans">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
