@@ -3,8 +3,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
 import "@/app/globals.css";
-// import { GlobalBackground } from "@/frontend/components/GlobalBackground"; // Replaced by ThreeBackground
-import { DynamicThreeBackground } from "@/frontend/components/3d/DynamicThreeBackground";
 import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 
 import { getSiteConfig } from "@/backend/actions/site-config";
@@ -108,8 +106,6 @@ export default async function RootLayout({
             enableSystem={false}
             disableTransitionOnChange
           >
-            <DynamicThreeBackground />
-            {/* <GlobalBackground />  Removed old background */}
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
