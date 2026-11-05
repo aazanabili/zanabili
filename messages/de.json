@@ -129,7 +129,7 @@
     "thirdItem1": "MongoDB — die Datenbank-Software, in der die Inhalte der Website und die über das Kontaktformular gesendeten Nachrichten gespeichert sind. Sie läuft selbst gehostet auf dem Server dieser Website, im Docker-Compose-Stack des Projekts, und ist kein externer Dienst.",
     "thirdItem2": "Resend — der E-Mail-Dienst, der die Benachrichtigung beim Absenden des Kontaktformulars zustellt (nur wenn der Betreiber ihn eingerichtet hat).",
     "thirdItem3": "YouTube — die Redaktion für Beiträge und Projekte kann YouTube-Videos einbetten. Ist ein Video eingebettet, geht die Anfrage an YouTube, das eigene Cookies und Bedingungen anwenden kann.",
-    "thirdNote": "Schriften und der 3D-Hintergrund gehören zu den Dateien dieser Website und werden von diesem Server ausgeliefert, nicht von einem fremden CDN.",
+    "thirdNote": "Schriften gehören zu den Dateien dieser Website und werden von diesem Server ausgeliefert, nicht von einem fremden CDN.",
     "contactTitle": "Kontakt",
     "contactBody": "Wenn etwas auf dieser Seite unklar ist oder Sie eine Ihrer Nachrichten entfernen lassen möchten, melden Sie sich gern.",
     "contactNote": "Sie können auch die Links zu E-Mail, GitHub und LinkedIn in der Fußzeile jeder Seite nutzen.",

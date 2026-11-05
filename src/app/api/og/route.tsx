@@ -159,7 +159,7 @@ export async function GET(request: NextRequest) {
                             Senior Full Stack Engineer
                         </span>
                         <span style={{ color: mutedColor, fontSize: 15 }}>
-                            my.zanabili.dev
+                            Zanabili.dev
                         </span>
                     </div>
                 </div>

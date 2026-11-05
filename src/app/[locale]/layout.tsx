@@ -6,6 +6,7 @@ import "@/app/globals.css";
 import { ScrollToTop } from "@/frontend/components/ScrollToTop";
 
 import { getSiteConfig } from "@/backend/actions/site-config";
+import { SITE_URL } from "@/localization/urls";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400","500","600","700","800"], display: "swap" });
 const plexAr = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], variable: "--font-plex-ar", weight: ["400","500","600","700"], display: "swap" });
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const config = await getSiteConfig("global");
   const favicon = config?.content?.favicon || "/favicon.ico";
   const ogImageUrl = config?.content?.ogImage
-    || `https://my.zanabili.dev/api/og?title=Zanabili.dev&subtitle=Senior+Full+Stack+Engineer&type=default`;
+    || `${SITE_URL}/api/og?title=Zanabili.dev&subtitle=Senior+Full+Stack+Engineer&type=default`;
 
   const ogLocale = OG_LOCALE_MAP[locale] || "en_US";
   const alternateLocales = Object.entries(OG_LOCALE_MAP)
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     .map(([, value]) => value);
 
   return {
-    metadataBase: new URL("https://my.zanabili.dev"),
+    metadataBase: new URL(SITE_URL),
     title: {
       template: '%s | Zanabili.dev',
       default: 'Zanabili.dev - Senior Full Stack Engineer',
@@ -85,7 +86,7 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Zanabili",
-    "url": "https://my.zanabili.dev",
+    "url": SITE_URL,
     "sameAs": [
       "https://github.com/zanabili",
       "https://linkedin.com/in/zanabili"

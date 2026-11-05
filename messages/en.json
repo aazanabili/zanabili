@@ -129,7 +129,7 @@
     "thirdItem1": "MongoDB — the database software that stores this site's content and the messages sent through the contact form. It is self-hosted on this site's own server, inside the project's own Docker Compose stack, so it is not an outside service.",
     "thirdItem2": "Resend — the email service that delivers the notification when the contact form is used (only when the site owner has configured it).",
     "thirdItem3": "YouTube — the article and project editors can embed YouTube videos. Where one is embedded, the request goes to YouTube, which may apply its own cookies and terms.",
-    "thirdNote": "Fonts and the 3D background are part of this site's own files and are served from this server, not from a third-party CDN.",
+    "thirdNote": "Fonts are part of this site's own files and are served from this server, not from a third-party CDN.",
     "contactTitle": "Contact",
     "contactBody": "If anything on this page is unclear, or you would like a message of yours removed, get in touch.",
     "contactNote": "You can also use the email, GitHub, and LinkedIn links in the footer of every page.",

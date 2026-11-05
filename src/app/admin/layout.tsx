@@ -2,6 +2,7 @@ import "@/app/globals.css";
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/frontend/components/theme-provider";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "@/localization/urls";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -16,7 +17,7 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://my.zanabili.dev"),
+    metadataBase: new URL(SITE_URL),
     title: "Portfolio Admin",
     robots: {
         index: false,
