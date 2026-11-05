@@ -39,6 +39,14 @@
       "readMore": "Mehr lesen"
     }
   },
+  "Footer": {
+    "tagline": "Moderne Webanwendungen mit modernster Technologie.",
+    "navigation": "Navigation",
+    "connect": "Kontakt",
+    "email": "E-Mail",
+    "privacy": "Datenschutz",
+    "rightsReserved": "Alle Rechte vorbehalten."
+  },
   "ContactInfo": {
     "phone": "Telefon",
     "whatsapp": "WhatsApp",

@@ -5,6 +5,7 @@ import { Link, usePathname } from "@/localization/navigation";
 import { useTranslations } from "next-intl";
 import { LocaleSwitcher } from "@/frontend/components/LocaleSwitcher";
 import { ThemeToggle } from "@/frontend/components/ThemeToggle";
+import { Button } from "@/frontend/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
@@ -19,7 +20,7 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
         { label: t("skills"), href: "/#skills" },
         { label: t("services"), href: "/services" },
         { label: t("projects"), href: "/projects" },
-        { label: "Blog", href: "/blog" },
+        { label: t("blog"), href: "/blog" },
     ];
 
     const isActive = (href: string) => {
@@ -32,66 +33,54 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
         <motion.nav
             initial={{ y: -100 }}
             animate={{ y: 0 }}
-            className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/80"
+            className="sticky top-0 z-50 w-full border-b border-line bg-white/75 backdrop-blur-xl dark:bg-bg/75"
         >
-            <div className="container mx-auto flex h-16 items-center justify-between px-4">
-                <Link href="/" className="text-xl font-bold font-mono tracking-tighter hover:text-primary transition-colors duration-300 group">
-                    <span className="text-primary group-hover:text-white transition-colors">&lt;</span>
-                    {siteTitle}
-                    <span className="text-primary group-hover:text-white transition-colors"> /&gt;</span>
+            <div className="container mx-auto flex h-16 items-center justify-between gap-4 ps-4 pe-4">
+                <Link href="/" aria-label={siteTitle} className="text-xl leading-none">
+                    <span className="font-extrabold tracking-tight text-ink">Zanabili</span>
+                    <span className="font-medium text-ink-muted">.dev</span>
                 </Link>
 
                 {/* Desktop Nav */}
                 <div className="hidden md:flex items-center gap-8">
-                    <div className="flex gap-8 text-sm font-medium">
+                    <nav className="flex items-center gap-8">
                         {navItems.map((item) => (
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className={`transition-colors duration-300 relative group py-2 ${isActive(item.href)
-                                    ? "text-primary"
-                                    : "text-foreground/70 dark:text-gray-300 hover:text-primary"
-                                    }`}
                                 scroll={true}
+                                className={`text-[0.9375rem] font-medium transition-colors ${isActive(item.href)
+                                    ? "text-ink"
+                                    : "text-ink-muted hover:text-ink"
+                                    }`}
                             >
                                 {item.label}
-                                {isActive(item.href) ? (
-                                    <motion.div
-                                        layoutId="activeTab"
-                                        className="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-primary shadow-[0_0_10px_rgba(0,242,234,0.8)]"
-                                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                                    />
-                                ) : (
-                                    <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-primary/40 transition-all group-hover:w-full"></span>
-                                )}
                             </Link>
                         ))}
-                    </div>
+                    </nav>
 
-
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                         <ThemeToggle />
                         <LocaleSwitcher />
-                        <Link
-                            href="/#contact"
-                            className="bg-primary text-black px-5 py-2 rounded-full font-bold hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-[0_0_15px_rgba(0,242,234,0.5)] hover:shadow-[0_0_25px_rgba(0,242,234,0.8)]"
-                        >
-                            {t("contact")}
-                        </Link>
+                        <Button asChild className="h-9 px-5 text-sm">
+                            <Link href="/#contact">{t("contact")}</Link>
+                        </Button>
                     </div>
                 </div>
 
-                {/* Mobile Menu Toggle */}
-                <div className="flex md:hidden items-center gap-4">
+                {/* Mobile controls */}
+                <div className="flex md:hidden items-center gap-2">
                     <ThemeToggle />
                     <LocaleSwitcher />
-                    <button
-                        className="text-foreground dark:text-white hover:text-primary transition-colors focus:outline-none"
+                    <Button
+                        variant="ghost"
+                        size="icon"
                         onClick={() => setIsOpen(!isOpen)}
                         aria-label="Toggle menu"
+                        aria-expanded={isOpen}
                     >
-                        {isOpen ? <X className="h-8 w-8" /> : <Menu className="h-8 w-8" />}
-                    </button>
+                        {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+                    </Button>
                 </div>
             </div>
 
@@ -102,35 +91,27 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden border-b border-border/40 bg-background/95 backdrop-blur-xl absolute w-full"
+                        className="absolute w-full border-b border-line bg-white backdrop-blur-xl dark:bg-bg md:hidden"
                     >
-                        <div className="container flex flex-col gap-4 p-6">
+                        <div className="container mx-auto flex flex-col gap-2 ps-4 pe-4 pb-8 pt-2">
                             {navItems.map((item) => (
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className={`text-lg font-bold py-3 px-4 rounded-lg transition-all duration-300 flex items-center justify-between ${isActive(item.href)
-                                        ? "text-primary bg-primary/10 border-l-4 border-primary shadow-[inset_4px_0_10px_-5px_var(--primary)]"
-                                        : "text-foreground/80 dark:text-gray-300 hover:bg-white/5 hover:text-primary"
+                                    className={`rounded-full px-4 py-3 text-2xl font-semibold transition-colors ${isActive(item.href)
+                                        ? "text-ink"
+                                        : "text-ink-muted hover:text-ink"
                                         }`}
                                     onClick={() => setIsOpen(false)}
                                 >
                                     {item.label}
-                                    {isActive(item.href) && (
-                                        <motion.div
-                                            layoutId="activeCircle"
-                                            className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(0,242,234,1)]"
-                                        />
-                                    )}
                                 </Link>
                             ))}
-                            <Link
-                                href="/#contact"
-                                className="mt-4 text-center bg-primary text-black px-5 py-3 rounded-full font-bold hover:bg-white transition-all"
-                                onClick={() => setIsOpen(false)}
-                            >
-                                {t("contact")}
-                            </Link>
+                            <Button asChild className="mt-4 h-11 w-full text-base">
+                                <Link href="/#contact" onClick={() => setIsOpen(false)}>
+                                    {t("contact")}
+                                </Link>
+                            </Button>
                         </div>
                     </motion.div>
                 )}

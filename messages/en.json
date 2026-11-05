@@ -39,6 +39,14 @@
       "readMore": "Read More"
     }
   },
+  "Footer": {
+    "tagline": "Building modern web applications with cutting-edge technology.",
+    "navigation": "Navigation",
+    "connect": "Connect",
+    "email": "Email",
+    "privacy": "Privacy",
+    "rightsReserved": "All rights reserved."
+  },
   "ContactInfo": {
     "phone": "Phone",
     "whatsapp": "WhatsApp",

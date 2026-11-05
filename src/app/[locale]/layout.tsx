@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
@@ -105,7 +104,7 @@ export default async function RootLayout({
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark" // Default to dark for neon theme
+            defaultTheme="light"
             enableSystem
             disableTransitionOnChange
           >
@@ -115,7 +114,7 @@ export default async function RootLayout({
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <div className="relative z-10 selection:bg-primary selection:text-black pt-20">
+            <div className="relative z-10 selection:bg-primary selection:text-black">
               {children}
               <ScrollToTop />
             </div>

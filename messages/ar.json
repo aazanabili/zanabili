@@ -39,6 +39,14 @@
       "readMore": "اقرأ المزيد"
     }
   },
+  "Footer": {
+    "tagline": "بناء تطبيقات ويب حديثة بأحدث التقنيات.",
+    "navigation": "التنقل",
+    "connect": "تواصل",
+    "email": "البريد الإلكتروني",
+    "privacy": "الخصوصية",
+    "rightsReserved": "جميع الحقوق محفوظة."
+  },
   "ContactInfo": {
     "phone": "الهاتف",
     "whatsapp": "واتساب",
