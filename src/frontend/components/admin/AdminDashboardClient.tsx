@@ -17,7 +17,6 @@ import { ServicesManager } from "@/frontend/components/admin/services/ServicesMa
 import { ServiceCatalogManager } from "@/frontend/components/admin/services/ServiceCatalogManager";
 import { CatalogMetaForm } from "@/frontend/components/admin/services/CatalogMetaForm";
 import { AboutManager } from "@/frontend/components/admin/about/AboutManager";
-import { getPosts } from "@/backend/actions/blog";
 import { logoutAdmin } from "@/backend/actions/auth";
 import { toggleReadStatus, deleteMessage } from "@/backend/actions/messages";
 import { ThemeToggle } from "@/frontend/components/ThemeToggle";
@@ -25,7 +24,6 @@ import { ChangePasswordForm } from "@/frontend/components/admin/security/ChangeP
 import { BackupManager } from "@/frontend/components/admin/settings/BackupManager";
 import { ContactInfoForm } from "@/frontend/components/admin/settings/ContactInfoForm";
 import { TestimonialsManager } from "@/frontend/components/admin/testimonials/TestimonialsManager";
-import { DeleteConfirmDialog } from "@/frontend/components/admin/shared/DeleteConfirmDialog";
 
 interface AdminDashboardClientProps {
     initialMessages: any[];
@@ -59,6 +57,7 @@ export function AdminDashboardClient({
 
     // Sync state with server props when they change (e.g. after router.refresh)
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- resync local editable state when the server sends fresh props
         setMessages(initialMessages);
         setSkills(initialSkills);
         setProjects(initialProjects);
@@ -115,6 +114,7 @@ export function AdminDashboardClient({
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- flip the hydration guard once mounted so client-only widgets render
         setMounted(true);
     }, []);
 
@@ -123,25 +123,32 @@ export function AdminDashboardClient({
     }
 
     return (
-        <div className="container mx-auto p-8">
-            <div className="flex justify-between items-center mb-8">
-                <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-                <div className="flex gap-4">
+        <div className="mx-auto w-full max-w-7xl px-6 py-10">
+            <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p className="text-accent text-[0.8125rem] font-semibold uppercase tracking-[0.08em]">
+                        Zanabili<span className="font-medium">.dev</span>
+                    </p>
+                    <h1 className="mt-2 text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-[-0.02em] text-ink">
+                        Admin Dashboard
+                    </h1>
+                </div>
+                <div className="flex items-center gap-2">
                     <ThemeToggle />
                     <Link href="/"><Button variant="outline">Go Home</Button></Link>
                     <form action={logoutAdmin}><Button variant="destructive">Logout</Button></form>
                 </div>
             </div>
 
-            <Tabs defaultValue="messages" className="space-y-6">
-                <TabsList className="flex flex-wrap h-auto gap-2">
+            <Tabs defaultValue="messages" className="space-y-8">
+                <TabsList className="flex h-auto flex-wrap gap-2">
                     <TabsTrigger
                         value="messages"
-                        className={`flex items-center gap-2 ${unreadCount > 0 ? "text-red-500 data-[state=active]:bg-red-500 data-[state=active]:text-white" : ""}`}
+                        className={`flex items-center gap-2 ${unreadCount > 0 ? "text-red-600 data-[state=active]:bg-red-600 data-[state=active]:text-white dark:text-red-400" : ""}`}
                     >
                         Messages
                         {unreadCount > 0 && (
-                            <span className={`text-[10px] px-1.5 py-0.5 rounded-full min-w-[18px] h-[18px] flex items-center justify-center font-bold shadow-sm ${unreadCount > 0 ? "bg-white text-red-500" : "bg-red-500 text-white"}`}>
+                            <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white shadow-soft">
                                 {unreadCount}
                             </span>
                         )}

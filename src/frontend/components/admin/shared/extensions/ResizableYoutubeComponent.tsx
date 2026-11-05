@@ -60,7 +60,7 @@ export function ResizableYoutubeComponent({ node, updateAttributes, selected }: 
                     width="100%"
                     height="100%"
                     allowFullScreen
-                    className="rounded-lg shadow-sm"
+                    className="rounded-lg shadow-soft"
                     style={{ pointerEvents: isResizing ? 'none' : 'auto' }}
                 />
             </ResizableBox>

@@ -3,7 +3,6 @@
 import { Button } from "@/frontend/components/ui/button";
 import { Input } from "@/frontend/components/ui/input";
 import { format } from "date-fns";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Mail, MailOpen, Search, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -23,7 +22,6 @@ interface MessagesListProps {
 }
 
 export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListProps) {
-    const router = useRouter();
     const [deletingId, setDeletingId] = useState<string | null>(null);
     const [togglingId, setTogglingId] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
@@ -72,7 +70,7 @@ export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListP
             </div>
 
             {filteredMessages.length === 0 ? (
-                <div className="p-8 text-center text-neutral-500">No messages found.</div>
+                <div className="p-8 text-center text-ink-muted">No messages found.</div>
             ) : (
                 <div className="grid gap-4">
                     {filteredMessages.map((msg) => {
@@ -81,8 +79,8 @@ export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListP
                             <div
                                 key={msg._id}
                                 onClick={() => toggleExpansion(msg._id)}
-                                className={`border rounded-lg transition-all cursor-pointer hover:shadow-md ${!msg.isRead
-                                    ? "bg-blue-50/50 dark:bg-blue-900/10 border-blue-200 dark:border-blue-800"
+                                className={`border rounded-lg transition-all cursor-pointer hover:shadow-card ${!msg.isRead
+                                    ? "bg-accent/5 border-accent/20"
                                     : "bg-card/50 border-border"
                                     }`}
                             >
@@ -92,8 +90,8 @@ export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListP
                                         <div
                                             onClick={(e) => handleToggleRead(e, msg._id, msg.isRead)}
                                             className={`p-2 rounded-full transition-colors ${!msg.isRead
-                                                ? "bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-400 hover:bg-blue-200"
-                                                : "bg-neutral-100 text-neutral-400 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700"
+                                                ? "bg-accent/10 text-accent hover:bg-accent/15"
+                                                : "bg-surface text-ink-muted hover:bg-line"
                                                 }`}
                                             title={msg.isRead ? "Mark as Unread" : "Mark as Read"}
                                         >
@@ -113,7 +111,7 @@ export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListP
                                                     {msg.name}
                                                 </h3>
                                                 {!msg.isRead && (
-                                                    <span className="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shadow-sm">
+                                                    <span className="bg-accent text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shadow-soft">
                                                         New
                                                     </span>
                                                 )}
@@ -126,7 +124,7 @@ export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListP
 
                                     {/* Right Side Actions/Info */}
                                     <div className="flex items-center gap-4">
-                                        <span className={`text-xs ${!msg.isRead ? "font-medium text-blue-600 dark:text-blue-400" : "text-muted-foreground"}`}>
+                                        <span className={`text-xs ${!msg.isRead ? "font-medium text-accent" : "text-muted-foreground"}`}>
                                             {format(new Date(msg.date), "MMM d, p")}
                                         </span>
                                         {isExpanded ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
@@ -146,7 +144,7 @@ export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListP
 
                                             <div className="flex justify-between items-center bg-muted/20 p-2 rounded-md">
                                                 <div className="text-xs text-muted-foreground">
-                                                    From: <span className="font-mono select-all ml-1">{msg.email}</span>
+                                                    From: <span className="font-mono select-all ms-1">{msg.email}</span>
                                                 </div>
                                                 <div className="flex gap-2">
                                                     <Button
@@ -158,12 +156,12 @@ export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListP
                                                     >
                                                         {msg.isRead ? (
                                                             <>
-                                                                <Mail className="h-3.5 w-3.5 mr-2" />
+                                                                <Mail className="h-3.5 w-3.5 me-2" />
                                                                 Mark as Unread
                                                             </>
                                                         ) : (
                                                             <>
-                                                                <MailOpen className="h-3.5 w-3.5 mr-2" />
+                                                                <MailOpen className="h-3.5 w-3.5 me-2" />
                                                                 Mark as Read
                                                             </>
                                                         )}
@@ -175,7 +173,7 @@ export function MessagesList({ messages, onToggleRead, onDelete }: MessagesListP
                                                         onClick={(e) => handleDelete(e, msg._id)}
                                                         className="h-8"
                                                     >
-                                                        <Trash2 className="h-3.5 w-3.5 mr-2" />
+                                                        <Trash2 className="h-3.5 w-3.5 me-2" />
                                                         Delete
                                                     </Button>
                                                 </div>

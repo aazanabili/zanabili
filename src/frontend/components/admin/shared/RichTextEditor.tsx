@@ -12,70 +12,37 @@ import { TextStyle } from '@tiptap/extension-text-style';
 import Color from '@tiptap/extension-color';
 import Highlight from '@tiptap/extension-highlight';
 import Placeholder from '@tiptap/extension-placeholder';
-import EmojiPicker, { EmojiClickData } from 'emoji-picker-react';
+import EmojiPicker from 'emoji-picker-react';
 import {
     Bold, Italic, Underline as UnderlineIcon, Strikethrough,
     AlignLeft, AlignCenter, AlignRight, AlignJustify,
     List, ListOrdered, Link as LinkIcon, Image as ImageIcon,
     Youtube as YoutubeIcon, Smile, Undo, Redo,
-    Heading1, Heading2, Quote, Code, Highlighter, Trash2,
-    Type, Check, X
+    Heading1, Heading2, Quote, Highlighter, Trash2,
+    Type, Check
 } from 'lucide-react';
 import { Button } from "@/frontend/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/frontend/components/ui/popover";
 import { Input } from "@/frontend/components/ui/input";
 import { Label } from "@/frontend/components/ui/label";
 import { uploadImage } from "@/backend/actions/ai";
-import { useState, useCallback, useRef, useEffect } from 'react';
-import { useTheme } from "next-themes";
+import { useState, useCallback, useEffect } from 'react';
 
 import { Table } from '@tiptap/extension-table';
 import { TableCell } from '@tiptap/extension-table-cell';
 import { TableHeader } from '@tiptap/extension-table-header';
 import { TableRow } from '@tiptap/extension-table-row';
-import { Table as TableIcon, Columns, Rows, Combine, Split, Minus, Plus } from 'lucide-react';
+import { Table as TableIcon, Columns, Rows, Combine, Split, Minus } from 'lucide-react';
 
 // Custom Extensions
 import { FontSize } from './extensions/simple-font-size';
 import { ResizableImageComponent } from './extensions/ResizableImageComponent';
 import { ResizableYoutubeComponent } from './extensions/ResizableYoutubeComponent';
 
-interface RichTextEditorProps {
-    content: string;
-    onChange: (content: string) => void;
-    lang: 'en' | 'ar' | 'de';
-}
+const ToolbarSeparator = () => <div className="w-[1px] h-6 bg-border mx-1" />;
 
-const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUpload: () => void }) => {
-    // Link Input State — hoisted above early return to satisfy hooks rules
-    const [linkUrl, setLinkUrl] = useState('');
-    const [isLinkOpen, setIsLinkOpen] = useState(false);
-
-    // YouTube Input State
-    const [youtubeUrl, setYoutubeUrl] = useState('');
-    const [isYoutubeOpen, setIsYoutubeOpen] = useState(false);
-
-    if (!editor) return null;
-
-    const setLink = () => {
-        if (linkUrl === '') {
-            editor.chain().focus().extendMarkRange('link').unsetLink().run();
-        } else {
-            editor.chain().focus().extendMarkRange('link').setLink({ href: linkUrl }).run();
-        }
-        setIsLinkOpen(false);
-        setLinkUrl('');
-    };
-
-    const setYoutube = () => {
-        if (youtubeUrl) {
-            editor.chain().focus().setYoutubeVideo({ src: youtubeUrl }).run();
-        }
-        setIsYoutubeOpen(false);
-        setYoutubeUrl('');
-    };
-
-    const ToggleButton = ({ isActive, onClick, icon: Icon }: { isActive: boolean, onClick: () => void, icon: any }) => (
+function ToggleButton({ isActive, onClick, icon: Icon }: { isActive: boolean, onClick: () => void, icon: any }) {
+    return (
         <Button
             variant={isActive ? "secondary" : "ghost"}
             size="icon"
@@ -86,11 +53,10 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
             <Icon className="h-4 w-4" />
         </Button>
     );
+}
 
-    const Separator = () => <div className="w-[1px] h-6 bg-border mx-1" />;
-
-    // Table Menu Config
-    const TableMenu = () => (
+function TableMenu({ editor }: { editor: Editor }) {
+    return (
         <Popover>
             <PopoverTrigger asChild>
                 <Button variant={editor.isActive('table') ? "secondary" : "ghost"} size="icon" className="h-8 w-8" type="button" title="Table Operations">
@@ -142,6 +108,42 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
             </PopoverContent>
         </Popover>
     );
+}
+
+interface RichTextEditorProps {
+    content: string;
+    onChange: (content: string) => void;
+    lang: 'en' | 'ar' | 'de';
+}
+
+const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUpload: () => void }) => {
+    // Link Input State — hoisted above early return to satisfy hooks rules
+    const [linkUrl, setLinkUrl] = useState('');
+    const [isLinkOpen, setIsLinkOpen] = useState(false);
+
+    // YouTube Input State
+    const [youtubeUrl, setYoutubeUrl] = useState('');
+    const [isYoutubeOpen, setIsYoutubeOpen] = useState(false);
+
+    if (!editor) return null;
+
+    const setLink = () => {
+        if (linkUrl === '') {
+            editor.chain().focus().extendMarkRange('link').unsetLink().run();
+        } else {
+            editor.chain().focus().extendMarkRange('link').setLink({ href: linkUrl }).run();
+        }
+        setIsLinkOpen(false);
+        setLinkUrl('');
+    };
+
+    const setYoutube = () => {
+        if (youtubeUrl) {
+            editor.chain().focus().setYoutubeVideo({ src: youtubeUrl }).run();
+        }
+        setIsYoutubeOpen(false);
+        setYoutubeUrl('');
+    };
 
     return (
         <div className="border-b bg-muted/40 p-2 flex flex-wrap gap-1 items-center sticky top-0 z-10 transition-all">
@@ -154,13 +156,13 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
                     <Redo className="h-4 w-4" />
                 </Button>
             </div>
-            <Separator />
+            <ToolbarSeparator />
 
             {/* Table */}
             <div className="flex items-center gap-0.5">
-                <TableMenu />
+                <TableMenu editor={editor} />
             </div>
-            <Separator />
+            <ToolbarSeparator />
 
             {/* Font Size & Style */}
             <div className="flex items-center gap-0.5">
@@ -211,7 +213,7 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
                             {['#000000', '#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'].map(color => (
                                 <button
                                     key={color}
-                                    className="w-6 h-6 rounded-full border shadow-sm hover:scale-110 transition-transform"
+                                    className="w-6 h-6 rounded-full border shadow-soft hover:scale-110 transition-transform"
                                     style={{ backgroundColor: color }}
                                     onClick={() => editor.chain().focus().setColor(color).run()}
                                     type="button"
@@ -224,14 +226,14 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
                     </PopoverContent>
                 </Popover>
             </div>
-            <Separator />
+            <ToolbarSeparator />
 
             {/* Headings */}
             <div className="flex items-center gap-0.5">
                 <ToggleButton isActive={editor.isActive('heading', { level: 1 })} onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} icon={Heading1} />
                 <ToggleButton isActive={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} icon={Heading2} />
             </div>
-            <Separator />
+            <ToolbarSeparator />
 
             {/* Alignment */}
             <div className="flex items-center gap-0.5">
@@ -240,7 +242,7 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
                 <ToggleButton isActive={editor.isActive({ textAlign: 'right' })} onClick={() => editor.chain().focus().setTextAlign('right').run()} icon={AlignRight} />
                 <ToggleButton isActive={editor.isActive({ textAlign: 'justify' })} onClick={() => editor.chain().focus().setTextAlign('justify').run()} icon={AlignJustify} />
             </div>
-            <Separator />
+            <ToolbarSeparator />
 
             {/* Lists */}
             <div className="flex items-center gap-0.5">
@@ -248,7 +250,7 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
                 <ToggleButton isActive={editor.isActive('orderedList')} onClick={() => editor.chain().focus().toggleOrderedList().run()} icon={ListOrdered} />
                 <ToggleButton isActive={editor.isActive('blockquote')} onClick={() => editor.chain().focus().toggleBlockquote().run()} icon={Quote} />
             </div>
-            <Separator />
+            <ToolbarSeparator />
 
             {/* Media */}
             <div className="flex items-center gap-0.5">
@@ -332,8 +334,6 @@ const MenuBar = ({ editor, onImageUpload }: { editor: Editor | null, onImageUplo
 };
 
 export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps) {
-    const { theme } = useTheme();
-
     const handleFileUpload = async (file: File) => {
         const formData = new FormData();
         formData.append('file', file);
@@ -418,7 +418,7 @@ export function RichTextEditor({ content, onChange, lang }: RichTextEditorProps)
                 }
                 return false;
             },
-            handlePaste: (view, event, slice) => {
+            handlePaste: (view, event) => {
                 if (event.clipboardData && event.clipboardData.files && event.clipboardData.files.length > 0) {
                     const file = event.clipboardData.files[0];
                     if (file.type.startsWith('image/')) {

@@ -24,7 +24,7 @@ const ResizeHandle = React.forwardRef<HTMLDivElement, any>((props, ref) => {
 });
 ResizeHandle.displayName = 'ResizeHandle';
 
-export function ResizableImageComponent({ node, updateAttributes, deleteNode, selected, extension }: NodeViewProps) {
+export function ResizableImageComponent({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
     const [width, setWidth] = useState<number | string>(node.attrs.width || '100%');
     const [height, setHeight] = useState<number | string>(node.attrs.height || 'auto');
     const [isDeleting, setIsDeleting] = useState(false);
@@ -79,7 +79,7 @@ export function ResizableImageComponent({ node, updateAttributes, deleteNode, se
                 {/* Delete Button - Visible on Group Hover or Selected */}
                 <button
                     onClick={handleDelete}
-                    className={`absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity ${selected ? 'opacity-100' : ''}`}
+                    className={`absolute top-2 right-2 p-1 bg-destructive text-destructive-foreground rounded-full shadow-soft opacity-0 group-hover:opacity-100 transition-opacity ${selected ? 'opacity-100' : ''}`}
                     title="Delete Image"
                     type="button"
                 >

@@ -32,14 +32,13 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/frontend/components/ui/dropdown-menu";
-import { ArrowUpDown, Check } from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 import { SortableItem } from "@/frontend/components/admin/shared/SortableItem";
 
 interface BlogManagerProps {
     posts: any[];
 }
 
-type SortOption = "manual" | "newest" | "oldest";
 
 export function BlogManager({ posts: initialPosts }: BlogManagerProps) {
     const router = useRouter();
@@ -49,6 +48,7 @@ export function BlogManager({ posts: initialPosts }: BlogManagerProps) {
     const [isSaving, setIsSaving] = useState(false);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- resync local editable state when the server sends fresh props
         setPosts(initialPosts || []);
     }, [initialPosts]);
 
@@ -210,7 +210,7 @@ export function BlogManager({ posts: initialPosts }: BlogManagerProps) {
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
-                <div className="flex items-center gap-2 flex-1 max-w-sm ml-auto mr-4">
+                <div className="flex items-center gap-2 flex-1 max-w-sm ms-auto me-4">
                     <Search className="w-4 h-4 text-muted-foreground" />
                     <Input
                         placeholder="Search posts..."
