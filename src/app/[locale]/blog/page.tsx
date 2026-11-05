@@ -33,24 +33,26 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     const t = await getTranslations({ locale: currentLocale, namespace: "BlogPage" });
 
     return (
-        <main className="flex min-h-screen flex-col">
+        <>
             <NavbarContainer />
 
-            {/* ── Hero ── */}
-            <section className="w-full pt-16 pb-10 md:pt-24 md:pb-14">
-                <div className="container mx-auto px-4">
-                    <SectionHeader eyebrow={t("eyebrow")} title={t("title")} sub={t("description")} />
-                </div>
-            </section>
+            <main className="flex min-h-screen flex-col">
+                {/* ── Hero ── */}
+                <section className="w-full pt-16 pb-10 md:pt-24 md:pb-14">
+                    <div className="container mx-auto px-4">
+                        <SectionHeader as="h1" eyebrow={t("eyebrow")} title={t("title")} sub={t("description")} />
+                    </div>
+                </section>
 
-            {/* ── Posts ── */}
-            <section className="w-full pb-20 md:pb-28">
-                <div className="container mx-auto px-4">
-                    <BlogList posts={posts} locale={currentLocale} />
-                </div>
-            </section>
+                {/* ── Posts ── */}
+                <section className="w-full pb-20 md:pb-28">
+                    <div className="container mx-auto px-4">
+                        <BlogList posts={posts} locale={currentLocale} />
+                    </div>
+                </section>
+            </main>
 
             <Footer />
-        </main>
+        </>
     );
 }

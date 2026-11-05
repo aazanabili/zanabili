@@ -48,13 +48,16 @@ export default async function ProjectsPage({
     const isRtl = locale === "ar";
 
     return (
-        <main className="flex min-h-screen flex-col" dir={isRtl ? "rtl" : "ltr"}>
+        <>
             <NavbarContainer />
+
+            <main className="flex min-h-screen flex-col" dir={isRtl ? "rtl" : "ltr"}>
 
             {/* ── Hero ── */}
             <section className="w-full pt-28 pb-12 md:pt-32 md:pb-16">
                 <div className="container mx-auto px-4">
                     <SectionHeader
+                        as="h1"
                         eyebrow={tProjects("eyebrow")}
                         title={tCommon("projects")}
                         sub={tProjects("subtitle")}
@@ -84,8 +87,9 @@ export default async function ProjectsPage({
             </section>
 
             <ProjectCTA locale={locale} />
+            </main>
 
             <Footer />
-        </main>
+        </>
     );
 }

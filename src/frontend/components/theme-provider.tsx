@@ -12,8 +12,9 @@ export function ThemeProvider({
     // This check must happen safely
     if (typeof window !== 'undefined') {
         try {
-            const _ = window.localStorage;
-        } catch (e) {
+            // Touching the property throws when storage is blocked.
+            void window.localStorage;
+        } catch {
             // Access denied (e.g. strict blocking), force theme to disable storage usage
             safeProps.forcedTheme = props.defaultTheme || 'light';
         }
