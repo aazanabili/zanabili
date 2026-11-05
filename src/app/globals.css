@@ -110,9 +110,6 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  /* Reveal: framer-motion writes inline styles, so an author !important rule
-     overrides them and the content is visible immediately with no rise. */
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
 
 body { background: var(--bg); color: var(--ink); }

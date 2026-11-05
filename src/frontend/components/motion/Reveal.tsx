@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import "./reveal.css";
 
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
