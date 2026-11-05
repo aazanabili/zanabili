@@ -24,7 +24,7 @@ export function LocaleSwitcher() {
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="secondary" size="sm" className="px-4 text-sm">
-                    <span className="uppercase">{locale}</span>
+                    <span>{locale.toUpperCase()}</span>
                     <span className="sr-only">Switch Language</span>
                 </Button>
             </DropdownMenuTrigger>

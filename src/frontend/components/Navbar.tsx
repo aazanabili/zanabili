@@ -36,7 +36,7 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
             className="sticky top-0 z-50 w-full border-b border-line bg-white/75 backdrop-blur-xl dark:bg-bg/75"
         >
             <div className="container mx-auto flex h-16 items-center justify-between gap-4 ps-4 pe-4">
-                <Link href="/" aria-label={siteTitle} className="text-xl leading-none">
+                <Link href="/" title={siteTitle} className="text-xl leading-none">
                     <span className="font-extrabold tracking-tight text-ink">Zanabili</span>
                     <span className="font-medium text-ink-muted">.dev</span>
                 </Link>
@@ -49,9 +49,10 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
                                 key={item.href}
                                 href={item.href}
                                 scroll={true}
-                                className={`text-[0.9375rem] font-medium transition-colors ${isActive(item.href)
-                                    ? "text-ink"
-                                    : "text-ink-muted hover:text-ink"
+                                aria-current={isActive(item.href) ? "page" : undefined}
+                                className={`text-[0.9375rem] transition-colors ${isActive(item.href)
+                                    ? "font-semibold text-ink"
+                                    : "font-medium text-ink-muted hover:text-ink"
                                     }`}
                             >
                                 {item.label}
@@ -98,9 +99,10 @@ export function Navbar({ siteTitle = "Zanabili.dev" }: { siteTitle?: string }) {
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className={`rounded-full px-4 py-3 text-2xl font-semibold transition-colors ${isActive(item.href)
-                                        ? "text-ink"
-                                        : "text-ink-muted hover:text-ink"
+                                    aria-current={isActive(item.href) ? "page" : undefined}
+                                    className={`rounded-full px-4 py-3 text-2xl transition-colors ${isActive(item.href)
+                                        ? "font-semibold text-ink"
+                                        : "font-medium text-ink-muted hover:text-ink"
                                         }`}
                                     onClick={() => setIsOpen(false)}
                                 >
